@@ -10,7 +10,7 @@ const de = {
   home: {
     title: 'Kostenlose Online-Tools: Rechner, Lerntimer, Sudoku & Radio',
     intro: 'Schnelle Tools für den Alltag – ohne Anmeldung und ohne Upload. Alles läuft auf Ihrem Gerät.',
-    categories: { travel: 'Reisen', car: 'Auto', business: 'Business', music: 'Musik üben', puzzle: 'Rätsel & Denkspiele', study: 'Lernen & Konzentration', tax: 'Steuerrechner', finance: 'Finanzrechner', image: 'Bild-Tools' },
+    categories: { fun: "Tests & Spaß", travel: 'Reisen', car: 'Auto', business: 'Business', music: 'Musik üben', puzzle: 'Rätsel & Denkspiele', study: 'Lernen & Konzentration', tax: 'Steuerrechner', finance: 'Finanzrechner', image: 'Bild-Tools' },
   },
   common: {
     privacyNote: 'Läuft komplett in Ihrem Browser. Ihre Zahlen und Dateien verlassen Ihr Gerät nicht.',
@@ -20,6 +20,13 @@ const de = {
     related: 'Weitere kostenlose Tools',
   },
   tools: {
+    'personality-test': {
+      name: "Persönlichkeitstest mit 16 Typen (MBTI-Stil)",
+      short: "Beantworte 32 kurze Aussagen und erfahre deinen Typ aus vier Buchstaben, deine Stärken und Berufe, die oft zu dir passen.",
+      metaDescription: "Kostenloser Persönlichkeitstest im MBTI-Stil: 32 Fragen, ca. 5 Minuten. Finde deinen von 16 Typen (INTJ, ENFP, ISFJ …), deine Stärken, blinde Flecken und passende Berufe. Ohne Anmeldung.",
+      howTo: ["Klicke auf „Test starten“ und bewerte jede Aussage von „Stimme gar nicht zu“ bis „Stimme voll zu“.","Antworte so, wie du meistens bist – nimm deine erste Reaktion.","Nach 32 Aussagen siehst du deinen Typ, wie stark du zu jedem Buchstaben neigst, und Berufsideen. Kopiere den Link zum Teilen."],
+      faq: [{"q":"Ist das der offizielle MBTI-Test?","a":"Nein. Es ist ein kostenloser, inoffizieller Test auf Basis derselben vier Präferenzpaare (E/I, S/N, T/F, J/P). Das offizielle MBTI®-Verfahren stammt von The Myers-Briggs Company und wird in der Regel mit zertifizierten Fachleuten durchgeführt."},{"q":"Warum hatte ich beim letzten Mal einen anderen Typ?","a":"Kurze Selbstauskunftstests hängen von Stimmung und Situation ab. Liegt einer deiner Buchstaben nahe bei 50 %, kann ihn schon eine kleine Änderung kippen. Achte auf die Prozentbalken, nicht nur auf die vier Buchstaben."},{"q":"Werden meine Antworten gespeichert?","a":"Nein. Dein Typ wird in deinem Browser berechnet, die Antworten werden nie an einen Server gesendet. Nur das Ergebnis aus vier Buchstaben wird zum Teilen an die Seitenadresse angehängt."}],
+    },
     'focus-timer': {
       name: 'Pomodoro-Timer',
       short: 'Pomodoro-Timer mit Regen, Meeresrauschen und weißem Rauschen für mehr Konzentration.',

@@ -1,0 +1,301 @@
+---
+// 16가지 성격 유형 검사 (MBTI 스타일, 비공식). 데이터: src/data/personality.ts + personality/<lang>.ts
+// 질문 32개를 8개씩 4페이지로 보여 주고, 결과 16개는 미리 그려 두었다가(검색엔진 색인용) 해당 유형만 보여 줌.
+// 결과 주소: #INTJ 처럼 해시로 공유 가능.
+import ToolInfo from '../components/ToolInfo.astro';
+import { t, type Locale } from '../i18n';
+import { PERSONALITY, POLES, TYPES, AXES } from '../data/personality';
+
+const { lang } = Astro.props as { lang: Locale };
+const d = t(lang);
+const tool = d.tools['personality-test']!;
+const p = PERSONALITY[lang];
+const ui = p.ui;
+const PER_PAGE = 8;
+const pages = Array.from({ length: Math.ceil(p.questions.length / PER_PAGE) }, (_, i) =>
+  p.questions.slice(i * PER_PAGE, (i + 1) * PER_PAGE).map((text, j) => ({ text, idx: i * PER_PAGE + j })),
+);
+---
+
+<h1>{tool.name}</h1>
+<p class="lead">{tool.short}</p>
+
+<section class="card pt" id="pt" data-poles={POLES.join('')} data-total={p.questions.length} data-progress={ui.progress}>
+  <div class="pt-intro" data-step="intro">
+    <p>{ui.intro}</p>
+    <button type="button" class="btn big" data-start>{ui.start}</button>
+  </div>
+
+  <form class="pt-form" data-step="quiz" hidden>
+    <div class="pt-progress" aria-hidden="true"><span></span></div>
+    <p class="note center" data-count></p>
+    {
+      pages.map((qs, pi) => (
+        <fieldset class="pt-page" data-page={pi} hidden={pi > 0}>
+          {qs.map((q) => (
+            <div class="pt-q" data-q={q.idx}>
+              <p class="pt-text" id={`q${q.idx}`}>{q.text}</p>
+              <div class="pt-scale" role="radiogroup" aria-labelledby={`q${q.idx}`}>
+                <span class="pt-end">{ui.scale[0]}</span>
+                {[1, 2, 3, 4, 5].map((v) => (
+                  <label class={`pt-dot s${v}`} title={ui.scale[v - 1]}>
+                    <input type="radio" name={`q${q.idx}`} value={v} aria-label={ui.scale[v - 1]} />
+                    <span />
+                  </label>
+                ))}
+                <span class="pt-end">{ui.scale[4]}</span>
+              </div>
+            </div>
+          ))}
+        </fieldset>
+      ))
+    }
+    <p class="pt-warn" data-warn hidden>{ui.unanswered}</p>
+    <div class="actions pt-nav">
+      <button type="button" class="btn ghost" data-back>{ui.back}</button>
+      <button type="button" class="btn" data-next>{ui.next}</button>
+      <button type="submit" class="btn" data-submit hidden>{ui.seeResult}</button>
+    </div>
+  </form>
+
+  <div class="pt-result" data-step="result" hidden>
+    <p class="note center">{ui.yourType}</p>
+    <div class="pt-bars" data-bars hidden>
+      {
+        AXES.map((axis) => (
+          <div class="pt-bar" data-axis={axis}>
+            <span class="pt-l">{axis[0]} · {ui.letters[axis[0] as 'E']}</span>
+            <div class="pt-track"><span /></div>
+            <span class="pt-r">{ui.letters[axis[1] as 'I']} · {axis[1]}</span>
+            <small class="pt-pct" />
+          </div>
+        ))
+      }
+    </div>
+    {
+      TYPES.map((code) => {
+        const ty = p.types[code];
+        return (
+          <article class="pt-type" id={`type-${code}`} hidden>
+            <h2><span class="pt-code">{code}</span> {ty.nick}</h2>
+            <p>{ty.summary}</p>
+            <div class="pt-cols">
+              <div>
+                <h3>💪 {ui.strengths}</h3>
+                <ul>{ty.strengths.map((s) => <li>{s}</li>)}</ul>
+              </div>
+              <div>
+                <h3>⚠️ {ui.watch}</h3>
+                <ul>{ty.watch.map((s) => <li>{s}</li>)}</ul>
+              </div>
+            </div>
+            <h3>💼 {ui.jobs}</h3>
+            <ul class="pt-jobs">{ty.jobs.map((j) => <li>{j}</li>)}</ul>
+          </article>
+        );
+      })
+    }
+    <div class="actions pt-again">
+      <button type="button" class="btn" data-retake>{ui.retake}</button>
+      <button type="button" class="btn ghost" data-copy data-copied={ui.copied}>{ui.copyLink}</button>
+    </div>
+  </div>
+
+  <p class="note">{ui.disclaimer}</p>
+</section>
+
+<section>
+  <h2>{ui.allTypes}</h2>
+  <ul class="pt-all">
+    {
+      TYPES.map((code) => (
+        <li>
+          <a href={`#${code}`}>
+            <strong>{code}</strong>
+            <span>{p.types[code].nick}</span>
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</section>
+
+<ToolInfo lang={lang} howTo={tool.howTo} faq={tool.faq} />
+
+<style>
+  .pt { display: grid; gap: 1rem; }
+  .pt [hidden] { display: none !important; }
+  .pt-intro { display: grid; gap: 1rem; justify-items: center; text-align: center; }
+  .pt-intro .btn.big { background: var(--accent); }
+  .center { text-align: center; }
+  .pt-progress { height: 6px; border-radius: 999px; background: var(--border); overflow: hidden; }
+  .pt-progress span { display: block; height: 100%; width: 0; background: var(--accent); transition: width .25s; }
+  .pt-page { border: 0; padding: 0; margin: 0; display: grid; gap: .4rem; min-width: 0; }
+  .pt-q { padding: .9rem 0; border-bottom: 1px solid var(--border); }
+  .pt-q:last-child { border-bottom: 0; }
+  .pt-q.missing .pt-text { color: var(--bad); }
+  .pt-text { margin: 0 0 .7rem; font-weight: 600; text-align: center; }
+  .pt-scale { display: flex; align-items: center; justify-content: center; gap: clamp(.35rem, 2vw, .9rem); }
+  .pt-end { font-size: .78rem; color: var(--muted); width: 5.5rem; line-height: 1.2; }
+  .pt-end:first-child { text-align: right; }
+  .pt-dot { position: relative; cursor: pointer; display: grid; place-items: center; }
+  .pt-dot input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+  .pt-dot span { display: block; border-radius: 50%; border: 2px solid var(--c); transition: background .15s, transform .15s; }
+  .pt-dot.s1, .pt-dot.s5 { --size: 2.5rem; } .pt-dot.s2, .pt-dot.s4 { --size: 2rem; } .pt-dot.s3 { --size: 1.6rem; }
+  .pt-dot.s1, .pt-dot.s2 { --c: #8a63d2; } .pt-dot.s3 { --c: var(--muted); } .pt-dot.s4, .pt-dot.s5 { --c: #1a9a6c; }
+  .pt-dot span { width: var(--size); height: var(--size); }
+  .pt-dot input:checked + span { background: var(--c); transform: scale(1.05); }
+  .pt-dot input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .pt-dot:hover span { background: color-mix(in srgb, var(--c) 25%, transparent); }
+  .pt-warn { color: var(--bad); font-weight: 600; text-align: center; margin: 0; }
+  .pt-nav { justify-content: space-between; }
+  .pt-result { display: grid; gap: 1rem; }
+  .pt-code { display: inline-block; background: var(--accent); color: var(--accent-text); border-radius: 8px; padding: .05rem .5rem; letter-spacing: .05em; margin-right: .3rem; }
+  .pt-type h2 { margin-top: 0; }
+  .pt-cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0 1.5rem; }
+  .pt-type h3 { font-size: 1rem; margin: 1rem 0 .3rem; }
+  .pt-jobs { display: flex; flex-wrap: wrap; gap: .45rem; list-style: none; padding: 0; margin: 0; }
+  .pt-jobs li { border: 1px solid var(--border); border-radius: 999px; padding: .3rem .8rem; background: var(--bg); font-size: .92rem; }
+  .pt-bars { display: grid; gap: .6rem; }
+  .pt-bar { display: grid; grid-template-columns: 1fr 2fr 1fr; align-items: center; gap: .6rem; font-size: .85rem; }
+  .pt-bar .pt-r { text-align: right; }
+  .pt-bar .pt-pct { grid-column: 1 / -1; text-align: center; color: var(--muted); margin-top: -.3rem; }
+  .pt-track { position: relative; height: 10px; border-radius: 999px; background: color-mix(in srgb, #1a9a6c 35%, var(--border)); overflow: hidden; }
+  .pt-track span { position: absolute; inset: 0 auto 0 0; width: 50%; background: #8a63d2; }
+  .pt-bar .pt-l, .pt-bar .pt-r { color: var(--muted); }
+  .pt-bar .on { font-weight: 700; color: var(--text); }
+  .pt-all { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: .6rem; }
+  .pt-all a { display: block; padding: .7rem .8rem; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); color: inherit; text-decoration: none; height: 100%; }
+  .pt-all a:hover { border-color: var(--accent); }
+  .pt-all strong { display: block; color: var(--accent); letter-spacing: .05em; }
+  .pt-all span { font-size: .85rem; color: var(--muted); }
+  @media (max-width: 520px) {
+    .pt-end { display: none; }
+    .pt-bar { grid-template-columns: 1fr; text-align: center; }
+    .pt-bar .pt-r { text-align: center; }
+  }
+</style>
+
+<script>
+  const root = document.getElementById('pt') as HTMLElement;
+  const poles = root.dataset.poles!.split('');
+  const total = Number(root.dataset.total);
+  const steps = root.querySelectorAll<HTMLElement>('[data-step]');
+  const form = root.querySelector('form') as HTMLFormElement;
+  const pageEls = [...root.querySelectorAll<HTMLElement>('.pt-page')];
+  const bar = root.querySelector('.pt-progress span') as HTMLElement;
+  const count = root.querySelector('[data-count]') as HTMLElement;
+  const warn = root.querySelector('[data-warn]') as HTMLElement;
+  const back = root.querySelector('[data-back]') as HTMLButtonElement;
+  const next = root.querySelector('[data-next]') as HTMLButtonElement;
+  const submit = root.querySelector('[data-submit]') as HTMLButtonElement;
+  const bars = root.querySelector('[data-bars]') as HTMLElement;
+  const AXES = ['EI', 'SN', 'TF', 'JP'];
+  const VALID = /^[EI][SN][TF][JP]$/;
+  let page = 0;
+
+  const show = (step: string) => steps.forEach((s) => (s.hidden = s.dataset.step !== step));
+  const answers = () => [...Array(total)].map((_, i) => Number((form.elements.namedItem(`q${i}`) as RadioNodeList).value || 0));
+
+  function updateProgress() {
+    const done = answers().filter(Boolean).length;
+    bar.style.width = `${(done / total) * 100}%`;
+    count.textContent = root.dataset.progress!.replace('{n}', String(done)).replace('{total}', String(total));
+  }
+
+  function goPage(n: number) {
+    page = n;
+    pageEls.forEach((el, i) => (el.hidden = i !== n));
+    back.hidden = n === 0;
+    next.hidden = n === pageEls.length - 1;
+    submit.hidden = n !== pageEls.length - 1;
+    warn.hidden = true;
+    root.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  function pageComplete() {
+    const qs = [...pageEls[page].querySelectorAll<HTMLElement>('.pt-q')];
+    const missing = qs.filter((q) => !q.querySelector('input:checked'));
+    qs.forEach((q) => q.classList.toggle('missing', missing.includes(q)));
+    warn.hidden = missing.length === 0;
+    if (missing.length) missing[0].scrollIntoView({ behavior: 'smooth', block: 'center' });
+    return missing.length === 0;
+  }
+
+  function showType(code: string, pcts?: number[]) {
+    root.querySelectorAll<HTMLElement>('.pt-type').forEach((a) => (a.hidden = a.id !== `type-${code}`));
+    bars.hidden = !pcts;
+    if (pcts) {
+      bars.querySelectorAll<HTMLElement>('.pt-bar').forEach((b, i) => {
+        const left = pcts[i]; // 왼쪽 글자(E/S/T/J) 쪽 비율
+        (b.querySelector('.pt-track span') as HTMLElement).style.width = `${left}%`;
+        b.querySelector('.pt-l')!.classList.toggle('on', code[i] === b.dataset.axis![0]);
+        b.querySelector('.pt-r')!.classList.toggle('on', code[i] === b.dataset.axis![1]);
+        b.querySelector('.pt-pct')!.textContent = `${left}% · ${100 - left}%`;
+      });
+    }
+    show('result');
+    root.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  function score() {
+    const sums: Record<string, number> = { EI: 0, SN: 0, TF: 0, JP: 0 };
+    answers().forEach((v, i) => {
+      const ax = AXES.find((a) => a.includes(poles[i]))!;
+      sums[ax] += (v - 3) * (ax[0] === poles[i] ? 1 : -1);
+    });
+    const max = (poles.length / 4) * 2; // 축마다 최대 점수
+    // 동점이면 뒤 글자(I/N/F/P)
+    const code = AXES.map((ax) => (sums[ax] > 0 ? ax[0] : ax[1])).join('');
+    const pcts = AXES.map((ax) => Math.round(50 + (sums[ax] / max) * 50));
+    return { code, pcts };
+  }
+
+  function restart() {
+    form.reset();
+    show('quiz');
+    goPage(0);
+    updateProgress();
+  }
+
+  root.querySelector('[data-start]')!.addEventListener('click', restart);
+  form.addEventListener('change', (e) => {
+    updateProgress();
+    const q = (e.target as HTMLElement).closest('.pt-q') as HTMLElement;
+    q.classList.remove('missing');
+    const nextQ = q.nextElementSibling as HTMLElement | null;
+    if (nextQ && !nextQ.querySelector('input:checked')) nextQ.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  });
+  next.addEventListener('click', () => pageComplete() && goPage(page + 1));
+  back.addEventListener('click', () => goPage(page - 1));
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    if (!pageComplete()) return;
+    const { code, pcts } = score();
+    history.replaceState(null, '', `#${code}`);
+    showType(code, pcts);
+  });
+  root.querySelector('[data-retake]')!.addEventListener('click', () => {
+    history.replaceState(null, '', location.pathname + location.search);
+    restart();
+  });
+  const copyBtn = root.querySelector('[data-copy]') as HTMLButtonElement;
+  copyBtn.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(location.href);
+      const old = copyBtn.textContent;
+      copyBtn.textContent = copyBtn.dataset.copied!;
+      setTimeout(() => (copyBtn.textContent = old), 1500);
+    } catch {
+      /* 클립보드 사용 불가 */
+    }
+  });
+
+  // 결과 링크(#INTJ)나 아래 16유형 목록에서 바로 열기
+  const fromHash = () => {
+    const code = location.hash.slice(1).toUpperCase();
+    if (VALID.test(code)) showType(code);
+  };
+  window.addEventListener('hashchange', fromHash);
+  fromHash();
+</script>

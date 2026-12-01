@@ -9,7 +9,7 @@ const es: Dict = {
   home: {
     title: 'Herramientas online gratis: calculadoras, temporizador, sudoku y radio para aprender idiomas',
     intro: 'Herramientas rápidas y privadas para el día a día. Sin registro ni subidas: todo se procesa en tu dispositivo.',
-    categories: { travel: 'Viajes', car: 'Coche y conducción', business: 'Negocios', music: 'Práctica musical', puzzle: 'Puzzles y juegos mentales', study: 'Concentración y estudio', tax: 'Calculadoras de impuestos', finance: 'Calculadoras financieras', image: 'Herramientas de imagen' },
+    categories: { fun: "Tests y diversión", travel: 'Viajes', car: 'Coche y conducción', business: 'Negocios', music: 'Práctica musical', puzzle: 'Puzzles y juegos mentales', study: 'Concentración y estudio', tax: 'Calculadoras de impuestos', finance: 'Calculadoras financieras', image: 'Herramientas de imagen' },
   },
   common: {
     privacyNote: 'Todo funciona dentro de tu navegador. Tus cifras y archivos nunca salen de tu dispositivo.',
@@ -19,6 +19,13 @@ const es: Dict = {
     related: 'Más herramientas gratis',
   },
   tools: {
+    'personality-test': {
+      name: "Test de personalidad de 16 tipos (estilo MBTI)",
+      short: "Responde 32 frases rápidas y descubre tu tipo de 4 letras, tus fortalezas y las profesiones que suelen encajar contigo.",
+      metaDescription: "Test de personalidad gratis estilo MBTI: 32 preguntas, unos 5 minutos. Descubre tu tipo entre 16 (INTJ, ENFP, ISFJ…), tus fortalezas, puntos débiles y profesiones afines. Sin registro.",
+      howTo: ["Pulsa «Empezar el test» y valora cada frase de «Muy en desacuerdo» a «Muy de acuerdo».","Responde cómo eres normalmente; quédate con tu primera reacción.","Tras las 32 frases verás tu tipo, cuánto te inclinas en cada letra e ideas de profesiones. Copia el enlace para compartirlo."],
+      faq: [{"q":"¿Es el test MBTI oficial?","a":"No. Es un test gratuito y no oficial basado en los mismos cuatro pares de preferencias (E/I, S/N, T/F, J/P). La evaluación oficial MBTI® es de The Myers-Briggs Company y normalmente se hace con un profesional certificado."},{"q":"¿Por qué me salió otro tipo la última vez?","a":"Los tests breves de autoinforme dependen del estado de ánimo y del contexto. Si una de tus letras está cerca del 50 %, un pequeño cambio en las respuestas puede darle la vuelta. Fíjate en las barras de porcentaje, no solo en las cuatro letras."},{"q":"¿Se guardan mis respuestas?","a":"No. Tu tipo se calcula en tu navegador y las respuestas nunca se envían a un servidor. Solo se añade el resultado de cuatro letras a la dirección de la página para que puedas compartirlo."}],
+    },
     'focus-timer': {
       name: 'Temporizador Pomodoro',
       short: 'Temporizador Pomodoro con lluvia, olas y ruido blanco para concentrarte.',

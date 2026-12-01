@@ -25,6 +25,7 @@ import Phrasebook from '../../widgets/Phrasebook.astro';
 import TransitCards from '../../widgets/TransitCards.astro';
 import Trekking from '../../widgets/Trekking.astro';
 import Laundromats from '../../widgets/Laundromats.astro';
+import PersonalityTest from '../../widgets/PersonalityTest.astro';
 import radio from '../../data/radio.json';
 import { locales, t, type Locale } from '../../i18n';
 import { toolSeo, radioSeo, radioTargets, radioPath } from '../../i18n/seo';
@@ -68,6 +69,7 @@ const widgets = {
   'transit-cards': TransitCards,
   trekking: Trekking,
   laundromat: Laundromats,
+  'personality-test': PersonalityTest,
   'vat-calculator': VatCalculator,
   'loan-calculator': LoanCalculator,
   'compound-interest-calculator': CompoundInterest,
@@ -89,7 +91,7 @@ if (page.kind === 'tool') {
   paths = toolPaths(page.id);
   name = info.name;
   pagePath = toolPath(lang, page.id);
-  const appCategory = { business: 'BusinessApplication', music: 'MultimediaApplication', puzzle: 'GameApplication', study: 'EducationalApplication', image: 'MultimediaApplication', tax: 'FinanceApplication', finance: 'FinanceApplication', car: 'UtilitiesApplication', travel: 'TravelApplication' };
+  const appCategory = { business: 'BusinessApplication', music: 'MultimediaApplication', puzzle: 'GameApplication', study: 'EducationalApplication', image: 'MultimediaApplication', tax: 'FinanceApplication', finance: 'FinanceApplication', car: 'UtilitiesApplication', travel: 'TravelApplication', fun: 'EntertainmentApplication' };
   category = appCategory[tools.find((tool) => tool.id === page.id)!.category];
 } else {
   const target = page.target;

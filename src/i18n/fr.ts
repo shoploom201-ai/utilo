@@ -10,7 +10,7 @@ const fr = {
   home: {
     title: 'Outils gratuits en ligne : calculatrices, minuteur, sudoku et radio',
     intro: 'Des outils rapides pour le quotidien, sans inscription ni envoi de fichiers. Tout fonctionne sur votre appareil.',
-    categories: { travel: 'Voyage', car: 'Auto', business: 'Entreprise', music: 'Pratique musicale', puzzle: 'Jeux de réflexion', study: 'Concentration et études', tax: 'Calcul de taxes', finance: 'Calculatrices financières', image: 'Outils image' },
+    categories: { fun: "Tests & quiz", travel: 'Voyage', car: 'Auto', business: 'Entreprise', music: 'Pratique musicale', puzzle: 'Jeux de réflexion', study: 'Concentration et études', tax: 'Calcul de taxes', finance: 'Calculatrices financières', image: 'Outils image' },
   },
   common: {
     privacyNote: 'Fonctionne entièrement dans votre navigateur. Vos chiffres et fichiers ne quittent jamais votre appareil.',
@@ -20,6 +20,13 @@ const fr = {
     related: 'Autres outils gratuits',
   },
   tools: {
+    'personality-test': {
+      name: "Test de personnalité en 16 types (type MBTI)",
+      short: "Répondez à 32 affirmations rapides pour découvrir votre type en 4 lettres, vos points forts et les métiers qui vous conviennent souvent.",
+      metaDescription: "Test de personnalité gratuit type MBTI : 32 questions, environ 5 minutes. Découvrez votre profil parmi 16 (INTJ, ENFP, ISFJ…), vos forces, vos points de vigilance et des métiers adaptés. Sans inscription.",
+      howTo: ["Cliquez sur « Commencer le test » et notez chaque affirmation de « Pas du tout d’accord » à « Tout à fait d’accord ».","Répondez selon ce que vous êtes d’habitude, avec votre première réaction.","Après 32 affirmations, vous voyez votre type, votre penchant pour chaque lettre et des idées de métiers. Copiez le lien pour le partager."],
+      faq: [{"q":"Est-ce le test MBTI officiel ?","a":"Non. C’est un test gratuit et non officiel fondé sur les mêmes quatre paires de préférences (E/I, S/N, T/F, J/P). L’évaluation officielle MBTI® est celle de The Myers-Briggs Company et se passe généralement avec un praticien certifié."},{"q":"Pourquoi ai-je obtenu un autre type la dernière fois ?","a":"Les tests courts d’auto-évaluation dépendent de l’humeur et du contexte. Si l’une de vos lettres est proche de 50 %, un petit changement de réponses peut la faire basculer. Regardez les barres de pourcentage, pas seulement les quatre lettres."},{"q":"Mes réponses sont-elles enregistrées ?","a":"Non. Votre type est calculé dans votre navigateur et vos réponses ne sont jamais envoyées à un serveur. Seul le résultat en quatre lettres est ajouté à l’adresse de la page pour pouvoir le partager."}],
+    },
     'focus-timer': {
       name: 'Minuteur Pomodoro',
       short: 'Un minuteur Pomodoro avec pluie, vagues et bruit blanc pour rester concentré.',

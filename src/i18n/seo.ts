@@ -9,6 +9,7 @@ type ToolSeo = Record<ToolId, { slug: string; title: string }>;
 
 export const toolSeo: Record<Locale, Partial<ToolSeo>> = {
   hi: {
+    'personality-test': { slug: "पर्सनैलिटी-टेस्ट", title: "मुफ़्त MBTI-शैली पर्सनैलिटी टेस्ट – 16 टाइप, खूबियाँ और सही करियर" },
     trekking: { slug: 'देशों-के-बेहतरीन-ट्रेक', title: 'देशों के बेहतरीन ट्रेक 2026 – रूट, दूरी और सबसे अच्छा समय' },
     laundromat: { slug: 'सेल्फ़-सर्विस-लॉन्ड्री', title: 'विदेश में सेल्फ़-सर्विस लॉन्ड्री 2026 – 26 शहरों के दाम, समय और भुगतान' },
     'transit-cards': { slug: 'देशों-के-ट्रांसपोर्ट-कार्ड', title: 'देशों के ट्रांसपोर्ट कार्ड 2026 – Suica, Oyster, Octopus कैसे ख़रीदें' },
@@ -26,6 +27,7 @@ export const toolSeo: Record<Locale, Partial<ToolSeo>> = {
     tuner: { slug: 'गिटार-ट्यूनर', title: 'गिटार ट्यूनर ऑनलाइन – माइक से गिटार, उकुलेले, वायलिन ट्यून करें' },
   },
   'zh-hant': {
+    'personality-test': { slug: "mbti-性格測驗", title: "MBTI 免費測驗｜16 型人格測試與適合的職業（非官方）" },
     trekking: { slug: '各國健行推薦', title: '各國健行路線推薦 2026｜熱門步道、距離、難度與最佳季節' },
     laundromat: { slug: '自助洗衣店', title: '海外自助洗衣店 2026｜26 城市洗衣價格・營業時間・付款方式' },
     'transit-cards': { slug: '各國交通卡', title: '各國交通卡購買教學 2026｜Suica、T-money、八達通、Oyster' },
@@ -44,6 +46,7 @@ export const toolSeo: Record<Locale, Partial<ToolSeo>> = {
     tuner: { slug: '吉他調音器', title: '吉他調音器線上｜用麥克風為吉他・烏克麗麗調音' },
   },
   fr: {
+    'personality-test': { slug: "test-de-personnalite", title: "Test de personnalité gratuit type MBTI – 16 profils, forces et métiers adaptés" },
     trekking: { slug: 'meilleurs-treks-par-pays', title: 'Meilleurs treks par pays 2026 – Itinéraires, distance et meilleure saison' },
     laundromat: { slug: 'laveries-libre-service', title: 'Laveries libre-service à l’étranger 2026 – Prix, horaires et paiement dans 26 villes' },
     'transit-cards': { slug: 'cartes-de-transport-par-pays', title: 'Cartes de transport par pays 2026 – Acheter Suica, Oyster, Octopus' },
@@ -64,6 +67,7 @@ export const toolSeo: Record<Locale, Partial<ToolSeo>> = {
     'saas-cost': { slug: 'calculateur-cout-saas', title: 'Calculateur de coûts SaaS – Abonnements logiciels et IA' },
   },
   de: {
+    'personality-test': { slug: "persoenlichkeitstest", title: "Kostenloser Persönlichkeitstest im MBTI-Stil – 16 Typen, Stärken & passende Berufe" },
     trekking: { slug: 'trekking-touren-nach-land', title: 'Die besten Trekkingtouren nach Land 2026 – Routen, Distanz & beste Reisezeit' },
     laundromat: { slug: 'waschsalons', title: 'Waschsalons weltweit 2026 – Preise, Öffnungszeiten & Bezahlung in 26 Städten' },
     'transit-cards': { slug: 'nahverkehrskarten-weltweit', title: 'Nahverkehrskarten weltweit 2026 – Suica, Oyster, Octopus kaufen' },
@@ -84,6 +88,7 @@ export const toolSeo: Record<Locale, Partial<ToolSeo>> = {
     'saas-cost': { slug: 'saas-kostenrechner', title: 'SaaS-Kostenrechner – Software- & KI-Abos berechnen und sparen' },
   },
   ko: {
+    'personality-test': { slug: "mbti-검사", title: "MBTI 무료 검사 - 16가지 성격 유형 테스트와 잘 맞는 직업 (비공식)" },
     trekking: { slug: '나라별-트래킹-추천', title: '나라별 트래킹 추천 2026 - 인기 코스·거리·난이도·추천 시기 총정리' },
     laundromat: { slug: '셀프빨래방', title: '해외 셀프 빨래방 2026 - 도시별 코인빨래방 가격·영업시간·결제 방법' },
     'transit-cards': { slug: '나라별-교통카드', title: '나라별 교통카드 구매 방법 2026 - 스이카·이지카드·옥토퍼스·오이스터 사는 곳' },
@@ -108,6 +113,7 @@ export const toolSeo: Record<Locale, Partial<ToolSeo>> = {
     'image-to-pdf': { slug: '이미지-pdf-변환', title: '이미지 PDF 변환 - JPG·PNG 사진을 PDF로 합치기 무료' },
   },
   ja: {
+    'personality-test': { slug: "性格診断-16タイプ", title: "16タイプ性格診断（MBTI風・無料）｜あなたの性格と向いている仕事" },
     trekking: { slug: '国別-トレッキング', title: '国別おすすめトレッキング2026｜人気コース・距離・難易度・ベストシーズン' },
     laundromat: { slug: '海外コインランドリー', title: '海外のコインランドリー2026｜26都市の料金・営業時間・支払い方法' },
     'transit-cards': { slug: '海外-交通カード', title: '海外の交通カード買い方ガイド2026｜T-money・悠遊卡・オクトパス・オイスター' },
@@ -132,6 +138,7 @@ export const toolSeo: Record<Locale, Partial<ToolSeo>> = {
     'image-to-pdf': { slug: '画像pdf変換', title: '画像をPDFに変換｜JPG・PNGを1つのPDFにまとめる（無料）' },
   },
   es: {
+    'personality-test': { slug: "test-de-personalidad", title: "Test de personalidad gratis estilo MBTI: 16 tipos, fortalezas y profesiones ideales" },
     trekking: { slug: 'mejores-trekkings-por-pais', title: 'Mejores trekkings por país 2026: rutas, distancia y mejor época' },
     laundromat: { slug: 'lavanderias-autoservicio', title: 'Lavanderías de autoservicio 2026: precios, horarios y pago en 26 ciudades' },
     'transit-cards': { slug: 'tarjetas-de-transporte-por-pais', title: 'Tarjetas de transporte por país 2026: cómo comprar Suica, Oyster, Octopus' },
@@ -156,6 +163,7 @@ export const toolSeo: Record<Locale, Partial<ToolSeo>> = {
     'image-to-pdf': { slug: 'convertir-imagenes-a-pdf', title: 'Convertir imágenes a PDF gratis: JPG y PNG a PDF' },
   },
   en: {
+    'personality-test': { slug: "personality-test", title: "Free MBTI-Style Personality Test – 16 Types, Strengths & Best-Fit Careers" },
     trekking: { slug: 'best-treks-by-country', title: 'Best Treks by Country 2026 – Top Hiking Trails, Distance & Best Months' },
     laundromat: { slug: 'laundromats', title: 'Laundromats Abroad 2026 – Prices, Hours & Payment in 26 Cities' },
     'transit-cards': { slug: 'transit-card-guide', title: 'Transit Card Guide by Country 2026 – How to Buy Suica, T-money, Octopus, Oyster' },

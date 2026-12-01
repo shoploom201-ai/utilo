@@ -7,7 +7,7 @@ const en = {
   home: {
     title: 'Free online tools: calculators, study timer, sudoku & language radio',
     intro: 'Quick, private tools for everyday work. No sign-up and no uploads — everything runs on your device.',
-    categories: { travel: 'Travel', car: 'Car & driving', business: 'Business', music: 'Music practice', puzzle: 'Puzzles & brain games', study: 'Focus & study', tax: 'Tax calculators', finance: 'Finance calculators', image: 'Image tools' },
+    categories: { fun: "Fun & quizzes", travel: 'Travel', car: 'Car & driving', business: 'Business', music: 'Music practice', puzzle: 'Puzzles & brain games', study: 'Focus & study', tax: 'Tax calculators', finance: 'Finance calculators', image: 'Image tools' },
   },
   common: {
     privacyNote: 'Runs entirely in your browser. Your numbers and files never leave your device.',
@@ -17,6 +17,13 @@ const en = {
     related: 'More free tools',
   },
   tools: {
+    'personality-test': {
+      name: "16-Type Personality Test (MBTI-style)",
+      short: "Answer 32 quick statements to find your 4-letter type, your strengths and careers that often suit you.",
+      metaDescription: "Free MBTI-style personality test: 32 questions, about 5 minutes. Find your 16-type result (INTJ, ENFP, ISFJ…), strengths, blind spots and careers that often suit your type. No sign-up.",
+      howTo: ["Press Start and rate each statement from “Strongly disagree” to “Strongly agree”.","Answer how you usually are – go with your first reaction.","After 32 statements you get your type, how strongly you lean on each letter, and career ideas. Copy the link to share it."],
+      faq: [{"q":"Is this the official MBTI test?","a":"No. It is a free, unofficial test built on the same four preference pairs (E/I, S/N, T/F, J/P). The official MBTI® assessment is sold by The Myers-Briggs Company and is usually given with a certified practitioner."},{"q":"Why did I get a different type last time?","a":"Short self-report tests are sensitive to mood and context. If one of your letters is close to 50%, a small change in answers can flip it. Look at the percentage bars, not only the four letters."},{"q":"Are my answers stored?","a":"No. Your type is worked out in your browser and your answers are never sent to a server. Only the four-letter result is added to the page address so you can share it."}],
+    },
     'focus-timer': {
       name: 'Pomodoro Focus Timer',
       short: 'A Pomodoro timer with rain, waves and white noise to help you focus.',
