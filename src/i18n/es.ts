@@ -19,6 +19,13 @@ const es: Dict = {
     related: 'Más herramientas gratis',
   },
   tools: {
+    saju: {
+      name: "Sistema coreano de la fortuna: Saju gratis",
+      short: "Con tu fecha y hora de nacimiento verás tu carácter, amor, dinero y trabajo, tu fortuna por año y por mes, y tu dirección, colores y ciudades de la suerte.",
+      metaDescription: "Horóscopo coreano Saju (Cuatro Pilares del Destino) gratis por fecha y hora de nacimiento: amor, dinero, trabajo, 2027 mes a mes, colores, dirección y ciudades de la suerte.",
+      howTo: ["Elige tu fecha de nacimiento.","Añade la hora y el país. Si no sabes la hora, déjala vacía.","Pulsa «Ver mi fortuna». Toca un año para ver ese año y sus doce meses."],
+      faq: [{"q":"¿Qué es el Saju?","a":"Es la lectura tradicional del destino en Corea. Convierte el año, el mes, el día y la hora de nacimiento en cuatro pilares y ocho caracteres. En español se conoce como Cuatro Pilares del Destino, y la versión china se llama BaZi."},{"q":"¿Sirve si no sé mi hora de nacimiento?","a":"Sí. Se leen los otros tres pilares. Con la hora, tu elemento de la suerte y las puntuaciones pueden cambiar un poco."},{"q":"¿Por qué mi pilar de la hora es distinto en otra web?","a":"Tenemos en cuenta los husos horarios antiguos y el horario de verano, y ajustamos la hora a la posición del sol en tu lugar de nacimiento. Usamos un punto típico por zona horaria y cambiamos de día a medianoche. Otras webs pueden usar otras reglas."},{"q":"¿Es fiable?","a":"Los pilares se calculan con la posición del sol, pero la interpretación es una tradición, no una ciencia. Las puntuaciones son una versión simplificada para divertirse."}],
+    },
     'personality-test': {
       name: "Test de personalidad de 16 tipos (estilo MBTI)",
       short: "Responde 32 frases rápidas y descubre tu tipo de 4 letras, tus fortalezas y las profesiones que suelen encajar contigo.",

@@ -20,6 +20,13 @@ const fr = {
     related: 'Autres outils gratuits',
   },
   tools: {
+    saju: {
+      name: "Système de voyance coréen – Saju gratuit",
+      short: "Avec votre date et votre heure de naissance, découvrez votre caractère, l’amour, l’argent, le travail, vos prévisions par année et par mois, ainsi que votre direction, vos couleurs et vos villes porte-bonheur.",
+      metaDescription: "Horoscope coréen Saju (Quatre Piliers du Destin) gratuit par date et heure de naissance : amour, argent, travail, 2027 mois par mois, couleurs, direction et villes porte-bonheur.",
+      howTo: ["Choisissez votre date de naissance.","Ajoutez l’heure et le pays. Si vous ne connaissez pas l’heure, laissez vide.","Appuyez sur « Voir mon horoscope ». Touchez une année pour voir ses prévisions et ses douze mois."],
+      faq: [{"q":"Qu’est-ce que le Saju ?","a":"C’est l’art divinatoire traditionnel de la Corée. L’année, le mois, le jour et l’heure de naissance deviennent quatre piliers et huit caractères. En français, on parle des Quatre Piliers du Destin ; la version chinoise s’appelle BaZi."},{"q":"Est-ce possible sans l’heure de naissance ?","a":"Oui. La lecture se fait avec les trois autres piliers. Avec l’heure, votre élément porte-bonheur et les notes peuvent un peu changer."},{"q":"Pourquoi mon pilier de l’heure est-il différent ailleurs ?","a":"Nous tenons compte des anciens fuseaux horaires et de l’heure d’été, puis nous ajustons l’heure à la position du soleil au lieu de naissance. Nous utilisons un lieu type par fuseau, et le jour change à minuit. D’autres sites suivent d’autres règles."},{"q":"Est-ce fiable ?","a":"Les piliers sont calculés d’après la position du soleil, mais l’interprétation relève de la tradition, pas de la science. Les notes sont une version simplifiée, pour s’amuser."}],
+    },
     'personality-test': {
       name: "Test de personnalité en 16 types (type MBTI)",
       short: "Répondez à 32 affirmations rapides pour découvrir votre type en 4 lettres, vos points forts et les métiers qui vous conviennent souvent.",

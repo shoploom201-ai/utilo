@@ -28,6 +28,7 @@ export const tools = [
   { id: 'trekking', category: 'travel' },
   { id: 'laundromat', category: 'travel' },
   { id: 'personality-test', category: 'fun' },
+  { id: 'saju', category: 'fun' },
 ] as const satisfies readonly { id: string; category: Category }[];
 
 export type ToolId = (typeof tools)[number]['id'];

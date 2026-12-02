@@ -20,6 +20,13 @@ const de = {
     related: 'Weitere kostenlose Tools',
   },
   tools: {
+    saju: {
+      name: "Koreanisches Horoskop-System – Saju kostenlos",
+      short: "Mit Geburtsdatum und Uhrzeit erfährst du mehr über Charakter, Liebe, Geld und Beruf, dein Jahres- und Monatshoroskop sowie Glücksrichtung, Glücksfarben und passende Städte.",
+      metaDescription: "Kostenloses koreanisches Horoskop Saju (Vier Säulen des Schicksals) nach Geburtsdatum und Uhrzeit: Liebe, Geld, Beruf, Jahr 2027 Monat für Monat, Glücksfarben und Städte.",
+      howTo: ["Wähle dein Geburtsdatum.","Gib Geburtszeit und Geburtsland an. Kennst du die Zeit nicht, lass sie leer.","Tippe auf „Mein Horoskop anzeigen“. Mit einem Tipp auf ein Jahr siehst du dieses Jahr und alle zwölf Monate."],
+      faq: [{"q":"Was ist Saju?","a":"Saju ist die traditionelle koreanische Schicksalsdeutung. Geburtsjahr, -monat, -tag und -stunde werden zu vier Säulen mit acht Schriftzeichen. Auf Deutsch heißt das System „Vier Säulen des Schicksals“, die chinesische Variante BaZi."},{"q":"Geht es auch ohne Geburtszeit?","a":"Ja. Dann werden die anderen drei Säulen gedeutet. Mit Uhrzeit können sich Glückselement und Punkte etwas ändern."},{"q":"Warum zeigt eine andere Seite eine andere Stundensäule?","a":"Wir berücksichtigen frühere Zeitzonen und die Sommerzeit und passen die Uhrzeit an den Sonnenstand am Geburtsort an. Pro Zeitzone nutzen wir einen typischen Ort, der Tag wechselt um Mitternacht. Andere Seiten können andere Regeln verwenden."},{"q":"Wie zuverlässig ist das?","a":"Die Säulen werden nach dem Sonnenstand berechnet, die Deutung ist aber Tradition und keine Wissenschaft. Die Punkte sind eine vereinfachte Version zum Spaß."}],
+    },
     'personality-test': {
       name: "Persönlichkeitstest mit 16 Typen (MBTI-Stil)",
       short: "Beantworte 32 kurze Aussagen und erfahre deinen Typ aus vier Buchstaben, deine Stärken und Berufe, die oft zu dir passen.",

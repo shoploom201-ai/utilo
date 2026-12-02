@@ -1,0 +1,408 @@
+---
+// 한국 운세 시스템(사주). 계산: src/lib/saju.ts, 문구: src/data/saju.ts + saju/<lang>.ts
+// 생년월일은 주소·저장소·서버 어디에도 남기지 않음.
+import ToolInfo from '../components/ToolInfo.astro';
+import { t, type Locale } from '../i18n';
+import { SAJU, PLACES, DEFAULT_ZONE, STEM_EMOJI, ANIMAL_EMOJI, EL_COLOR, EL_SWATCH, EL_ARROW, EL_NUMBERS } from '../data/saju';
+import { STEMS } from '../lib/saju';
+
+const { lang } = Astro.props as { lang: Locale };
+const tool = t(lang).tools.saju!;
+const s = SAJU[lang];
+const ui = s.ui;
+const thisYear = new Date().getFullYear();
+const years = Array.from({ length: thisYear - 1920 + 1 }, (_, i) => thisYear - i);
+const monthFmt = new Intl.DateTimeFormat(lang, { month: 'long', timeZone: 'UTC' });
+const months = Array.from({ length: 12 }, (_, i) => monthFmt.format(Date.UTC(2026, i, 1)));
+const order = { en: ['m', 'd', 'y'], ko: ['y', 'm', 'd'], ja: ['y', 'm', 'd'], 'zh-hant': ['y', 'm', 'd'] }[lang as string] ?? ['d', 'm', 'y'];
+
+const region = new Intl.DisplayNames([lang], { type: 'region' });
+const home = PLACES.find((p) => p[1] === DEFAULT_ZONE[lang])![0];
+const places = PLACES.map(([cc, tz, lon]) => {
+  const multi = PLACES.filter((p) => p[0] === cc).length > 1;
+  const zone = new Intl.DateTimeFormat(lang, { timeZone: tz, timeZoneName: 'longGeneric' }).formatToParts(0).find((p) => p.type === 'timeZoneName')!.value;
+  return { cc, tz, lon, label: multi ? `${region.of(cc)} – ${zone}` : region.of(cc)! };
+});
+// 이름이 같은 시간대(시드니·브리즈번)는 도시로 구분
+const labels = places.map((p) => p.label);
+places.forEach((p) => labels.filter((l) => l === p.label).length > 1 && (p.label += ` (${p.tz.split('/').pop()!.replaceAll('_', ' ')})`));
+const collator = new Intl.Collator(lang);
+places.sort((a, b) => Number(b.cc === home) - Number(a.cc === home) || (a.cc === b.cc ? 0 : collator.compare(a.label, b.label)));
+
+const data = JSON.stringify({ s, months, STEM_EMOJI, ANIMAL_EMOJI, EL_COLOR, EL_SWATCH, EL_ARROW, EL_NUMBERS }).replaceAll('<', '\\u003c');
+const areas = [['love', '💕'], ['money', '💰'], ['work', '💼'], ['health', '🌿']] as const;
+---
+
+<h1>{tool.name}</h1>
+<p class="lead">{tool.short}</p>
+
+<section class="card sj" id="sj" data-lang={lang} data-lunar={lang === 'ko' ? 'dangi' : 'chinese'}>
+  <form class="sj-form" novalidate>
+    <fieldset>
+      <legend>{ui.birth}</legend>
+      <div class="sj-date">
+        {
+          order.map((k) => (
+            <select name={k} aria-label={k === 'y' ? ui.year : k === 'm' ? ui.month : ui.day}>
+              <option value="">{k === 'y' ? ui.year : k === 'm' ? ui.month : ui.day}</option>
+              {k === 'y' && years.map((y) => <option value={y}>{y}</option>)}
+              {k === 'm' && months.map((m, i) => <option value={i + 1}>{m}</option>)}
+              {k === 'd' && Array.from({ length: 31 }, (_, i) => <option value={i + 1}>{i + 1}</option>)}
+            </select>
+          ))
+        }
+      </div>
+      {
+        ui.lunar && (
+          <div class="radio-row">
+            <label><input type="radio" name="cal" value="solar" checked /> {ui.lunar.solar}</label>
+            <label><input type="radio" name="cal" value="lunar" /> {ui.lunar.lunar}</label>
+            <label><input type="radio" name="cal" value="leap" /> {ui.lunar.leap}</label>
+          </div>
+        )
+      }
+    </fieldset>
+    <div class="grid-2">
+      <div>
+        <label>{ui.time}<input type="time" name="time" aria-describedby="sj-time-hint" /></label>
+        <p class="note sj-hint" id="sj-time-hint">{ui.timeHint}</p>
+      </div>
+      <label>
+        {ui.place}
+        <select name="place">
+          {places.map((p) => <option value={p.tz} data-lon={p.lon} selected={p.tz === DEFAULT_ZONE[lang]}>{p.label}</option>)}
+        </select>
+      </label>
+    </div>
+    <p class="sj-warn" role="alert" data-warn data-date={ui.badDate} data-time={ui.badTime} hidden></p>
+    <button type="submit" class="btn sj-go">{ui.submit}</button>
+  </form>
+
+  <div class="sj-result" data-result tabindex="-1" hidden>
+    <div class="sj-hero">
+      <span class="sj-emoji" data-o="emoji" aria-hidden="true"></span>
+      <h2 data-o="nick"></h2>
+      <p data-o="me"></p>
+    </div>
+
+    <h3>{ui.chart}</h3>
+    <div class="sj-pillars" data-o="pillars"></div>
+    <p class="sj-sub">{ui.balance}</p>
+    <div class="sj-balance" data-o="balance"></div>
+
+    <div class="sj-cards">
+      <article><h3>💕 {ui.love}</h3><p data-o="love"></p></article>
+      <article><h3>💰 {ui.money}</h3><p data-o="money"></p></article>
+      <article><h3>💼 {ui.work}</h3><p data-o="work"></p></article>
+    </div>
+
+    <h2>🍀 {ui.lucky}</h2>
+    <p data-o="luckyIntro"></p>
+    <dl class="sj-lucky">
+      <div><dt>{ui.direction}</dt><dd data-o="dir"></dd></div>
+      <div><dt>{ui.colors}</dt><dd data-o="colors"></dd></div>
+      <div><dt>{ui.numbers}</dt><dd data-o="numbers"></dd></div>
+      <div class="wide"><dt>{ui.cities}</dt><dd data-o="cities"></dd></div>
+    </dl>
+    <p class="note" data-o="avoid"></p>
+
+    <h2>📅 {ui.yearly}</h2>
+    <div class="sj-years" data-o="years" role="group" aria-label={ui.yearly}></div>
+    <div class="sj-year" aria-live="polite">
+      <p class="sj-total"><strong data-o="total"></strong> <span data-o="verdict"></span></p>
+      <p data-o="verdictText"></p>
+      <div class="chips" data-o="yearRel"></div>
+      <div data-o="halves"></div>
+      <ul class="sj-areas">
+        {
+          areas.map(([k, icon]) => (
+            <li>
+              <span class="sj-area-head"><b>{icon} {ui[k]}</b><span data-score={k}></span></span>
+              <span class="sj-track"><span data-bar={k}></span></span>
+              <span data-text={k}></span>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+
+    <h2>🗓️ <span data-o="monthlyTitle"></span></h2>
+    <p data-o="bestMonths"></p>
+    <ol class="sj-months" data-o="months"></ol>
+
+    <h2>⏰ {ui.timing}</h2>
+    <dl class="sj-lucky">
+      <div><dt>💕 {ui.bestLove}</dt><dd data-o="bestLove"></dd></div>
+      <div><dt>💰 {ui.bestMoney}</dt><dd data-o="bestMoney"></dd></div>
+      <div><dt>💼 {ui.bestWork}</dt><dd data-o="bestWork"></dd></div>
+    </dl>
+
+    <h2>🤝 {ui.match}</h2>
+    <p data-o="match"></p>
+
+    <div class="actions">
+      <button type="button" class="btn ghost" data-copy data-copied={ui.copied}>{ui.copy}</button>
+    </div>
+  </div>
+  <p class="note">{ui.disclaimer}</p>
+</section>
+
+<section>
+  <h2>{ui.allTypes}</h2>
+  <ul class="sj-types">
+    {
+      s.stems.map((x, i) => (
+        <li>
+          <strong>{STEM_EMOJI[i]} {x.nick} <span lang="zh-Hant">{STEMS[i]}</span></strong>
+          <span>{x.me}</span>
+        </li>
+      ))
+    }
+  </ul>
+</section>
+
+<ToolInfo lang={lang} howTo={tool.howTo} faq={tool.faq} />
+<script type="application/json" id="sj-data" is:inline set:html={data} />
+
+<style is:global>
+  .sj, .sj-form, .sj-result { display: grid; gap: 1rem; min-width: 0; }
+  .sj [hidden] { display: none !important; }
+  .sj-date { display: grid; grid-template-columns: repeat(3, 1fr); gap: .5rem; margin: .35rem 0 .5rem; }
+  .sj-date select { width: 100%; min-width: 0; }
+  .sj-hint { margin: .35rem 0 0; }
+  .sj-go { padding: .8rem 1rem; font-size: 1.08rem; }
+  .sj-warn { margin: 0; color: var(--bad); font-weight: 600; }
+  .sj-result { border-top: 1px solid var(--border); padding-top: 1.25rem; outline: 0; }
+  .sj-result > p, .sj-result h3 { margin: 0; }
+  .sj-result h2 { margin: 1.25rem 0 0; }
+  .sj-hero { text-align: center; padding: 1.25rem; border-radius: var(--radius); background: var(--bg); border-top: 5px solid var(--el, var(--accent)); }
+  .sj-hero h2 { margin: .25rem 0 .5rem; font-size: 1.5rem; }
+  .sj-hero p { margin: 0 auto; max-width: 34rem; }
+  .sj-emoji { font-size: 3rem; line-height: 1; }
+  .sj-pillars { display: grid; grid-template-columns: repeat(4, 1fr); gap: .5rem; text-align: center; }
+  .sj-pillar { display: grid; gap: .3rem; align-content: start; min-width: 0; }
+  .sj-pillar small { color: var(--muted); font-size: .8rem; }
+  .sj-pillar b { display: grid; place-items: center; padding: .45rem .2rem; border-radius: 10px; color: #fff; font-size: 1.6rem; line-height: 1.2; }
+  .sj-pillar b small { color: #fff; font-size: .78rem; font-weight: 500; }
+  .sj-pillar b.none { color: var(--muted); border: 1px dashed var(--border); min-height: 4.2rem; }
+  .sj-pillar.me b:first-of-type { box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--accent); }
+  .sj-result > .sj-sub { font-weight: 600; font-size: .92rem; }
+  .sj-balance { display: grid; grid-template-columns: repeat(5, 1fr); gap: .4rem; text-align: center; font-size: .85rem; }
+  .sj-balance span { display: grid; border-radius: 8px; padding: .35rem .2rem; border: 1px solid var(--border); background: var(--bg); border-bottom: 4px solid var(--c); }
+  .sj-balance b { font-size: 1.15rem; }
+  .sj-cards { display: grid; gap: .75rem; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+  .sj-cards article { padding: 1rem; border-radius: var(--radius); background: var(--bg); }
+  .sj-cards h3 { font-size: 1rem; margin-bottom: .35rem; }
+  .sj-cards p { margin: 0; }
+  .sj-lucky { margin: 0; display: grid; gap: .6rem; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); }
+  .sj-lucky > div { padding: .8rem 1rem; border-radius: var(--radius); background: var(--bg); }
+  .sj-lucky .wide { grid-column: 1 / -1; }
+  .sj-lucky dt { color: var(--muted); font-size: .85rem; }
+  .sj-lucky dd { margin: .15rem 0 0; font-weight: 700; }
+  .sj-lucky dd p { margin: .15rem 0; font-weight: 400; }
+  .sj-sw { display: inline-block; width: 1.1rem; height: 1.1rem; border-radius: 50%; border: 1px solid var(--muted); margin-right: .25rem; vertical-align: -2px; }
+  .sj-years { display: grid; grid-template-columns: repeat(auto-fill, minmax(72px, 1fr)); gap: .4rem; }
+  .sj-years button { font: inherit; font-size: .95rem; display: grid; padding: .4rem; border-radius: 10px; border: 1px solid var(--border); background: var(--bg); color: var(--text); cursor: pointer; }
+  .sj-years small { color: inherit; opacity: .8; }
+  .sj-years button[aria-pressed='true'] { background: var(--accent); border-color: var(--accent); color: var(--accent-text); font-weight: 700; }
+  .sj-year { display: grid; gap: .75rem; padding: 1rem; border-radius: var(--radius); border: 1px solid var(--border); }
+  .sj-year p { margin: 0; }
+  .sj-year h4 { margin: .5rem 0 .15rem; }
+  .sj-total strong { font-size: 2.2rem; line-height: 1; margin-right: .3rem; }
+  .sj-total span { font-weight: 700; font-size: 1.1rem; }
+  .sj-tag { display: inline-block; font-size: .82rem; font-weight: 600; padding: .15rem .6rem; border-radius: 999px; border: 1px solid var(--border); background: var(--bg); }
+  .sj-tag.clash { border-color: var(--bad); color: var(--bad); }
+  .sj-areas { list-style: none; margin: 0; padding: 0; display: grid; gap: .9rem; }
+  .sj-areas li { display: grid; gap: .25rem; }
+  .sj-area-head { display: flex; justify-content: space-between; font-variant-numeric: tabular-nums; }
+  .sj-track { height: 8px; border-radius: 999px; background: var(--border); overflow: hidden; }
+  .sj-track span { display: block; height: 100%; border-radius: 999px; background: var(--accent); }
+  .sj-months { list-style: none; margin: 0; padding: 0; display: grid; gap: .6rem; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); }
+  .sj-months li { padding: .8rem .9rem; border-radius: var(--radius); border: 1px solid var(--border); background: var(--bg); display: grid; gap: .35rem; align-content: start; }
+  .sj-months li.best { border-color: var(--good); box-shadow: inset 0 0 0 1px var(--good); }
+  .sj-months p { margin: 0; font-size: .94rem; }
+  .sj-types { list-style: none; padding: 0; margin: 0; display: grid; gap: .6rem; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); }
+  .sj-types li { padding: .8rem .9rem; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); }
+  .sj-types strong { display: block; }
+  .sj-types strong span { color: var(--accent); }
+  .sj-types li > span { font-size: .92rem; color: var(--muted); }
+  .sj:lang(ko), .sj-types:lang(ko) { word-break: keep-all; }
+</style>
+
+<script>
+  import type { SajuText } from '../data/saju';
+  import {
+    buildChart, read, luck, match, yearPillar, monthPillar, lunarToSolar, stemEl, branchEl,
+    STEMS, BRANCHES, STEMS_KO, BRANCHES_KO, type Chart, type Luck, type Reading,
+  } from '../lib/saju';
+
+  const root = document.getElementById('sj') as HTMLElement;
+  const D = JSON.parse(document.getElementById('sj-data')!.textContent!) as {
+    s: SajuText; months: string[]; STEM_EMOJI: string[]; ANIMAL_EMOJI: string[]; EL_COLOR: string[]; EL_SWATCH: string[][]; EL_ARROW: string[]; EL_NUMBERS: string[];
+  };
+  const { s } = D;
+  const ui = s.ui;
+  const form = root.querySelector('form') as HTMLFormElement;
+  const warn = root.querySelector('[data-warn]') as HTMLElement;
+  const result = root.querySelector('[data-result]') as HTMLElement;
+  const out = (k: string) => root.querySelector(`[data-o="${k}"]`) as HTMLElement;
+  const field = (n: string) => form.elements.namedItem(n) as HTMLSelectElement & HTMLInputElement;
+  const list = (items: string[]) => items.join(/^(ja|zh)/.test(root.dataset.lang!) ? '、' : ', ');
+  const verdict = (n: number) => s.verdicts[n >= 78 ? 0 : n >= 68 ? 1 : n >= 56 ? 2 : 3];
+  const AREAS = ['love', 'money', 'work', 'health'] as const;
+
+  let chart: Chart;
+  let reading: Reading;
+  let year: number;
+
+  // 방문자 시간대가 목록에 있고 같은 언어권 기본값과 다르면 그곳을 기본으로 (예: 멕시코에서 스페인어 페이지)
+  const zone = Intl.DateTimeFormat().resolvedOptions().timeZone;
+  const here = [...field('place').options].find((o) => o.value === zone);
+  if (here) field('place').value = here.value;
+
+  const tags = (l: Luck) => l.rel.map((r) => `<span class="sj-tag ${r}">${s.rel[r].label}</span>`).join(' ');
+
+  function showYear(y: number) {
+    year = y;
+    const l = luck(chart, reading, yearPillar(y));
+    out('years').querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(Number(b.dataset.y) === y)));
+    out('total').textContent = String(l.total);
+    out('verdict').textContent = verdict(l.total).label;
+    out('verdictText').textContent = verdict(l.total).text;
+    out('yearRel').innerHTML = tags(l);
+    const a = s.groups[l.stemGroup];
+    const b = s.groups[l.branchGroup];
+    const half = (title: string, g: typeof a) => `<h4>${title}: ${g.title}</h4><p>${g.text}</p>`;
+    out('halves').innerHTML =
+      (a === b ? half(ui.allYear, a) : half(ui.firstHalf, a) + half(ui.secondHalf, b)) + l.rel.map((r) => `<p>· ${s.rel[r].text}</p>`).join('');
+    const from = { love: b, money: b, work: a, health: a };
+    AREAS.forEach((k) => {
+      root.querySelector(`[data-score="${k}"]`)!.textContent = String(l[k]);
+      (root.querySelector(`[data-bar="${k}"]`) as HTMLElement).style.width = `${l[k]}%`;
+      root.querySelector(`[data-text="${k}"]`)!.textContent = from[k][k];
+    });
+
+    const ms = D.months.map((_, i) => luck(chart, reading, monthPillar(y, i + 1)));
+    const best = ms.map((m, i) => ({ i, v: m.total })).sort((p, q) => q.v - p.v).slice(0, 3).map((m) => m.i).sort((p, q) => p - q);
+    out('monthlyTitle').textContent = ui.monthly.replace('{year}', String(y));
+    out('bestMonths').textContent = ui.bestMonths.replace('{months}', list(best.map((i) => D.months[i])));
+    out('months').innerHTML = ms
+      .map(
+        (m, i) =>
+          `<li class="${best.includes(i) ? 'best' : ''}"><span class="sj-area-head"><b>${D.months[i]}</b><span>${m.total} · ${verdict(m.total).label}</span></span>` +
+          `<span class="sj-track"><span style="width:${m.total}%"></span></span><p>${s.gods[m.god]}</p>${m.rel.length ? `<div class="chips">${tags(m)}</div>` : ''}</li>`,
+      )
+      .join('');
+  }
+
+  function render() {
+    const ds = chart.day.stem;
+    const me = s.stems[ds];
+    const el = stemEl(ds);
+    const hero = root.querySelector('.sj-hero') as HTMLElement;
+    hero.style.setProperty('--el', D.EL_COLOR[el]);
+    out('emoji').textContent = D.STEM_EMOJI[ds];
+    out('nick').textContent = `${me.nick} (${STEMS[ds]} · ${s.elements[el].name})`;
+    (['me', 'love', 'money', 'work'] as const).forEach((k) => (out(k).textContent = me[k]));
+
+    const cell = (ch: string, ko: string, name: string, e: number) => `<b style="background:${D.EL_COLOR[e]}"><span lang="zh-Hant">${ch}</span><small>${ko} · ${name}</small></b>`;
+    out('pillars').innerHTML = [chart.year, chart.month, chart.day, chart.hour]
+      .map((p, i) => {
+        const body = p
+          ? cell(STEMS[p.stem], STEMS_KO[p.stem], s.elements[stemEl(p.stem)].name, stemEl(p.stem)) +
+            cell(BRANCHES[p.branch], BRANCHES_KO[p.branch], s.elements[branchEl(p.branch)].name, branchEl(p.branch)) +
+            `<small>${D.ANIMAL_EMOJI[p.branch]} ${s.animals[p.branch]}</small>`
+          : `<b class="none">?</b><small>${ui.unknown}</small>`;
+        return `<div class="sj-pillar${i === 2 ? ' me' : ''}"><small>${ui.pillars[i]}</small>${body}</div>`;
+      })
+      .join('');
+    out('balance').innerHTML = reading.counts.map((n, i) => `<span style="--c:${D.EL_COLOR[i]}">${s.elements[i].name}<b>${n}</b></span>`).join('');
+
+    const L = reading.lucky;
+    const le = s.elements[L];
+    out('luckyIntro').textContent = ui.luckyIntro.replace('{el}', le.name) + (/^(ja|zh)/.test(root.dataset.lang!) ? '' : ' ') + le.tip;
+    out('dir').textContent = `${D.EL_ARROW[L]} ${le.dir}`;
+    out('colors').innerHTML = D.EL_SWATCH[L].map((c) => `<span class="sj-sw" style="background:${c}"></span>`).join('') + ` ${le.colors}`;
+    out('numbers').textContent = D.EL_NUMBERS[L];
+    out('cities').innerHTML = `<p><b>${ui.home}</b> ${le.home}</p><p><b>${ui.world}</b> ${le.world}</p><p class="note">${le.why}</p>`;
+    out('avoid').textContent = ui.avoid.replace('{colors}', s.elements[reading.avoid].colors);
+
+    const now = new Date();
+    const first = now.getFullYear();
+    const span = Array.from({ length: 10 }, (_, i) => first + i);
+    const lucks = span.map((y) => luck(chart, reading, yearPillar(y)));
+    out('years').innerHTML = span.map((y, i) => `<button type="button" data-y="${y}">${y}<small>${lucks[i].total}</small></button>`).join('');
+    const top = (k: 'love' | 'money' | 'work') =>
+      span.map((y, i) => ({ y, v: lucks[i][k] })).sort((a, b) => b.v - a.v || a.y - b.y).slice(0, 2).map((x) => x.y).sort().join(' · ');
+    out('bestLove').textContent = top('love');
+    out('bestMoney').textContent = top('money');
+    out('bestWork').textContent = top('work');
+
+    const mt = match(chart);
+    out('match').textContent = ui.matchText
+      .replace('{type}', `${D.STEM_EMOJI[mt.stem]} ${s.stems[mt.stem].nick}`)
+      .replace('{animals}', list(mt.animals.map((a) => `${D.ANIMAL_EMOJI[a]} ${s.animals[a]}`)));
+
+    // 연말(11월~)에는 새해 운세부터
+    showYear(now.getMonth() >= 10 ? first + 1 : first);
+  }
+
+  const fail = (msg: string, focus: string) => {
+    warn.textContent = msg;
+    warn.hidden = false;
+    result.hidden = true;
+    field(focus).focus();
+  };
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    warn.hidden = true;
+    let y = Number(field('y').value);
+    let m = Number(field('m').value);
+    let d = Number(field('d').value);
+    const cal = new FormData(form).get('cal') ?? 'solar';
+    const missing = !y ? 'y' : !m ? 'm' : !d ? 'd' : '';
+    if (missing) return fail(warn.dataset.date!, missing);
+    if (cal !== 'solar') {
+      const solar = lunarToSolar(y, m, d, cal === 'leap', root.dataset.lunar as 'dangi' | 'chinese');
+      if (!solar) return fail(warn.dataset.date!, 'd');
+      ({ y, m, d } = solar);
+    } else if (new Date(Date.UTC(y, m - 1, d)).getUTCDate() !== d) return fail(warn.dataset.date!, 'd');
+    const time = field('time');
+    if (time.validity.badInput) return fail(warn.dataset.time!, 'time');
+    const [hh, mm] = time.value.split(':').map(Number);
+    const place = field('place').selectedOptions[0];
+    chart = buildChart({ y, m, d, minutes: time.value ? hh * 60 + mm : null, timeZone: place.value, longitude: Number(place.dataset.lon) });
+    reading = read(chart);
+    render();
+    result.hidden = false;
+    result.focus({ preventScroll: true });
+    result.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+  });
+
+  out('years').addEventListener('click', (e) => {
+    const b = (e.target as HTMLElement).closest('button');
+    if (b) showYear(Number(b.dataset.y));
+  });
+
+  // 생년월일 없이 결과 요약과 페이지 주소만 복사
+  const copyBtn = root.querySelector('[data-copy]') as HTMLButtonElement;
+  const copyLabel = copyBtn.textContent;
+  copyBtn.addEventListener('click', async () => {
+    const le = s.elements[reading.lucky];
+    const text = [
+      `${out('emoji').textContent} ${out('nick').textContent}`,
+      `${year}: ${out('total').textContent} · ${out('verdict').textContent}`,
+      `${ui.colors}: ${le.colors}`,
+      `${ui.direction}: ${le.dir}`,
+      location.origin + location.pathname,
+    ].join('\n');
+    try {
+      await navigator.clipboard.writeText(text);
+      copyBtn.textContent = copyBtn.dataset.copied!;
+      setTimeout(() => (copyBtn.textContent = copyLabel), 1500);
+    } catch {
+      /* 클립보드 사용 불가 */
+    }
+  });
+</script>

@@ -17,6 +17,13 @@ const en = {
     related: 'More free tools',
   },
   tools: {
+    saju: {
+      name: "Korean Fortune System – Free Saju Reading",
+      short: "Enter your birth date and time to see your personality, love, money and career luck, yearly and monthly fortunes, and your lucky direction, colors and cities.",
+      metaDescription: "Free Korean Saju (Four Pillars of Destiny) reading from your birth date and time. Love, money and career, 2027 yearly and monthly fortune, lucky colors, direction and cities. No sign-up.",
+      howTo: ["Choose your date of birth.","Add your time and country of birth. If you don’t know the time, leave it empty.","Press “Read my fortune”. Tap a year to see that year and all twelve months."],
+      faq: [{"q":"What is Saju?","a":"Saju is Korea’s traditional fortune reading. It turns your birth year, month, day and hour into four pillars and eight characters. In English it’s known as the Four Pillars of Destiny, and the Chinese version is called BaZi."},{"q":"Can I use it without my birth time?","a":"Yes. You’ll get a reading from the other three pillars. Adding the time can change your lucky element and scores a little."},{"q":"Why is my hour pillar different on another site?","a":"We take old time zones and daylight saving into account, then adjust the clock to the sun’s position where you were born. We use one typical location per time zone and change the day at midnight. Other sites may use other rules."},{"q":"How accurate is it?","a":"The pillars are calculated from the sun’s position, but the fortune itself is a tradition, not science. The scores are a simplified, just-for-fun version of the old rules."}],
+    },
     'personality-test': {
       name: "16-Type Personality Test (MBTI-style)",
       short: "Answer 32 quick statements to find your 4-letter type, your strengths and careers that often suit you.",
