@@ -1,5 +1,6 @@
 ---
 // 도시별 셀프 빨래방 페이지. 예: /ko/셀프빨래방/도쿄/, /en/laundromats/tokyo/, /ja/海外コインランドリー/ソウル/
+// 도시마다 틀이 같은 페이지라 검색 색인에서 뺌(noindex). 다시 색인하려면 아래 noindex 와 astro.config.mjs 의 cityPage 조건을 함께 지우세요.
 // 데이터: src/data/laundromats.ts · 문구: 각 언어 사전의 tools.laundromat.ui
 import Base from '../../../layouts/Base.astro';
 import AdSlot from '../../../components/AdSlot.astro';
@@ -61,7 +62,7 @@ const jsonLd = [
 ];
 ---
 
-<Base lang={lang} title={title} description={description} paths={cityPaths(city)} jsonLd={jsonLd}>
+<Base lang={lang} title={title} description={description} paths={cityPaths(city)} jsonLd={jsonLd} noindex>
   <nav class="crumbs"><a href={hub}>← {ui.allCities}</a></nav>
   <h1>{fill(ui.cityH1)}</h1>
   <p class="lead">{fill(ui.cityLead)}</p>

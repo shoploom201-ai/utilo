@@ -1,10 +1,19 @@
 ---
-// 루트(/) 페이지: 언어 선택 (x-default). 검색엔진이 각 언어 페이지를 찾도록 자동 이동은 하지 않습니다.
+// 루트(/) 페이지: 사이트 소개 + 언어 선택 (x-default). 검색엔진이 각 언어 페이지를 찾도록 자동 이동은 하지 않습니다.
 import '../styles/global.css';
 import { locales, defaultLocale, t } from '../i18n';
 import { SITE } from '../site';
+import { Image } from 'astro:assets';
+import { toolPath, type ToolId } from '../tools';
+import { postsFor, postPath } from '../lib/blog';
 
 const site = Astro.site ?? new URL('https://example.com');
+const en = t(defaultLocale);
+const home = `/${defaultLocale}/`;
+const title = `${SITE.name} — Free online tools and practical guides`;
+const description = 'Free calculators, image tools, study timers, music practice tools and travel guides in eight languages. No sign-up needed.';
+const featured: ToolId[] = ['loan-calculator', 'compound-interest-calculator', 'vat-calculator', 'import-cost', 'image-compressor', 'image-to-pdf', 'focus-timer', 'sudoku', 'transit-cards'];
+const latest = (await postsFor(defaultLocale)).slice(0, 3);
 ---
 
 <!doctype html>
@@ -12,8 +21,8 @@ const site = Astro.site ?? new URL('https://example.com');
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{SITE.name}</title>
-    <meta name="description" content="Kitwise: free online calculators, study tools, sudoku and language radio in English, 한국어, 日本語 and Español. Choose your language." />
+    <title>{title}</title>
+    <meta name="description" content={description} />
     <link rel="canonical" href={new URL('/', site).href} />
     {locales.map((l) => <link rel="alternate" hreflang={l} href={new URL(`/${l}/`, site).href} />)}
     <link rel="alternate" hreflang="x-default" href={new URL('/', site).href} />
@@ -29,8 +38,17 @@ const site = Astro.site ?? new URL('https://example.com');
     }
   </head>
   <body>
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="/">{SITE.name}</a>
+        <nav class="header-nav"><a href={`${home}blog/`}>Blog</a></nav>
+      </div>
+    </header>
     <main class="wrap">
-      <h1>{SITE.name}</h1>
+      <h1>Free online tools and practical guides</h1>
+      <p class="lead">{SITE.name} helps with everyday jobs: work out a loan payment, shrink a photo, time a study session or plan a trip. There is no sign-up, and calculations and image processing run in your browser.</p>
+
+      <h2>Choose your language</h2>
       <ul class="tool-grid">
         {
           locales.map((l) => (
@@ -43,6 +61,52 @@ const site = Astro.site ?? new URL('https://example.com');
           ))
         }
       </ul>
+
+      <h2>Tools to start with</h2>
+      <ul class="tool-grid">
+        {
+          featured.map((id) => (
+            <li>
+              <a class="card" href={toolPath(defaultLocale, id)}>
+                <strong>{en.tools[id]!.name}</strong>
+                <span>{en.tools[id]!.short}</span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+      <p><a href={home}>See all tools in English →</a></p>
+
+      <h2>Latest from the blog</h2>
+      <ul class="post-grid">
+        {
+          latest.map((p) => (
+            <li>
+              <a class="post-card" href={postPath(p)}>
+                <Image src={p.data.cover} alt={p.data.coverAlt} widths={[400, 640]} sizes="(max-width: 600px) 100vw, 280px" />
+                <div class="post-card__body">
+                  <h3>{p.data.title}</h3>
+                  <p>{p.data.description}</p>
+                </div>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+
+      <h2>About {SITE.name}</h2>
+      <p>Tax rates are checked against official sources, and guides that depend on prices or rules show the month they were last reviewed. Calculator results are estimates, so please confirm important decisions with the official source or a professional.</p>
+      <p>Read more <a href={`${home}about/`}>about the site</a>, or <a href={`${home}contact/`}>tell us</a> if you find a mistake.</p>
     </main>
+    <footer class="site-footer">
+      <div class="wrap footer-inner">
+        <nav>
+          <a href={`${home}about/`}>{en.footer.about}</a>
+          <a href={`${home}privacy/`}>{en.footer.privacy}</a>
+          <a href={`${home}contact/`}>{en.footer.contact}</a>
+        </nav>
+        <p>© {new Date().getFullYear()} {SITE.name}. {en.footer.note}</p>
+      </div>
+    </footer>
   </body>
 </html>
