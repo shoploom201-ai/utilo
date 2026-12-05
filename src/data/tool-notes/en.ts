@@ -4,6 +4,11 @@ import type { ToolNotes } from './types';
 const en: ToolNotes = {
   labels: { how: 'How it works', example: 'Worked example', mistakes: 'Common mistakes' },
   notes: {
+    'char-count': {
+      how: ["Characters are counted as you see them on screen, so an emoji such as 👍🏽 counts as one. “Characters” includes spaces and line breaks; “Characters (no spaces)” leaves them out.", "A word is any run of text between spaces or line breaks that contains a letter or a number. Sentences end at a full stop, question mark, exclamation mark or line break. Reading time uses about 238 words per minute."],
+      example: "“I learned to code by breaking things.” has 7 words, 37 characters and 31 characters without spaces. At 238 words per minute it takes about 2 seconds to read.",
+      mistakes: ["Counting characters when the limit is in words, or the other way round. A 500-word essay is usually about 2,500 to 3,000 characters.", "Forgetting that X counts links and some characters differently from a plain character count, so leave a little room under 280.", "Leaving the title or reference list in the box when your limit is for the main text only."],
+    },
     'image-compressor': {
       how: [
         'Your browser decodes the image, draws it onto a canvas at the width you chose, and encodes it again in the new format. The quality slider sets how much detail the JPEG or WebP encoder may throw away; PNG is lossless, so the slider does nothing there.',

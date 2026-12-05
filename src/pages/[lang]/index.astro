@@ -7,6 +7,8 @@ import { radioTargets, radioPath } from '../../i18n/seo';
 import AdSlot from '../../components/AdSlot.astro';
 import { Image } from 'astro:assets';
 import { postsFor, postPath, blogUi } from '../../lib/blog';
+import ToolCard from '../../components/ToolCard.astro';
+import { toolIcon, categoryTone, heroUi } from '../../lib/look';
 
 export const getStaticPaths = localeStaticPaths;
 const lang = Astro.params.lang as Locale;
@@ -14,6 +16,11 @@ const d = t(lang);
 const site = Astro.site ?? new URL('https://example.com');
 const latest = (await postsFor(lang)).slice(0, 3);
 const bu = blogUi[lang];
+const hu = heroUi[lang];
+const all = toolsFor(lang);
+const usedCats = categories.filter((c) => all.some((tool) => tool.category === c));
+// 히어로 오른쪽 아이콘 모자이크: 분야가 겹치지 않게 앞에서부터 9개
+const mosaic = usedCats.map((c) => all.find((tool) => tool.category === c)!).concat(all).filter((v, i, a) => a.indexOf(v) === i).slice(0, 9);
 const jsonLd = [
   {
     '@context': 'https://schema.org',
@@ -27,20 +34,38 @@ const jsonLd = [
 ---
 
 <Base lang={lang} title={d.home.title} description={d.tagline} paths={samePaths('/')} jsonLd={jsonLd} isHome xDefaultPath="/">
-  <h1>{d.home.title}</h1>
-  <p class="lead">{d.home.intro}</p>
+  <section class="hero">
+    <div class="hero-text">
+      <ul class="hero-facts">
+        <li><b>{all.length}</b>{hu.tools}</li>
+        <li>{hu.langs}</li>
+        <li>{hu.free}</li>
+      </ul>
+      <h1>{d.home.title}</h1>
+      <p class="lead">{d.home.intro}</p>
+      <nav class="cat-nav" aria-label={hu.browse}>
+        {usedCats.map((cat) => <a href={`#${cat}`} style={`--tone:${categoryTone[cat]}`}>{d.home.categories[cat]}</a>)}
+      </nav>
+    </div>
+    <ul class="hero-mosaic" aria-hidden="true">
+      {mosaic.map((tool) => (
+        <li><a href={toolPath(lang, tool.id)} tabindex="-1" style={`--tone:${categoryTone[tool.category]}`} title={d.tools[tool.id]!.name}>{toolIcon[tool.id]}</a></li>
+      ))}
+    </ul>
+  </section>
   {
     d.radio && radioTargets(lang).length > 0 && (
-      <section>
-        <h2>📻 {d.radio.category}</h2>
+      <section class="home-section" id="radio">
+        <h2><span class="dot" style={`--tone:${categoryTone.radio}`} />{d.radio.category}</h2>
         <ul class="tool-grid">
           {radioTargets(lang).map(({ target, title }) => (
-            <li>
-              <a class="card" href={radioPath(lang, target)}>
-                <strong>{d.radio!.name.replaceAll('{target}', new Intl.DisplayNames([lang], { type: 'language' }).of(target) ?? target)}</strong>
-                <span>{title}</span>
-              </a>
-            </li>
+            <ToolCard
+              href={radioPath(lang, target)}
+              icon="📻"
+              tone={categoryTone.radio}
+              name={d.radio!.name.replaceAll('{target}', new Intl.DisplayNames([lang], { type: 'language' }).of(target) ?? target)}
+              short={title}
+            />
           ))}
         </ul>
       </section>
@@ -48,34 +73,31 @@ const jsonLd = [
   }
   <!-- ② 홈 화면 중간 (라디오 묶음 다음) -->
   <AdSlot lang={lang} position="inContent" />
+  <div class="cat-board">
   {
-    categories.map((cat) => (
-      <section>
-        <h2>{d.home.categories[cat]}</h2>
+    usedCats.map((cat) => (
+      <section class="home-section" id={cat}>
+        <h2><span class="dot" style={`--tone:${categoryTone[cat]}`} />{d.home.categories[cat]}</h2>
         <ul class="tool-grid">
-          {toolsFor(lang)
+          {all
             .filter((tool) => tool.category === cat)
             .map((tool) => (
-              <li>
-                <a class="card" href={toolPath(lang, tool.id)}>
-                  <strong>{d.tools[tool.id]!.name}</strong>
-                  <span>{d.tools[tool.id]!.short}</span>
-                </a>
-              </li>
+              <ToolCard href={toolPath(lang, tool.id)} icon={toolIcon[tool.id]} tone={categoryTone[cat]} name={d.tools[tool.id]!.name} short={d.tools[tool.id]!.short} />
             ))}
         </ul>
       </section>
     ))
   }
+  </div>
   {
     latest.length > 0 && (
-      <section>
-        <h2>📝 {bu.latest}</h2>
+      <section class="home-section">
+        <h2><span class="dot" />{bu.latest}</h2>
         <ul class="post-grid">
           {latest.map((p) => (
             <li>
               <a class="post-card" href={postPath(p)}>
-                <Image src={p.data.cover} alt={p.data.coverAlt} widths={[400, 640]} sizes="(max-width: 600px) 100vw, 280px" />
+                <Image src={p.data.cover} alt={p.data.coverAlt} widths={[400, 640]} sizes="(max-width: 600px) 100vw, 360px" />
                 <div class="post-card__body">
                   <h3>{p.data.title}</h3>
                   <p>{p.data.description}</p>
@@ -84,7 +106,7 @@ const jsonLd = [
             </li>
           ))}
         </ul>
-        <p><a href={`/${lang}/blog/`}>{bu.all} →</a></p>
+        <p><a class="more-link" href={`/${lang}/blog/`}>{bu.all} →</a></p>
       </section>
     )
   }

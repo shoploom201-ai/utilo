@@ -4,6 +4,11 @@ import type { ToolNotes } from './types';
 const de: ToolNotes = {
   labels: { how: 'So funktioniert es', example: 'Rechenbeispiel', mistakes: 'Häufige Fehler' },
   notes: {
+    'char-count': {
+      how: ["Zeichen werden so gezählt, wie man sie sieht, ein Emoji wie 👍🏽 zählt also als eins. „Mit Leerzeichen“ enthält Leerzeichen und Zeilenumbrüche, „ohne Leerzeichen“ nicht.", "Ein Wort ist alles zwischen Leerzeichen oder Zeilenumbrüchen mit mindestens einem Buchstaben oder einer Ziffer. Die Lesezeit rechnet mit etwa 179 Wörtern pro Minute, einem Durchschnitt für Deutsch."],
+      example: "„Ich habe Programmieren gelernt, indem ich Dinge kaputt gemacht habe.“ hat 10 Wörter, 68 Zeichen mit und 59 Zeichen ohne Leerzeichen.",
+      mistakes: ["Die Normseite mit „1.800 Zeichen ohne Leerzeichen“ verwechseln. Gemeint sind meist 1.800 Zeichen mit Leerzeichen.", "Bei Bewerbungsportalen nicht prüfen, ob mit oder ohne Leerzeichen gezählt wird.", "Überschrift und Literaturverzeichnis mitzählen, wenn die Grenze nur für den Haupttext gilt."],
+    },
     'image-compressor': {
       how: [
         'Der Browser öffnet das Bild, zeichnet es in der gewählten Breite auf eine Leinwand (Canvas) und speichert es im neuen Format neu. Der Qualitätsregler bestimmt, wie viele Details JPEG oder WebP weglassen dürfen; PNG ist verlustfrei, dort bewirkt der Regler nichts.',

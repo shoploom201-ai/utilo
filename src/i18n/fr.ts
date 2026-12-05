@@ -10,7 +10,7 @@ const fr = {
   home: {
     title: 'Outils gratuits en ligne : calculatrices, minuteur, sudoku et radio',
     intro: 'Des outils rapides pour le quotidien, sans inscription ni envoi de fichiers. Tout fonctionne sur votre appareil.',
-    categories: { fun: "Tests & quiz", travel: 'Voyage', car: 'Auto', business: 'Entreprise', music: 'Pratique musicale', puzzle: 'Jeux de réflexion', study: 'Concentration et études', tax: 'Calcul de taxes', finance: 'Calculatrices financières', image: 'Outils image' },
+    categories: { writing: 'Écriture', fun: "Tests & quiz", travel: 'Voyage', car: 'Auto', business: 'Entreprise', music: 'Pratique musicale', puzzle: 'Jeux de réflexion', study: 'Concentration et études', tax: 'Calcul de taxes', finance: 'Calculatrices financières', image: 'Outils image' },
   },
   common: {
     privacyNote: 'Fonctionne entièrement dans votre navigateur. Vos chiffres et fichiers ne quittent jamais votre appareil.',
@@ -20,6 +20,13 @@ const fr = {
     related: 'Autres outils gratuits',
   },
   tools: {
+    'char-count': {
+      name: "Compteur de mots",
+      short: "Collez votre texte pour compter les mots, les caractères avec et sans espaces, les phrases et le temps de lecture en direct. Fixez un objectif.",
+      metaDescription: "Compteur de mots et de caractères gratuit : mots, caractères espaces compris ou non, phrases, paragraphes, temps de lecture et de parole en temps réel. Objectifs pour feuillet, lettre de motivation, post X. Sans inscription.",
+      howTo: ["Tapez ou collez votre texte dans le cadre. Les chiffres changent aussitôt.", "Choisissez un objectif comme « Lettre de motivation · 300 mots » ou saisissez votre propre limite pour voir ce qu’il reste.", "Sélectionnez une partie du texte pour ne compter que celle-ci."],
+      faq: [{"q": "Les espaces comptent-ils comme des caractères ?", "a": "Dans « Caractères (espaces compris) », oui, ainsi que les retours à la ligne. « Caractères sans espaces » les retire. Vérifiez ce que demande votre école, votre éditeur ou le formulaire."}, {"q": "Comment les mots sont-ils comptés ?", "a": "Un mot est un groupe de caractères entre deux espaces ou retours à la ligne qui contient au moins une lettre ou un chiffre. « L’homme » compte pour un mot, comme dans la plupart des traitements de texte."}, {"q": "Comment le temps de lecture est-il calculé ?", "a": "Nous divisons le nombre de mots par une vitesse moyenne de lecture d’environ 195 mots par minute en français, et le temps de parole par environ 140. Ce sont des estimations."}, {"q": "Mon texte est-il enregistré ou envoyé ?", "a": "Rien n’est envoyé. Le texte est enregistré seulement dans ce navigateur pour ne pas le perdre en rechargeant. Cliquez sur « Tout effacer » sur un ordinateur partagé."}],
+    },
     saju: {
       name: "Système de voyance coréen – Saju gratuit",
       short: "Avec votre date et votre heure de naissance, découvrez votre caractère, l’amour, l’argent, le travail, vos prévisions par année et par mois, ainsi que votre direction, vos couleurs et vos villes porte-bonheur.",

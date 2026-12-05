@@ -1,0 +1,258 @@
+// 글자수 세기 화면 문구 (8개 언어). 계산: src/lib/charcount.ts, 화면: src/widgets/CharCount.astro
+// 언어마다 그 나라 사람이 주로 확인하는 숫자를 큰 칸(main)에 둡니다.
+import type { Locale } from '../i18n';
+
+export type StatKey =
+  | 'chars' | 'noSpace' | 'words' | 'sentences' | 'lines' | 'paragraphs'
+  | 'utf8' | 'bytesKo' | 'zenkaku' | 'hankaku' | 'han' | 'punct' | 'manuscript' | 'read' | 'speak';
+export type GoalUnit = 'chars' | 'noSpace' | 'words' | 'bytesKo';
+
+export type CharCountUi = {
+  placeholder: string;
+  labels: Partial<Record<StatKey, string>>;
+  main: StatKey[];
+  extra: StatKey[];
+  units: Partial<Record<GoalUnit, string>>;
+  goal: string;
+  goalPh: string;
+  presets: { label: string; unit: GoalUnit; n: number }[];
+  left: string; // {n}
+  over: string; // {n}
+  done: string;
+  copy: string;
+  copied: string;
+  clear: string;
+  saved: string;
+  selection: string; // {chars} {noSpace}
+  min: string; // {m} {s}
+  sec: string; // {s}
+  sheets: string; // {n}
+  rows: string; // {n}
+};
+
+export const CHAR_COUNT: Record<Locale, CharCountUi> = {
+  ko: {
+    placeholder: '여기에 글을 붙여넣거나 입력하세요. 쓰는 동안 글자수가 바로 바뀝니다.',
+    labels: { chars: '공백 포함', noSpace: '공백 제외', words: '단어(어절)', sentences: '문장', lines: '줄', paragraphs: '문단', utf8: 'UTF-8 바이트', bytesKo: '바이트 (한글 2)', read: '읽는 시간', speak: '말하는 시간' },
+    main: ['chars', 'noSpace', 'bytesKo', 'words'],
+    extra: ['sentences', 'paragraphs', 'lines', 'utf8', 'read', 'speak'],
+    units: { chars: '자 (공백 포함)', noSpace: '자 (공백 제외)', bytesKo: '바이트', words: '단어' },
+    goal: '목표 글자수',
+    goalPh: '예: 1000',
+    presets: [
+      { label: '자소서 500자', unit: 'chars', n: 500 },
+      { label: '자소서 1000자', unit: 'chars', n: 1000 },
+      { label: '자소서 1500자', unit: 'chars', n: 1500 },
+      { label: '리포트 2000자', unit: 'chars', n: 2000 },
+      { label: 'X(트위터) 140자', unit: 'chars', n: 140 },
+    ],
+    left: '{n} 남음',
+    over: '{n} 초과',
+    done: '목표 달성!',
+    copy: '글 복사',
+    copied: '복사했어요',
+    clear: '모두 지우기',
+    saved: '쓴 글은 이 기기 브라우저에만 자동 저장돼요.',
+    selection: '선택한 부분: 공백 포함 {chars}자 · 공백 제외 {noSpace}자',
+    min: '{m}분 {s}초',
+    sec: '{s}초',
+    sheets: '{n}매',
+    rows: '{n}줄',
+  },
+  en: {
+    placeholder: 'Type or paste your text here. The counts update as you write.',
+    labels: { chars: 'Characters', noSpace: 'Characters (no spaces)', words: 'Words', sentences: 'Sentences', lines: 'Lines', paragraphs: 'Paragraphs', utf8: 'Bytes (UTF-8)', read: 'Reading time', speak: 'Speaking time' },
+    main: ['words', 'chars', 'noSpace', 'sentences'],
+    extra: ['paragraphs', 'lines', 'utf8', 'read', 'speak'],
+    units: { words: 'words', chars: 'characters', noSpace: 'characters (no spaces)' },
+    goal: 'Target length',
+    goalPh: 'e.g. 500',
+    presets: [
+      { label: 'X post · 280 characters', unit: 'chars', n: 280 },
+      { label: 'Meta description · 155', unit: 'chars', n: 155 },
+      { label: 'Essay · 500 words', unit: 'words', n: 500 },
+      { label: 'College essay · 650 words', unit: 'words', n: 650 },
+      { label: 'Blog post · 1,000 words', unit: 'words', n: 1000 },
+    ],
+    left: '{n} to go',
+    over: '{n} over',
+    done: 'Target reached!',
+    copy: 'Copy text',
+    copied: 'Copied',
+    clear: 'Clear',
+    saved: 'Your text is saved automatically in this browser only.',
+    selection: 'Selection: {chars} characters · {noSpace} without spaces',
+    min: '{m} min {s} s',
+    sec: '{s} s',
+    sheets: '{n} pages',
+    rows: '{n} lines',
+  },
+  ja: {
+    placeholder: 'ここに文章を入力するか貼り付けてください。入力と同時に文字数が変わります。',
+    labels: { chars: '文字数', noSpace: '空白・改行を除く', sentences: '文', lines: '行数', paragraphs: '段落', utf8: 'バイト数 (UTF-8)', zenkaku: '全角', hankaku: '半角', han: '漢字', manuscript: '原稿用紙 (400字)', read: '読む時間', speak: '話す時間' },
+    main: ['chars', 'noSpace', 'manuscript', 'lines'],
+    extra: ['zenkaku', 'hankaku', 'han', 'paragraphs', 'utf8', 'read', 'speak'],
+    units: { chars: '字 (空白込み)', noSpace: '字 (空白除く)' },
+    goal: '目標文字数',
+    goalPh: '例: 800',
+    presets: [
+      { label: 'X(Twitter) 140字', unit: 'chars', n: 140 },
+      { label: '志望動機 400字', unit: 'noSpace', n: 400 },
+      { label: '小論文 800字', unit: 'noSpace', n: 800 },
+      { label: '読書感想文 1200字', unit: 'noSpace', n: 1200 },
+      { label: 'レポート 2000字', unit: 'noSpace', n: 2000 },
+    ],
+    left: 'あと{n}字',
+    over: '{n}字オーバー',
+    done: '目標達成！',
+    copy: 'コピー',
+    copied: 'コピーしました',
+    clear: 'すべて消す',
+    saved: '入力した文章はこのブラウザの中だけに自動保存されます。',
+    selection: '選択範囲: {chars}字（空白除く {noSpace}字）',
+    min: '{m}分{s}秒',
+    sec: '{s}秒',
+    sheets: '{n}枚',
+    rows: '{n}行',
+  },
+  es: {
+    placeholder: 'Escribe o pega tu texto aquí. Los números cambian mientras escribes.',
+    labels: { chars: 'Caracteres', noSpace: 'Caracteres sin espacios', words: 'Palabras', sentences: 'Oraciones', lines: 'Líneas', paragraphs: 'Párrafos', utf8: 'Bytes (UTF-8)', read: 'Tiempo de lectura', speak: 'Tiempo hablando' },
+    main: ['words', 'chars', 'noSpace', 'sentences'],
+    extra: ['paragraphs', 'lines', 'utf8', 'read', 'speak'],
+    units: { words: 'palabras', chars: 'caracteres', noSpace: 'caracteres sin espacios' },
+    goal: 'Extensión objetivo',
+    goalPh: 'p. ej. 500',
+    presets: [
+      { label: 'Post de X · 280 caracteres', unit: 'chars', n: 280 },
+      { label: 'Meta descripción · 155', unit: 'chars', n: 155 },
+      { label: 'Redacción · 300 palabras', unit: 'words', n: 300 },
+      { label: 'Ensayo · 500 palabras', unit: 'words', n: 500 },
+      { label: 'Artículo · 1000 palabras', unit: 'words', n: 1000 },
+    ],
+    left: 'faltan {n}',
+    over: '{n} de más',
+    done: '¡Objetivo cumplido!',
+    copy: 'Copiar texto',
+    copied: 'Copiado',
+    clear: 'Borrar todo',
+    saved: 'Tu texto se guarda automáticamente solo en este navegador.',
+    selection: 'Selección: {chars} caracteres · {noSpace} sin espacios',
+    min: '{m} min {s} s',
+    sec: '{s} s',
+    sheets: '{n} páginas',
+    rows: '{n} líneas',
+  },
+  de: {
+    placeholder: 'Text hier eintippen oder einfügen. Die Zahlen ändern sich beim Schreiben.',
+    labels: { chars: 'Zeichen mit Leerzeichen', noSpace: 'Zeichen ohne Leerzeichen', words: 'Wörter', sentences: 'Sätze', lines: 'Zeilen', paragraphs: 'Absätze', utf8: 'Bytes (UTF-8)', read: 'Lesezeit', speak: 'Sprechzeit' },
+    main: ['chars', 'noSpace', 'words', 'sentences'],
+    extra: ['paragraphs', 'lines', 'utf8', 'read', 'speak'],
+    units: { chars: 'Zeichen mit Leerzeichen', noSpace: 'Zeichen ohne Leerzeichen', words: 'Wörter' },
+    goal: 'Ziellänge',
+    goalPh: 'z. B. 1500',
+    presets: [
+      { label: 'X-Post · 280 Zeichen', unit: 'chars', n: 280 },
+      { label: 'Meta-Description · 155', unit: 'chars', n: 155 },
+      { label: 'Normseite · 1.800 Zeichen', unit: 'chars', n: 1800 },
+      { label: 'Anschreiben · 300 Wörter', unit: 'words', n: 300 },
+      { label: 'Blogartikel · 1.000 Wörter', unit: 'words', n: 1000 },
+    ],
+    left: 'noch {n}',
+    over: '{n} zu viel',
+    done: 'Ziel erreicht!',
+    copy: 'Text kopieren',
+    copied: 'Kopiert',
+    clear: 'Alles löschen',
+    saved: 'Dein Text wird automatisch nur in diesem Browser gespeichert.',
+    selection: 'Markierung: {chars} Zeichen · {noSpace} ohne Leerzeichen',
+    min: '{m} Min. {s} Sek.',
+    sec: '{s} Sek.',
+    sheets: '{n} Seiten',
+    rows: '{n} Zeilen',
+  },
+  fr: {
+    placeholder: 'Tapez ou collez votre texte ici. Les chiffres changent pendant que vous écrivez.',
+    labels: { chars: 'Caractères (espaces compris)', noSpace: 'Caractères sans espaces', words: 'Mots', sentences: 'Phrases', lines: 'Lignes', paragraphs: 'Paragraphes', utf8: 'Octets (UTF-8)', read: 'Temps de lecture', speak: 'Temps de parole' },
+    main: ['words', 'chars', 'noSpace', 'sentences'],
+    extra: ['paragraphs', 'lines', 'utf8', 'read', 'speak'],
+    units: { words: 'mots', chars: 'caractères', noSpace: 'caractères sans espaces' },
+    goal: 'Longueur visée',
+    goalPh: 'ex. 500',
+    presets: [
+      { label: 'Post X · 280 caractères', unit: 'chars', n: 280 },
+      { label: 'Meta description · 155', unit: 'chars', n: 155 },
+      { label: 'Feuillet · 1 500 signes', unit: 'chars', n: 1500 },
+      { label: 'Lettre de motivation · 300 mots', unit: 'words', n: 300 },
+      { label: 'Article · 1 000 mots', unit: 'words', n: 1000 },
+    ],
+    left: 'encore {n}',
+    over: '{n} de trop',
+    done: 'Objectif atteint !',
+    copy: 'Copier le texte',
+    copied: 'Copié',
+    clear: 'Tout effacer',
+    saved: 'Votre texte est enregistré automatiquement dans ce navigateur uniquement.',
+    selection: 'Sélection : {chars} caractères · {noSpace} sans espaces',
+    min: '{m} min {s} s',
+    sec: '{s} s',
+    sheets: '{n} feuillets',
+    rows: '{n} lignes',
+  },
+  'zh-hant': {
+    placeholder: '在這裡輸入或貼上文字，邊打字邊更新字數。',
+    labels: { chars: '總字數 (含空白)', noSpace: '字數 (不含空白)', sentences: '句數', lines: '行數', paragraphs: '段落', utf8: '位元組 (UTF-8)', hankaku: '半形字元', han: '中文字', punct: '標點符號', read: '閱讀時間', speak: '朗讀時間' },
+    main: ['chars', 'noSpace', 'han', 'punct'],
+    extra: ['sentences', 'paragraphs', 'lines', 'hankaku', 'utf8', 'read', 'speak'],
+    units: { chars: '字 (含空白)', noSpace: '字 (不含空白)' },
+    goal: '目標字數',
+    goalPh: '例：500',
+    presets: [
+      { label: 'X (Twitter) 140 字', unit: 'chars', n: 140 },
+      { label: '作文 500 字', unit: 'noSpace', n: 500 },
+      { label: '自傳 800 字', unit: 'noSpace', n: 800 },
+      { label: '讀書心得 1000 字', unit: 'noSpace', n: 1000 },
+      { label: '報告 2000 字', unit: 'noSpace', n: 2000 },
+    ],
+    left: '還差 {n} 字',
+    over: '超過 {n} 字',
+    done: '達成目標！',
+    copy: '複製文字',
+    copied: '已複製',
+    clear: '全部清除',
+    saved: '文字只會自動儲存在這個瀏覽器裡。',
+    selection: '選取範圍：{chars} 字（不含空白 {noSpace} 字）',
+    min: '{m} 分 {s} 秒',
+    sec: '{s} 秒',
+    sheets: '{n} 張',
+    rows: '{n} 行',
+  },
+  hi: {
+    placeholder: 'अपना टेक्स्ट यहाँ लिखें या पेस्ट करें। लिखते समय गिनती तुरंत बदलती है।',
+    labels: { chars: 'अक्षर (स्पेस सहित)', noSpace: 'अक्षर (बिना स्पेस)', words: 'शब्द', sentences: 'वाक्य', lines: 'पंक्तियाँ', paragraphs: 'पैराग्राफ़', utf8: 'बाइट (UTF-8)', read: 'पढ़ने का समय', speak: 'बोलने का समय' },
+    main: ['words', 'chars', 'noSpace', 'sentences'],
+    extra: ['paragraphs', 'lines', 'utf8', 'read', 'speak'],
+    units: { words: 'शब्द', chars: 'अक्षर', noSpace: 'अक्षर (बिना स्पेस)' },
+    goal: 'लक्ष्य',
+    goalPh: 'जैसे 500',
+    presets: [
+      { label: 'X पोस्ट · 280 अक्षर', unit: 'chars', n: 280 },
+      { label: 'मेटा डिस्क्रिप्शन · 155', unit: 'chars', n: 155 },
+      { label: 'निबंध · 250 शब्द', unit: 'words', n: 250 },
+      { label: 'निबंध · 500 शब्द', unit: 'words', n: 500 },
+      { label: 'ब्लॉग · 1000 शब्द', unit: 'words', n: 1000 },
+    ],
+    left: '{n} बाक़ी',
+    over: '{n} ज़्यादा',
+    done: 'लक्ष्य पूरा!',
+    copy: 'टेक्स्ट कॉपी करें',
+    copied: 'कॉपी हो गया',
+    clear: 'सब मिटाएँ',
+    saved: 'आपका टेक्स्ट सिर्फ़ इसी ब्राउज़र में अपने-आप सेव होता है।',
+    selection: 'चुना हुआ हिस्सा: {chars} अक्षर · बिना स्पेस {noSpace}',
+    min: '{m} मिनट {s} सेकंड',
+    sec: '{s} सेकंड',
+    sheets: '{n} पेज',
+    rows: '{n} पंक्तियाँ',
+  },
+};

@@ -1,0 +1,237 @@
+---
+// 글자수 세기. 계산: src/lib/charcount.ts, 문구: src/data/char-count.ts
+// 쓴 글은 서버로 보내지 않고, 이 브라우저의 localStorage 에만 저장합니다.
+import ToolInfo from '../components/ToolInfo.astro';
+import { t, type Locale } from '../i18n';
+import { CHAR_COUNT } from '../data/char-count';
+
+const { lang } = Astro.props as { lang: Locale };
+const d = t(lang);
+const tool = d.tools['char-count']!;
+const ui = CHAR_COUNT[lang];
+const units = Object.entries(ui.units) as [string, string][];
+const data = JSON.stringify(ui).replaceAll('<', '\\u003c');
+---
+
+<h1>{tool.name}</h1>
+<p class="lead">{tool.short}</p>
+
+<section class="card cc" id="cc" data-lang={lang}>
+  <script type="application/json" id="cc-ui" set:html={data} />
+  <dl class="cc-main" aria-live="polite">
+    {
+      ui.main.map((k, i) => (
+        <div class:list={['cc-tile', { first: i === 0 }]}>
+          <dt>{ui.labels[k]}</dt>
+          <dd data-stat={k}>0</dd>
+          {k === 'manuscript' && <small data-sub="manuscript">{ui.rows.replace('{n}', '0')}</small>}
+        </div>
+      ))
+    }
+  </dl>
+
+  <div class="cc-editor">
+    <textarea id="cc-text" rows="12" placeholder={ui.placeholder} aria-label={tool.name} spellcheck="false"></textarea>
+    <div class="cc-progress" id="cc-progress" hidden>
+      <div class="cc-bar"><span id="cc-fill"></span></div>
+      <span id="cc-left"></span>
+    </div>
+    <p class="cc-sel" id="cc-sel" hidden></p>
+  </div>
+
+  <div class="cc-goal">
+    <div class="cc-goal-row">
+      <label>
+        {ui.goal}
+        <input id="cc-goal" type="number" inputmode="numeric" min="1" step="1" placeholder={ui.goalPh} />
+      </label>
+      <select id="cc-unit" aria-label={ui.goal}>
+        {units.map(([v, label]) => <option value={v}>{label}</option>)}
+      </select>
+    </div>
+    <div class="chips" role="group" aria-label={ui.goal}>
+      {ui.presets.map((p) => <button type="button" class="chip" data-unit={p.unit} data-n={p.n} aria-pressed="false">{p.label}</button>)}
+    </div>
+  </div>
+
+  <dl class="cc-extra">
+    {
+      ui.extra.map((k) => (
+        <div>
+          <dt>{ui.labels[k]}</dt>
+          <dd data-stat={k}>0</dd>
+        </div>
+      ))
+    }
+  </dl>
+
+  <div class="actions">
+    <button type="button" class="btn" id="cc-copy">{ui.copy}</button>
+    <button type="button" class="btn ghost" id="cc-clear">{ui.clear}</button>
+  </div>
+  <p class="note">{ui.saved}</p>
+  <p class="privacy-note">{d.common.privacyNote}</p>
+</section>
+
+<ToolInfo lang={lang} howTo={tool.howTo} faq={tool.faq} />
+
+<style>
+  .cc { display: grid; gap: 1.1rem; }
+  .cc-main { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .6rem; margin: 0; }
+  .cc-tile { display: grid; gap: .1rem; align-content: start; padding: .85rem 1rem; border-radius: var(--radius-sm); background: var(--surface-2); min-width: 0; }
+  .cc-tile.first { background: color-mix(in srgb, var(--accent) 10%, var(--surface)); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 25%, transparent); }
+  .cc-tile dt { color: var(--muted); font-size: .82rem; font-weight: 600; overflow-wrap: anywhere; }
+  .cc-tile dd { margin: 0; font-size: clamp(1.5rem, 4vw, 2.1rem); font-weight: 800; line-height: 1.15; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+  .cc-tile.first dd { color: var(--accent); }
+  .cc-tile small { color: var(--muted); font-size: .8rem; }
+  .cc-editor { display: grid; gap: .5rem; }
+  #cc-text { width: 100%; min-height: 300px; resize: vertical; font-size: 1.05rem; line-height: 1.75; padding: 1rem 1.1rem; }
+  .cc-progress { display: flex; align-items: center; gap: .75rem; font-size: .9rem; font-weight: 650; font-variant-numeric: tabular-nums; }
+  .cc-progress[hidden], .cc-sel[hidden] { display: none; }
+  .cc-bar { flex: 1; height: 8px; border-radius: 999px; background: var(--surface-2); overflow: hidden; }
+  .cc-bar span { display: block; height: 100%; width: 0; border-radius: inherit; background: linear-gradient(90deg, var(--accent), var(--mint)); transition: width .25s var(--ease); }
+  .cc-progress.done .cc-bar span { background: var(--good); }
+  .cc-progress.done #cc-left { color: var(--good); }
+  .cc-progress.over .cc-bar span { background: var(--bad); }
+  .cc-progress.over #cc-left { color: var(--bad); }
+  .cc-sel { margin: 0; font-size: .9rem; color: var(--accent); font-weight: 600; }
+  .cc-goal { display: grid; gap: .75rem; }
+  .cc-goal-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: .75rem; align-items: end; }
+  .cc-goal-row select { width: 100%; }
+  .cc-extra { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(190px, 100%), 1fr)); gap: .25rem 1.25rem; margin: 0; padding: .75rem 1.1rem; border-radius: var(--radius-sm); border: 1px solid var(--border); }
+  .cc-extra div { display: flex; justify-content: space-between; gap: .5rem; padding: .35rem 0; border-bottom: 1px dashed var(--border); }
+  .cc-extra dt { color: var(--muted); font-size: .9rem; }
+  .cc-extra dd { margin: 0; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .chip { min-height: 40px; }
+  .chip:hover { border-color: var(--accent); }
+  @media (max-width: 640px) {
+    .cc-main { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .cc-goal-row { grid-template-columns: 1fr; }
+    .actions .btn { flex: 1; }
+  }
+</style>
+
+<script>
+  import { countText, type CountLang, type Stats } from '../lib/charcount';
+  import type { CharCountUi, GoalUnit, StatKey } from '../data/char-count';
+
+  const root = document.getElementById('cc')!;
+  const lang = root.dataset.lang as CountLang;
+  const ui = JSON.parse(document.getElementById('cc-ui')!.textContent!) as CharCountUi;
+  const text = document.getElementById('cc-text') as HTMLTextAreaElement;
+  const goal = document.getElementById('cc-goal') as HTMLInputElement;
+  const unit = document.getElementById('cc-unit') as HTMLSelectElement;
+  const progress = document.getElementById('cc-progress')!;
+  const fill = document.getElementById('cc-fill')!;
+  const left = document.getElementById('cc-left')!;
+  const sel = document.getElementById('cc-sel')!;
+  const chips = [...root.querySelectorAll<HTMLButtonElement>('.chip')];
+  const nf = new Intl.NumberFormat(lang);
+  const nf1 = new Intl.NumberFormat(lang, { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+  const KEY = 'kitwise:char-count';
+
+  const time = (sec: number) =>
+    sec < 60 ? ui.sec.replace('{s}', String(sec)) : ui.min.replace('{m}', String(Math.floor(sec / 60))).replace('{s}', String(sec % 60));
+
+  function value(k: StatKey, s: Stats): string {
+    if (k === 'read') return time(s.readSec);
+    if (k === 'speak') return time(s.speakSec);
+    if (k === 'manuscript') return ui.sheets.replace('{n}', nf1.format(s.manuscriptRows / 20));
+    return nf.format(s[k as keyof Stats] as number);
+  }
+
+  function render() {
+    const s = countText(text.value, lang);
+    root.querySelectorAll<HTMLElement>('[data-stat]').forEach((el) => (el.textContent = value(el.dataset.stat as StatKey, s)));
+    const sub = root.querySelector<HTMLElement>('[data-sub="manuscript"]');
+    if (sub) sub.textContent = ui.rows.replace('{n}', nf.format(s.manuscriptRows));
+
+    const target = Number(goal.value);
+    progress.hidden = !(target > 0);
+    if (target > 0) {
+      const have = s[unit.value as GoalUnit];
+      const diff = target - have;
+      fill.style.width = `${Math.min(100, (have / target) * 100)}%`;
+      progress.classList.toggle('over', diff < 0);
+      progress.classList.toggle('done', diff === 0);
+      left.textContent = diff > 0 ? ui.left.replace('{n}', nf.format(diff)) : diff < 0 ? ui.over.replace('{n}', nf.format(-diff)) : ui.done;
+    }
+    chips.forEach((c) => c.setAttribute('aria-pressed', String(c.dataset.unit === unit.value && c.dataset.n === goal.value)));
+  }
+
+  function showSelection() {
+    const part = text.value.slice(text.selectionStart, text.selectionEnd);
+    sel.hidden = !part;
+    if (part) {
+      const s = countText(part, lang);
+      sel.textContent = ui.selection.replace('{chars}', nf.format(s.chars)).replace('{noSpace}', nf.format(s.noSpace));
+    }
+  }
+
+  let saveTimer = 0;
+  function save() {
+    clearTimeout(saveTimer);
+    saveTimer = window.setTimeout(() => {
+      try {
+        localStorage.setItem(KEY, JSON.stringify({ text: text.value, goal: goal.value, unit: unit.value }));
+      } catch {
+        /* 저장 공간이 꽉 찼거나 막힌 경우: 저장 없이 계속 동작 */
+      }
+    }, 400);
+  }
+
+  try {
+    const saved = JSON.parse(localStorage.getItem(KEY) ?? 'null');
+    if (saved) {
+      text.value = saved.text ?? '';
+      goal.value = saved.goal ?? '';
+      if ([...unit.options].some((o) => o.value === saved.unit)) unit.value = saved.unit;
+    }
+  } catch {
+    /* 저장된 값이 깨졌으면 무시 */
+  }
+
+  let frame = 0;
+  text.addEventListener('input', () => {
+    cancelAnimationFrame(frame);
+    frame = requestAnimationFrame(render);
+    save();
+    showSelection();
+  });
+  for (const ev of ['select', 'keyup', 'mouseup', 'touchend']) text.addEventListener(ev, showSelection);
+  goal.addEventListener('input', () => (render(), save()));
+  unit.addEventListener('change', () => (render(), save()));
+  chips.forEach((c) =>
+    c.addEventListener('click', () => {
+      goal.value = c.dataset.n!;
+      unit.value = c.dataset.unit!;
+      render();
+      save();
+    }),
+  );
+
+  const copyBtn = document.getElementById('cc-copy') as HTMLButtonElement;
+  copyBtn.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(text.value);
+    } catch {
+      text.select();
+      document.execCommand('copy');
+    }
+    copyBtn.textContent = ui.copied;
+    setTimeout(() => (copyBtn.textContent = ui.copy), 1500);
+  });
+  document.getElementById('cc-clear')!.addEventListener('click', () => {
+    text.value = '';
+    render();
+    showSelection();
+    try {
+      localStorage.removeItem(KEY);
+    } catch {
+      /* 무시 */
+    }
+    text.focus();
+  });
+
+  render();
+</script>

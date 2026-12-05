@@ -2,9 +2,10 @@
 import { locales, t, type Locale } from './i18n';
 import { toolSeo } from './i18n/seo';
 
-export type Category = 'study' | 'puzzle' | 'music' | 'business' | 'tax' | 'finance' | 'image' | 'car' | 'travel' | 'fun';
+export type Category = 'writing' | 'study' | 'puzzle' | 'music' | 'business' | 'tax' | 'finance' | 'image' | 'car' | 'travel' | 'fun';
 
 export const tools = [
+  { id: 'char-count', category: 'writing' },
   { id: 'metronome', category: 'music' },
   { id: 'tuner', category: 'music' },
   { id: 'sudoku', category: 'puzzle' },
@@ -32,7 +33,7 @@ export const tools = [
 ] as const satisfies readonly { id: string; category: Category }[];
 
 export type ToolId = (typeof tools)[number]['id'];
-export const categories: Category[] = ['study', 'puzzle', 'fun', 'music', 'tax', 'finance', 'business', 'travel', 'car', 'image'];
+export const categories: Category[] = ['writing', 'study', 'puzzle', 'fun', 'music', 'tax', 'finance', 'business', 'travel', 'car', 'image'];
 
 /** 이 언어에 페이지가 있는가 (문구와 주소가 둘 다 있어야 함) */
 export const hasTool = (lang: Locale, id: ToolId) => Boolean(t(lang).tools[id] && toolSeo[lang][id]);

@@ -4,6 +4,11 @@ import type { ToolNotes } from './types';
 const es: ToolNotes = {
   labels: { how: 'Cómo funciona', example: 'Ejemplo práctico', mistakes: 'Errores frecuentes' },
   notes: {
+    'char-count': {
+      how: ["Los caracteres se cuentan tal como se ven en pantalla, así que un emoji como 👍🏽 cuenta como uno. “Caracteres” incluye espacios y saltos de línea; “Caracteres sin espacios” no.", "Una palabra es cualquier grupo de texto entre espacios o saltos de línea que tenga una letra o un número. El tiempo de lectura usa unas 218 palabras por minuto, una media para el español."],
+      example: "“Aprendí a programar rompiendo cosas.” tiene 5 palabras, 36 caracteres y 32 sin espacios. Se lee en unos 1 o 2 segundos.",
+      mistakes: ["Contar caracteres cuando el límite es de palabras, o al revés. Una redacción de 300 palabras suele tener unos 1.700 a 2.000 caracteres.", "Dejar el título o la bibliografía dentro del cuadro cuando el límite es solo para el texto.", "Olvidar que los saltos de línea cuentan en “Caracteres”."],
+    },
     'image-compressor': {
       how: [
         'El navegador abre la imagen, la dibuja en un lienzo con el ancho que elijas y la vuelve a guardar en el nuevo formato. El control de calidad decide cuánto detalle puede descartar JPEG o WebP; PNG no tiene pérdida, así que ahí el control no cambia nada.',

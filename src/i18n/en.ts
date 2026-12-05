@@ -7,7 +7,7 @@ const en = {
   home: {
     title: 'Free online tools: calculators, study timer, sudoku & language radio',
     intro: 'Quick, private tools for everyday work. No sign-up and no uploads — everything runs on your device.',
-    categories: { fun: "Fun & quizzes", travel: 'Travel', car: 'Car & driving', business: 'Business', music: 'Music practice', puzzle: 'Puzzles & brain games', study: 'Focus & study', tax: 'Tax calculators', finance: 'Finance calculators', image: 'Image tools' },
+    categories: { writing: 'Writing', fun: "Fun & quizzes", travel: 'Travel', car: 'Car & driving', business: 'Business', music: 'Music practice', puzzle: 'Puzzles & brain games', study: 'Focus & study', tax: 'Tax calculators', finance: 'Finance calculators', image: 'Image tools' },
   },
   common: {
     privacyNote: 'Runs entirely in your browser. Your numbers and files never leave your device.',
@@ -17,6 +17,13 @@ const en = {
     related: 'More free tools',
   },
   tools: {
+    'char-count': {
+      name: "Word Counter",
+      short: "Paste your text to count words, characters with and without spaces, sentences and reading time as you type. Set a target and watch the bar fill.",
+      metaDescription: "Free online word counter and character counter. Counts words, characters with and without spaces, sentences, paragraphs, reading and speaking time live. Targets for essays, X posts and meta descriptions. No sign-up.",
+      howTo: ["Type or paste your text into the box. The counts update as you write.", "Pick a target such as “Essay · 500 words” or type your own limit to see how much is left.", "Select part of the text to count just that part."],
+      faq: [{"q": "How are words counted?", "a": "A word is any run of characters between spaces or line breaks that contains at least one letter or number, which is the same rule most word processors use. “Don’t” and “e-mail” count as one word, and a lone dash does not count."}, {"q": "Do spaces and line breaks count as characters?", "a": "In “Characters” they do. “Characters (no spaces)” leaves out spaces, tabs and line breaks. Check which one your school, form or platform asks for."}, {"q": "How is reading time worked out?", "a": "We divide the word count by an average silent reading speed of about 238 words per minute, and speaking time by about 150 words per minute. Real speeds vary a lot from person to person, so treat them as estimates."}, {"q": "Is my text saved or uploaded?", "a": "Nothing is uploaded. Your text is saved only in this browser so it is still there if you reload. Press “Clear” to remove it, especially on a shared computer."}],
+    },
     saju: {
       name: "Korean Fortune System – Free Saju Reading",
       short: "Enter your birth date and time to see your personality, love, money and career luck, yearly and monthly fortunes, and your lucky direction, colors and cities.",

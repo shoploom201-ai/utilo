@@ -4,6 +4,11 @@ import type { ToolNotes } from './types';
 const fr: ToolNotes = {
   labels: { how: 'Comment ça marche', example: 'Exemple chiffré', mistakes: 'Erreurs fréquentes' },
   notes: {
+    'char-count': {
+      how: ["Les caractères sont comptés tels qu’on les voit, un emoji comme 👍🏽 compte donc pour un. « Espaces compris » inclut les espaces et retours à la ligne, « sans espaces » les retire.", "Un mot est un groupe de texte entre deux espaces ou retours à la ligne qui contient une lettre ou un chiffre. Le temps de lecture se base sur environ 195 mots par minute en français."],
+      example: "« J’ai appris à coder en cassant des choses. » compte 8 mots, 42 caractères espaces compris et 35 sans espaces.",
+      mistakes: ["Confondre signes et mots : un feuillet de 1 500 signes fait environ 250 mots.", "Oublier les espaces insécables avant « : ; ! ? », qui comptent aussi comme des caractères.", "Laisser le titre ou la bibliographie dans le cadre quand la limite ne vise que le corps du texte."],
+    },
     'image-compressor': {
       how: [
         'Le navigateur ouvre l’image, la redessine sur un canevas à la largeur choisie, puis l’enregistre à nouveau dans le nouveau format. Le curseur de qualité fixe la part de détails que JPEG ou WebP peuvent abandonner ; PNG est sans perte, le curseur n’y change donc rien.',

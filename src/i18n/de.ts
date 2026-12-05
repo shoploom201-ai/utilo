@@ -10,7 +10,7 @@ const de = {
   home: {
     title: 'Kostenlose Online-Tools: Rechner, Lerntimer, Sudoku & Radio',
     intro: 'Schnelle Tools für den Alltag – ohne Anmeldung und ohne Upload. Alles läuft auf Ihrem Gerät.',
-    categories: { fun: "Tests & Spaß", travel: 'Reisen', car: 'Auto', business: 'Business', music: 'Musik üben', puzzle: 'Rätsel & Denkspiele', study: 'Lernen & Konzentration', tax: 'Steuerrechner', finance: 'Finanzrechner', image: 'Bild-Tools' },
+    categories: { writing: 'Schreiben', fun: "Tests & Spaß", travel: 'Reisen', car: 'Auto', business: 'Business', music: 'Musik üben', puzzle: 'Rätsel & Denkspiele', study: 'Lernen & Konzentration', tax: 'Steuerrechner', finance: 'Finanzrechner', image: 'Bild-Tools' },
   },
   common: {
     privacyNote: 'Läuft komplett in Ihrem Browser. Ihre Zahlen und Dateien verlassen Ihr Gerät nicht.',
@@ -20,6 +20,13 @@ const de = {
     related: 'Weitere kostenlose Tools',
   },
   tools: {
+    'char-count': {
+      name: "Zeichenzähler",
+      short: "Text einfügen und sofort Zeichen mit und ohne Leerzeichen, Wörter, Sätze und Lesezeit sehen. Mit Ziellänge und Fortschrittsbalken.",
+      metaDescription: "Kostenloser Zeichenzähler und Wortzähler: Zeichen mit und ohne Leerzeichen, Wörter, Sätze, Absätze sowie Lese- und Sprechzeit in Echtzeit. Ziele für Normseite, Anschreiben und Meta-Description. Ohne Anmeldung.",
+      howTo: ["Text in das Feld eintippen oder einfügen. Die Zahlen ändern sich sofort.", "Ein Ziel wie „Normseite · 1.800 Zeichen“ wählen oder selbst eine Grenze eingeben, um zu sehen, wie viel noch fehlt.", "Einen Teil des Textes markieren, um nur diesen Teil zu zählen."],
+      faq: [{"q": "Was ist der Unterschied zwischen Zeichen mit und ohne Leerzeichen?", "a": "„Mit Leerzeichen“ zählt auch Leerzeichen und Zeilenumbrüche, „ohne Leerzeichen“ lässt sie weg. Bewerbungsportale, Verlage und Hochschulen geben meist vor, welche Zahl gilt."}, {"q": "Wie werden Wörter gezählt?", "a": "Ein Wort ist alles zwischen Leerzeichen oder Zeilenumbrüchen, das mindestens einen Buchstaben oder eine Ziffer enthält, wie in Word. Zusammengesetzte Wörter wie „Donaudampfschiff“ zählen als ein Wort."}, {"q": "Wie wird die Lesezeit berechnet?", "a": "Wir teilen die Wortzahl durch eine durchschnittliche Lesegeschwindigkeit von etwa 179 Wörtern pro Minute für Deutsch, die Sprechzeit durch etwa 120. Das sind Richtwerte."}, {"q": "Wird mein Text gespeichert oder hochgeladen?", "a": "Es wird nichts hochgeladen. Der Text wird nur in diesem Browser gespeichert, damit er nach dem Neuladen noch da ist. Auf einem geteilten Computer bitte „Alles löschen“ drücken."}],
+    },
     saju: {
       name: "Koreanisches Horoskop-System – Saju kostenlos",
       short: "Mit Geburtsdatum und Uhrzeit erfährst du mehr über Charakter, Liebe, Geld und Beruf, dein Jahres- und Monatshoroskop sowie Glücksrichtung, Glücksfarben und passende Städte.",

@@ -27,6 +27,7 @@ import Trekking from '../../widgets/Trekking.astro';
 import Laundromats from '../../widgets/Laundromats.astro';
 import PersonalityTest from '../../widgets/PersonalityTest.astro';
 import Saju from '../../widgets/Saju.astro';
+import CharCount from '../../widgets/CharCount.astro';
 import radio from '../../data/radio.json';
 import { locales, t, type Locale } from '../../i18n';
 import { toolSeo, radioSeo, radioTargets, radioPath } from '../../i18n/seo';
@@ -34,6 +35,8 @@ import { tools, toolsFor, toolPath, toolPaths, type ToolId } from '../../tools';
 import { SITE } from '../../site';
 import AdSlot from '../../components/AdSlot.astro';
 import ToolNotes from '../../components/ToolNotes.astro';
+import ToolCard from '../../components/ToolCard.astro';
+import { toolIcon, categoryTone } from '../../lib/look';
 
 type PageProps = { kind: 'tool'; id: ToolId } | { kind: 'radio'; target: Locale };
 
@@ -73,6 +76,7 @@ const widgets = {
   laundromat: Laundromats,
   'personality-test': PersonalityTest,
   saju: Saju,
+  'char-count': CharCount,
   'vat-calculator': VatCalculator,
   'loan-calculator': LoanCalculator,
   'compound-interest-calculator': CompoundInterest,
@@ -94,7 +98,7 @@ if (page.kind === 'tool') {
   paths = toolPaths(page.id);
   name = info.name;
   pagePath = toolPath(lang, page.id);
-  const appCategory = { business: 'BusinessApplication', music: 'MultimediaApplication', puzzle: 'GameApplication', study: 'EducationalApplication', image: 'MultimediaApplication', tax: 'FinanceApplication', finance: 'FinanceApplication', car: 'UtilitiesApplication', travel: 'TravelApplication', fun: 'EntertainmentApplication' };
+  const appCategory = { writing: 'UtilitiesApplication', business: 'BusinessApplication', music: 'MultimediaApplication', puzzle: 'GameApplication', study: 'EducationalApplication', image: 'MultimediaApplication', tax: 'FinanceApplication', finance: 'FinanceApplication', car: 'UtilitiesApplication', travel: 'TravelApplication', fun: 'EntertainmentApplication' };
   category = appCategory[tools.find((tool) => tool.id === page.id)!.category];
 } else {
   const target = page.target;
@@ -148,7 +152,7 @@ const related = toolsFor(lang)
 const Widget = page.kind === 'tool' ? widgets[page.id] : null;
 ---
 
-<Base lang={lang} title={title} description={description} paths={paths} jsonLd={jsonLd}>
+<Base lang={lang} title={title} description={description} paths={paths} jsonLd={jsonLd} tone={page.kind === 'tool' ? categoryTone[currentCategory as keyof typeof categoryTone] : categoryTone.radio}>
   {page.kind === 'radio' ? <RadioPlayer lang={lang} target={page.target} /> : Widget && <Widget lang={lang} />}
   {page.kind === 'tool' && <ToolNotes lang={lang} id={page.id} />}
   <!-- ③ "다른 도구" 목록 위 -->
@@ -158,12 +162,7 @@ const Widget = page.kind === 'tool' ? widgets[page.id] : null;
     <ul class="tool-grid">
       {
         related.map((tool) => (
-          <li>
-            <a class="card" href={toolPath(lang, tool.id)}>
-              <strong>{d.tools[tool.id]!.name}</strong>
-              <span>{d.tools[tool.id]!.short}</span>
-            </a>
-          </li>
+          <ToolCard href={toolPath(lang, tool.id)} icon={toolIcon[tool.id]} tone={categoryTone[tool.category]} name={d.tools[tool.id]!.name} short={d.tools[tool.id]!.short} />
         ))
       }
     </ul>

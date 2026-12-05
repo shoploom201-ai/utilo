@@ -9,7 +9,7 @@ const es: Dict = {
   home: {
     title: 'Herramientas online gratis: calculadoras, temporizador, sudoku y radio para aprender idiomas',
     intro: 'Herramientas rápidas y privadas para el día a día. Sin registro ni subidas: todo se procesa en tu dispositivo.',
-    categories: { fun: "Tests y diversión", travel: 'Viajes', car: 'Coche y conducción', business: 'Negocios', music: 'Práctica musical', puzzle: 'Puzzles y juegos mentales', study: 'Concentración y estudio', tax: 'Calculadoras de impuestos', finance: 'Calculadoras financieras', image: 'Herramientas de imagen' },
+    categories: { writing: 'Escritura', fun: "Tests y diversión", travel: 'Viajes', car: 'Coche y conducción', business: 'Negocios', music: 'Práctica musical', puzzle: 'Puzzles y juegos mentales', study: 'Concentración y estudio', tax: 'Calculadoras de impuestos', finance: 'Calculadoras financieras', image: 'Herramientas de imagen' },
   },
   common: {
     privacyNote: 'Todo funciona dentro de tu navegador. Tus cifras y archivos nunca salen de tu dispositivo.',
@@ -19,6 +19,13 @@ const es: Dict = {
     related: 'Más herramientas gratis',
   },
   tools: {
+    'char-count': {
+      name: "Contador de palabras",
+      short: "Pega tu texto y cuenta palabras, caracteres con y sin espacios, oraciones y tiempo de lectura mientras escribes. Fija un objetivo y mira la barra.",
+      metaDescription: "Contador de palabras y caracteres gratis: palabras, caracteres con y sin espacios, oraciones, párrafos y tiempo de lectura en tiempo real. Objetivos para redacciones, posts de X y meta descripciones. Sin registro.",
+      howTo: ["Escribe o pega tu texto en el cuadro. Los números cambian al instante.", "Elige un objetivo como “Ensayo · 500 palabras” o escribe tu propio límite para ver cuánto falta.", "Selecciona una parte del texto para contar solo esa parte."],
+      faq: [{"q": "¿Cómo se cuentan las palabras?", "a": "Una palabra es cualquier grupo de caracteres entre espacios o saltos de línea que tenga al menos una letra o un número, como en los procesadores de texto. Un guion suelto no cuenta."}, {"q": "¿Los espacios cuentan como caracteres?", "a": "En “Caracteres”, sí. “Caracteres sin espacios” no incluye espacios, tabulaciones ni saltos de línea. Revisa cuál te pide tu profesor o la plataforma."}, {"q": "¿Cómo se calcula el tiempo de lectura?", "a": "Dividimos las palabras entre una velocidad media de lectura en español de unas 218 palabras por minuto, y el tiempo hablando entre unas 150. Cada persona lee a su ritmo, así que son estimaciones."}, {"q": "¿Se guarda o se sube mi texto?", "a": "No se sube nada. El texto se guarda solo en este navegador para que no lo pierdas al recargar. Pulsa “Borrar todo” si usas un ordenador compartido."}],
+    },
     saju: {
       name: "Sistema coreano de la fortuna: Saju gratis",
       short: "Con tu fecha y hora de nacimiento verás tu carácter, amor, dinero y trabajo, tu fortuna por año y por mes, y tu dirección, colores y ciudades de la suerte.",
