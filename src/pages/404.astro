@@ -1,7 +1,9 @@
 ---
 // 없는 주소용 페이지. 이 파일이 없으면 Cloudflare Pages가 홈 페이지를 "정상(200)"으로 보여 줘서
 // 구글이 가짜 페이지(soft 404)로 판단합니다. 4개 언어로 안내하고 검색 결과에는 넣지 않습니다(noindex).
+import 'pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css';
 import '../styles/global.css';
+import ToolCard from '../components/ToolCard.astro';
 import { locales, t } from '../i18n';
 import { SITE } from '../site';
 
@@ -28,12 +30,7 @@ const message: Record<string, string> = {
       <ul class="tool-grid">
         {
           locales.map((l) => (
-            <li>
-              <a class="card" href={`/${l}/`} lang={l} hreflang={l}>
-                <strong>{message[l]}</strong>
-                <span>{SITE.name} — {t(l).langName}</span>
-              </a>
-            </li>
+            <ToolCard href={`/${l}/`} lang={l} hreflang={l} icon="🧭" tone="#ff5a36" name={message[l] ?? t(l).langName} short={`${SITE.name} — ${t(l).langName}`} />
           ))
         }
       </ul>

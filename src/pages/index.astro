@@ -1,11 +1,16 @@
 ---
 // 루트(/) 페이지: 사이트 소개 + 언어 선택 (x-default). 검색엔진이 각 언어 페이지를 찾도록 자동 이동은 하지 않습니다.
+import 'pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css';
 import '../styles/global.css';
 import { locales, defaultLocale, t } from '../i18n';
 import { SITE } from '../site';
 import { Image } from 'astro:assets';
 import { toolPath, type ToolId } from '../tools';
 import { postsFor, postPath } from '../lib/blog';
+import ToolCard from '../components/ToolCard.astro';
+import { toolIcon, categoryTone } from '../lib/look';
+import { tools } from '../tools';
+const langTones = ['#2f5bff', '#ff5a36', '#0ea5a4', '#e08a00', '#16a34a', '#f0386b', '#0284c7', '#dc2626'];
 
 const site = Astro.site ?? new URL('https://example.com');
 const en = t(defaultLocale);
@@ -27,6 +32,7 @@ const latest = (await postsFor(defaultLocale)).slice(0, 3);
     {locales.map((l) => <link rel="alternate" hreflang={l} href={new URL(`/${l}/`, site).href} />)}
     <link rel="alternate" hreflang="x-default" href={new URL('/', site).href} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta name="theme-color" content="#faf8f4" />
     {/* AdSense 사이트 확인: 구글은 루트 주소(/)를 기준으로 확인함 */}
     {SITE.adsense.client && <meta name="google-adsense-account" content={SITE.adsense.client} />}
     {/* 네이버 서치어드바이저 소유 확인 */}
@@ -40,24 +46,28 @@ const latest = (await postsFor(defaultLocale)).slice(0, 3);
   <body>
     <header class="site-header">
       <div class="wrap header-inner">
-        <a class="brand" href="/">{SITE.name}</a>
+        <a class="brand" href="/"><span class="brand-mark" aria-hidden="true"></span>{SITE.name}</a>
         <nav class="header-nav"><a href={`${home}blog/`}>Blog</a></nav>
       </div>
     </header>
     <main class="wrap">
+      <section class="hero hero--solo">
+      <div class="hero-text">
       <h1>Free online tools and practical guides</h1>
       <p class="lead">{SITE.name} helps with everyday jobs: work out a loan payment, shrink a photo, time a study session or plan a trip. There is no sign-up, and calculations and image processing run in your browser.</p>
+      </div>
+      <ul class="hero-mosaic" aria-hidden="true">
+        {featured.map((id) => (
+          <li><a href={toolPath(defaultLocale, id)} tabindex="-1" style={`--tone:${categoryTone[tools.find((tool) => tool.id === id)!.category]}`}>{toolIcon[id]}</a></li>
+        ))}
+      </ul>
+      </section>
 
       <h2>Choose your language</h2>
       <ul class="tool-grid">
         {
           locales.map((l) => (
-            <li>
-              <a class="card" href={`/${l}/`} hreflang={l} lang={l}>
-                <strong>{t(l).langName}</strong>
-                <span>{t(l).tagline}</span>
-              </a>
-            </li>
+            <ToolCard href={`/${l}/`} hreflang={l} lang={l} icon={l === 'zh-hant' ? '繁' : l.toUpperCase()} tone={langTones[locales.indexOf(l) % langTones.length]} name={t(l).langName} short={t(l).tagline} />
           ))
         }
       </ul>
@@ -66,16 +76,11 @@ const latest = (await postsFor(defaultLocale)).slice(0, 3);
       <ul class="tool-grid">
         {
           featured.map((id) => (
-            <li>
-              <a class="card" href={toolPath(defaultLocale, id)}>
-                <strong>{en.tools[id]!.name}</strong>
-                <span>{en.tools[id]!.short}</span>
-              </a>
-            </li>
+            <ToolCard href={toolPath(defaultLocale, id)} icon={toolIcon[id]} tone={categoryTone[tools.find((tool) => tool.id === id)!.category]} name={en.tools[id]!.name} short={en.tools[id]!.short} />
           ))
         }
       </ul>
-      <p><a href={home}>See all tools in English →</a></p>
+      <p><a class="more-link" href={home}>See all tools in English →</a></p>
 
       <h2>Latest from the blog</h2>
       <ul class="post-grid">

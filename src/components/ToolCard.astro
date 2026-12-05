@@ -1,0 +1,26 @@
+---
+// 도구 카드 한 장: 분야 색 아이콘 + 이름 + 한 줄 설명. 홈과 "다른 도구" 목록에서 같이 씁니다.
+interface Props {
+  href: string;
+  icon: string;
+  tone: string;
+  name: string;
+  short: string;
+  hreflang?: string;
+  lang?: string;
+}
+const { href, icon, tone, name, short, hreflang, lang } = Astro.props;
+// 글자 아이콘(언어 코드 등)은 굵은 분야 색 글씨로
+const isText = /^[A-Z繁]+$/.test(icon);
+---
+
+<li>
+  <a class="card tool-card" href={href} hreflang={hreflang} lang={lang} style={`--tone:${tone}`}>
+    <span class:list={["tool-icon", { "is-text": isText }]} aria-hidden="true">{icon}</span>
+    <span class="tool-text">
+      <strong>{name}</strong>
+      <span>{short}</span>
+    </span>
+    <span class="tool-arrow" aria-hidden="true">→</span>
+  </a>
+</li>
