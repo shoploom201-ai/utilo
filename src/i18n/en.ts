@@ -933,6 +933,7 @@ const en = {
         'The tools on {site} do not collect personal information. Calculations and image processing happen in your browser, and files are never uploaded.',
         'We use Google AdSense to show ads. Google and its partners use cookies to serve ads based on your previous visits to this and other websites.',
         'You can turn off personalised advertising at https://www.google.com/settings/ads or learn more at https://policies.google.com/technologies/ads.',
+        'Visitors from the European Economic Area, the UK and Switzerland see a consent message from Google, our certified consent management platform, before ads use cookies or personal data. You can accept, refuse or choose individual purposes, and change your choice at any time with the “Privacy and cookie settings” link on the page.',
         'Our hosting provider may record standard technical information such as IP address and browser type for security purposes.',
         'When you play a radio station, the audio is streamed directly from that broadcaster, which receives standard connection information such as your IP address. Your listening log and favourites are stored only in your browser.',
         'The tuner uses your microphone only while it is switched on. The sound is analysed on your device and is never recorded or sent anywhere.',

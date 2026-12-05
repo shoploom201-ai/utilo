@@ -828,6 +828,7 @@ const fr = {
         'Les outils de {site} ne collectent aucune donnée personnelle. Les calculs et le traitement des images ont lieu dans votre navigateur, et les fichiers ne sont jamais envoyés.',
         'Nous utilisons Google AdSense pour afficher des annonces. Google et ses partenaires utilisent des cookies pour diffuser des annonces en fonction de vos visites sur ce site et d’autres sites.',
         'Vous pouvez désactiver la publicité personnalisée sur https://www.google.com/settings/ads ou en savoir plus sur https://policies.google.com/technologies/ads.',
+        'Les visiteurs de l’Espace économique européen, du Royaume-Uni et de Suisse voient un message de consentement de Google, notre plateforme de gestion du consentement certifiée, avant que les annonces n’utilisent des cookies ou des données personnelles. Vous pouvez accepter, refuser ou choisir des finalités précises, et modifier votre choix à tout moment via le lien « Paramètres de confidentialité et des cookies » affiché sur la page.',
         'Notre hébergeur peut enregistrer des informations techniques standard, comme l’adresse IP et le type de navigateur, à des fins de sécurité.',
         'Quand vous écoutez une radio, le son est diffusé directement par la station, qui reçoit des informations de connexion standard comme votre adresse IP. Votre suivi d’écoute et vos favoris sont stockés uniquement dans votre navigateur.',
         'L’accordeur n’utilise votre micro que lorsqu’il est activé. Le son est analysé sur votre appareil et n’est jamais enregistré ni envoyé.',

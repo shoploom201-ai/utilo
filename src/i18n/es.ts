@@ -935,6 +935,7 @@ const es: Dict = {
         'Las herramientas de {site} no recogen datos personales. Los cálculos y el procesamiento de imágenes se hacen en tu navegador y los archivos nunca se suben.',
         'Usamos Google AdSense para mostrar anuncios. Google y sus socios utilizan cookies para mostrar anuncios basados en tus visitas anteriores a este y otros sitios web.',
         'Puedes desactivar la publicidad personalizada en https://www.google.com/settings/ads y obtener más información en https://policies.google.com/technologies/ads.',
+        'A los visitantes del Espacio Económico Europeo, el Reino Unido y Suiza se les muestra un mensaje de consentimiento de Google, nuestra plataforma de gestión del consentimiento certificada, antes de que los anuncios usen cookies o datos personales. Puedes aceptar, rechazar o elegir finalidades concretas, y cambiar tu elección cuando quieras con el enlace «Configuración de privacidad y cookies» de la página.',
         'Nuestro proveedor de alojamiento puede registrar información técnica básica, como la dirección IP y el tipo de navegador, por motivos de seguridad.',
         'Al reproducir una emisora, el audio llega directamente desde la cadena, que recibe información básica de conexión como tu dirección IP. Tu registro de escucha y tus favoritas se guardan solo en tu navegador.',
         'El afinador usa el micrófono solo mientras está activado. El sonido se analiza en tu dispositivo y nunca se graba ni se envía.',
