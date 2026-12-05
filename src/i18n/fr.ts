@@ -20,6 +20,13 @@ const fr = {
     related: 'Autres outils gratuits',
   },
   tools: {
+    'spin-wheel': {
+      name: "Roue aléatoire",
+      short: "Écrivez vos choix, faites tourner et la roue en tire un au sort équitablement. Pour le repas, les corvées, un tirage ou qui commence.",
+      metaDescription: "Roue aléatoire gratuite : ajoutez des prénoms ou des choix et faites tourner la roue pour un tirage au sort. Retirer le gagnant, pondération, lien à partager, plein écran et son. Sans inscription.",
+      howTo: ["Écrivez un choix par ligne ou touchez un exemple comme « On mange quoi ? ».", "Appuyez sur « Tourner » ou touchez la roue. Elle tourne environ cinq secondes puis affiche le résultat.", "Pour un tirage au sort, activez « Retirer le gagnant après chaque tour ». « Partager le lien » permet d’envoyer la même roue."],
+      faq: [{"q": "Le résultat est-il vraiment aléatoire ?", "a": "Oui. Avant que la roue ne bouge, le gagnant est tiré avec le générateur de nombres aléatoires sécurisé du navigateur (crypto.getRandomValues). L’animation s’arrête ensuite sur cette case : le moment du clic ne change rien."}, {"q": "Puis-je favoriser un choix ?", "a": "Ajoutez « *nombre » après lui. « Pizza *3 » sort trois fois plus souvent qu’un choix sans nombre, et sa case est trois fois plus large."}, {"q": "Que contient le lien partagé ?", "a": "Seulement vos choix, après le # de l’adresse. Cette partie n’est jamais envoyée à un serveur, mais toute personne qui a le lien peut les lire."}, {"q": "Combien de choix puis-je ajouter ?", "a": "Il n’y a pas de limite, mais au-delà d’environ 50 choix les cases deviennent fines et les longs textes sont coupés."}],
+    },
     'char-count': {
       name: "Compteur de mots",
       short: "Collez votre texte pour compter les mots, les caractères avec et sans espaces, les phrases et le temps de lecture en direct. Fixez un objectif.",

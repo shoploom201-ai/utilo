@@ -1,0 +1,364 @@
+---
+// 돌림판. 계산: src/lib/spinwheel.ts, 문구·기본 목록: src/data/spin-wheel.ts
+// 항목은 이 브라우저(localStorage)에만 저장. 공유 링크는 항목을 주소의 # 뒤에 담아 서버로 가지 않음.
+import ToolInfo from '../components/ToolInfo.astro';
+import { t, type Locale } from '../i18n';
+import { SPIN_WHEEL } from '../data/spin-wheel';
+
+const { lang } = Astro.props as { lang: Locale };
+const d = t(lang);
+const tool = d.tools['spin-wheel']!;
+const ui = SPIN_WHEEL[lang];
+const data = JSON.stringify(ui).replaceAll('<', '\\u003c');
+---
+
+<h1>{tool.name}</h1>
+<p class="lead">{tool.short}</p>
+
+<section class="card sw" id="sw">
+  <script type="application/json" id="sw-ui" set:html={data} />
+  <div class="sw-stage" id="sw-stage">
+    <div class="sw-wheel">
+      <span class="sw-pointer" aria-hidden="true"></span>
+      <canvas id="sw-canvas" width="520" height="520" role="button" tabindex="0" aria-label={ui.spin}></canvas>
+      <button type="button" class="sw-hub" id="sw-hub" tabindex="-1" aria-hidden="true">{ui.spin}</button>
+    </div>
+    <div class="sw-result" id="sw-result" aria-live="polite" hidden>
+      <span>{ui.result}</span>
+      <strong id="sw-winner"></strong>
+    </div>
+    <div class="sw-actions">
+      <button type="button" class="btn big" id="sw-spin">{ui.spin}</button>
+      <button type="button" class="btn ghost" id="sw-full">{ui.fullscreen}</button>
+    </div>
+  </div>
+
+  <div class="sw-side">
+    <div class="chips" role="group" aria-label={ui.items}>
+      {ui.presets.map((p, i) => <button type="button" class="chip" data-preset={i}>{p.label}</button>)}
+    </div>
+    <label class="sw-items">
+      <span class="sw-items-head">{ui.items} <small id="sw-count"></small></span>
+      <textarea id="sw-text" rows="10" spellcheck="false"></textarea>
+    </label>
+    <p class="note" id="sw-hint">{ui.itemsHint}</p>
+    <label class="check"><input type="checkbox" id="sw-remove" /> {ui.removeWinner}</label>
+    <label class="check"><input type="checkbox" id="sw-sound" checked /> {ui.sound}</label>
+    <div class="sw-tools">
+      <button type="button" class="btn ghost" id="sw-shuffle">{ui.shuffle}</button>
+      <button type="button" class="btn ghost" id="sw-restore" hidden>{ui.restore}</button>
+      <button type="button" class="btn ghost" id="sw-share">{ui.share}</button>
+    </div>
+    <div class="sw-history" id="sw-history-box" hidden>
+      <h2 class="sub">{ui.history}</h2>
+      <ol id="sw-history"></ol>
+    </div>
+  </div>
+  <p class="privacy-note">{d.common.privacyNote}</p>
+</section>
+
+<ToolInfo lang={lang} howTo={tool.howTo} faq={tool.faq} />
+
+<style>
+  .sw { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 1.5rem 2rem; align-items: start; }
+  .sw > .privacy-note { grid-column: 1 / -1; }
+  .sw-stage { display: grid; justify-items: center; gap: 1rem; padding-top: 14px; }
+  .sw-wheel { position: relative; width: min(100%, 460px); aspect-ratio: 1; }
+  #sw-canvas { width: 100%; height: 100%; display: block; border-radius: 50%; cursor: pointer; box-shadow: 0 18px 40px -16px rgb(20 18 12 / .35), 0 0 0 6px var(--surface), 0 0 0 7px var(--border); }
+  #sw-canvas:focus-visible { outline: 3px solid var(--accent); outline-offset: 10px; }
+  .sw-pointer { position: absolute; z-index: 2; left: 50%; top: -14px; width: 34px; height: 42px; margin-left: -17px; background: var(--text); clip-path: polygon(50% 100%, 0 0, 100% 0); filter: drop-shadow(0 3px 4px rgb(0 0 0 / .25)); }
+  .sw-pointer::after { content: ''; position: absolute; left: 50%; top: 6px; width: 10px; height: 10px; margin-left: -5px; border-radius: 50%; background: var(--pop); }
+  .sw-hub { position: absolute; left: 50%; top: 50%; width: 22%; aspect-ratio: 1; transform: translate(-50%, -50%); border-radius: 50%; border: 0; background: var(--surface); color: var(--text); font: inherit; font-weight: 800; font-size: clamp(.8rem, 2.6vw, 1.05rem); box-shadow: 0 4px 14px rgb(0 0 0 / .2), inset 0 0 0 3px color-mix(in srgb, var(--pop) 70%, transparent); cursor: pointer; transition: transform .15s var(--ease); }
+  .sw-hub:hover { transform: translate(-50%, -50%) scale(1.05); }
+  .sw-hub:active { transform: translate(-50%, -50%) scale(.96); }
+  .sw-result { display: grid; justify-items: center; gap: .1rem; padding: .8rem 1.5rem; border-radius: var(--radius); background: var(--sw-win, var(--accent)); color: #fff; text-align: center; min-width: min(100%, 260px); animation: sw-pop .45s var(--ease); }
+  .sw-result[hidden] { display: none; }
+  .sw-result span { font-size: .82rem; font-weight: 700; opacity: .9; }
+  .sw-result strong { font-size: clamp(1.5rem, 5vw, 2.2rem); line-height: 1.2; letter-spacing: -.02em; overflow-wrap: anywhere; }
+  .sw-result.dark { color: #15161a; }
+  @keyframes sw-pop { from { transform: scale(.85); opacity: 0; } to { transform: none; opacity: 1; } }
+  .sw-actions { display: flex; gap: .6rem; flex-wrap: wrap; justify-content: center; }
+  .sw .btn.big { padding: .8rem 2.5rem; font-size: 1.1rem; background: var(--accent); }
+  .sw-side { display: grid; gap: .75rem; }
+  .sw-items { display: grid; gap: .4rem; }
+  .sw-items-head { display: flex; justify-content: space-between; align-items: baseline; }
+  .sw-items small { color: var(--muted); font-weight: 500; }
+  #sw-text { width: 100%; min-height: 220px; resize: vertical; line-height: 1.7; }
+  #sw-hint { margin: 0; }
+  #sw-hint.warn { color: var(--bad); font-weight: 600; }
+  .sw-tools { display: flex; flex-wrap: wrap; gap: .5rem; }
+  .sw-tools .btn { min-height: 44px; padding: .45rem .9rem; font-size: .9rem; }
+  .sw-tools .btn[hidden] { display: none; }
+  .sw-history[hidden] { display: none; }
+  .sw-history ol { margin: .4rem 0 0; padding-left: 1.4rem; display: grid; gap: .2rem; color: var(--muted); }
+  .sw-history li:first-child { color: var(--text); font-weight: 700; }
+  .sw-stage:fullscreen { background: var(--bg); align-content: center; padding: 2rem; }
+  .sw-stage:fullscreen .sw-wheel { width: min(78vh, 90vw); }
+  @media (max-width: 760px) {
+    .sw { grid-template-columns: 1fr; }
+    .sw-actions .btn { flex: 1; }
+  }
+</style>
+
+<script>
+  import { parseEntries, pickIndex, indexAt, targetRotation, secureRandom, type Entry } from '../lib/spinwheel';
+  import type { SpinWheelUi } from '../data/spin-wheel';
+
+  const ui = JSON.parse(document.getElementById('sw-ui')!.textContent!) as SpinWheelUi;
+  const canvas = document.getElementById('sw-canvas') as HTMLCanvasElement;
+  const ctx = canvas.getContext('2d')!;
+  const text = document.getElementById('sw-text') as HTMLTextAreaElement;
+  const countEl = document.getElementById('sw-count')!;
+  const hint = document.getElementById('sw-hint')!;
+  const spinBtn = document.getElementById('sw-spin') as HTMLButtonElement;
+  const hub = document.getElementById('sw-hub') as HTMLButtonElement;
+  const resultBox = document.getElementById('sw-result')!;
+  const winnerEl = document.getElementById('sw-winner')!;
+  const removeBox = document.getElementById('sw-remove') as HTMLInputElement;
+  const soundBox = document.getElementById('sw-sound') as HTMLInputElement;
+  const restoreBtn = document.getElementById('sw-restore') as HTMLButtonElement;
+  const shareBtn = document.getElementById('sw-share') as HTMLButtonElement;
+  const historyBox = document.getElementById('sw-history-box')!;
+  const historyList = document.getElementById('sw-history')!;
+  const stage = document.getElementById('sw-stage')!;
+  const fullBtn = document.getElementById('sw-full') as HTMLButtonElement;
+  const KEY = 'kitwise:spin-wheel';
+
+  // 칸 색: 사이트 강조색 계열 (보라 계열 제외). 두 번째 값 1 = 글자를 검게
+  const COLORS: [string, number][] = [
+    ['#2f5bff', 0], ['#ff5a36', 0], ['#ffc53d', 1], ['#12b886', 0], ['#f0386b', 0],
+    ['#0ea5a4', 0], ['#e08a00', 0], ['#0284c7', 0], ['#84cc16', 1], ['#dc2626', 0],
+  ];
+  const colorOf = (i: number, n: number) => {
+    let c = i % COLORS.length;
+    if (i === n - 1 && n > 1 && c === 0) c = 2; // 마지막 칸이 첫 칸과 같은 색이 되지 않게
+    return COLORS[c];
+  };
+
+  let entries: Entry[] = [];
+  let rotation = 0;
+  let spinning = false;
+  let removed: string[] = [];
+  const recent: string[] = [];
+
+  function sync() {
+    entries = parseEntries(text.value);
+    countEl.textContent = ui.count.replace('{n}', String(entries.length));
+    const ok = entries.length >= 2;
+    hint.textContent = ok ? ui.itemsHint : ui.needTwo;
+    hint.classList.toggle('warn', !ok);
+    spinBtn.disabled = !ok || spinning;
+    draw();
+  }
+
+  function size() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const w = Math.round(canvas.getBoundingClientRect().width * dpr) || 520;
+    if (canvas.width !== w) canvas.width = canvas.height = w;
+    draw();
+  }
+
+  function fit(label: string, max: number) {
+    if (ctx.measureText(label).width <= max) return label;
+    let s = [...label];
+    while (s.length > 1 && ctx.measureText(s.join('') + '…').width > max) s = s.slice(0, -1);
+    return s.join('') + '…';
+  }
+
+  function draw() {
+    const W = canvas.width;
+    const R = W / 2;
+    ctx.clearRect(0, 0, W, W);
+    ctx.save();
+    ctx.translate(R, R);
+    ctx.rotate(rotation);
+    const list = entries.length ? entries : [{ label: '', weight: 1 }];
+    const total = list.reduce((n, e) => n + e.weight, 0);
+    let a = -Math.PI / 2;
+    list.forEach((e, i) => {
+      const span = (e.weight / total) * Math.PI * 2;
+      const [color, dark] = entries.length ? colorOf(i, list.length) : ['#e6e2da', 1];
+      ctx.beginPath();
+      ctx.moveTo(0, 0);
+      ctx.arc(0, 0, R, a, a + span);
+      ctx.closePath();
+      ctx.fillStyle = color;
+      ctx.fill();
+      if (list.length > 1) {
+        ctx.strokeStyle = 'rgba(255,255,255,.85)';
+        ctx.lineWidth = Math.max(1.5, W / 260);
+        ctx.stroke();
+      }
+      if (e.label) {
+        ctx.save();
+        ctx.rotate(a + span / 2);
+        const fs = Math.max(W / 46, Math.min(W / 20, span * R * 0.42));
+        ctx.font = `700 ${fs}px 'Pretendard Variable', Pretendard, system-ui, sans-serif`;
+        ctx.fillStyle = dark ? '#15161a' : '#fff';
+        ctx.textAlign = 'right';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(fit(e.label, R * 0.64), R * 0.9, 0);
+        ctx.restore();
+      }
+      a += span;
+    });
+    ctx.restore();
+  }
+
+  // 소리: 칸을 지날 때 '틱', 멈추면 짧은 종소리 (클릭한 뒤에 만들어야 브라우저가 허용)
+  let audio: AudioContext | null = null;
+  function beep(freq: number, dur: number, vol: number, when = 0) {
+    if (!soundBox.checked) return;
+    audio ??= new AudioContext();
+    const t0 = audio.currentTime + when;
+    const o = audio.createOscillator();
+    const g = audio.createGain();
+    o.frequency.value = freq;
+    o.type = 'triangle';
+    g.gain.setValueAtTime(vol, t0);
+    g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+    o.connect(g).connect(audio.destination);
+    o.start(t0);
+    o.stop(t0 + dur);
+  }
+
+  function spin() {
+    if (spinning || entries.length < 2) return;
+    spinning = true;
+    spinBtn.disabled = true;
+    spinBtn.textContent = ui.spinning;
+    resultBox.hidden = true;
+    const list = entries;
+    const win = pickIndex(list, secureRandom()); // 결과는 돌기 전에 공정하게 결정
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const from = rotation;
+    const to = targetRotation(list, win, from, reduce ? 1 : 5 + Math.floor(secureRandom() * 3), secureRandom());
+    const dur = reduce ? 700 : 5200;
+    const t0 = performance.now();
+    let last = indexAt(list, from);
+    const step = (now: number) => {
+      const p = Math.min(1, (now - t0) / dur);
+      const ease = 1 - Math.pow(1 - p, 4);
+      rotation = from + (to - from) * ease;
+      draw();
+      const at = indexAt(list, rotation);
+      if (at !== last) {
+        last = at;
+        beep(1500, 0.035, 0.08);
+      }
+      if (p < 1) requestAnimationFrame(step);
+      else done(list, win);
+    };
+    requestAnimationFrame(step);
+  }
+
+  function done(list: Entry[], win: number) {
+    rotation %= Math.PI * 2;
+    spinning = false;
+    spinBtn.textContent = ui.spin;
+    const [color, dark] = colorOf(win, list.length);
+    const label = list[win].label;
+    winnerEl.textContent = label;
+    resultBox.style.setProperty('--sw-win', color);
+    resultBox.classList.toggle('dark', !!dark);
+    resultBox.hidden = false;
+    beep(880, 0.18, 0.12);
+    beep(1320, 0.3, 0.12, 0.12);
+    recent.unshift(label);
+    recent.length = Math.min(recent.length, 10);
+    historyList.replaceChildren(...recent.map((h) => Object.assign(document.createElement('li'), { textContent: h })));
+    historyBox.hidden = false;
+    if (removeBox.checked) {
+      const lines = text.value.split(/\r?\n/);
+      let k = -1;
+      const at = lines.findIndex((l) => l.trim() && ++k === win);
+      if (at >= 0) {
+        removed.push(lines[at].trim());
+        lines.splice(at, 1);
+        text.value = lines.join('\n');
+        restoreBtn.hidden = false;
+        save();
+      }
+    }
+    sync();
+  }
+
+  function save() {
+    try {
+      localStorage.setItem(KEY, JSON.stringify({ text: text.value }));
+    } catch {
+      /* 저장이 막혀 있어도 계속 동작 */
+    }
+  }
+
+  function setItems(items: string[]) {
+    text.value = items.join('\n');
+    removed = [];
+    restoreBtn.hidden = true;
+    resultBox.hidden = true;
+    save();
+    sync();
+  }
+
+  // 처음 목록: 공유 링크(#items=) → 이 브라우저에 저장된 목록 → 나라별 첫 예시
+  const fromHash = new URLSearchParams(location.hash.slice(1)).get('items');
+  let saved: string | null = null;
+  try {
+    saved = JSON.parse(localStorage.getItem(KEY) ?? 'null')?.text ?? null;
+  } catch {
+    /* 무시 */
+  }
+  text.value = fromHash ?? saved ?? ui.presets[0].items.join('\n');
+
+  text.addEventListener('input', () => (save(), sync()));
+  spinBtn.addEventListener('click', spin);
+  hub.addEventListener('click', spin);
+  canvas.addEventListener('click', spin);
+  canvas.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      spin();
+    }
+  });
+  document.querySelectorAll<HTMLButtonElement>('[data-preset]').forEach((b) =>
+    b.addEventListener('click', () => !spinning && setItems(ui.presets[Number(b.dataset.preset)].items)),
+  );
+  document.getElementById('sw-shuffle')!.addEventListener('click', () => {
+    if (spinning) return;
+    const lines = text.value.split(/\r?\n/).filter((l) => l.trim());
+    for (let i = lines.length - 1; i > 0; i--) {
+      const j = Math.floor(secureRandom() * (i + 1));
+      [lines[i], lines[j]] = [lines[j], lines[i]];
+    }
+    text.value = lines.join('\n');
+    save();
+    sync();
+  });
+  restoreBtn.addEventListener('click', () => {
+    if (spinning) return;
+    text.value = [...text.value.split(/\r?\n/).filter((l) => l.trim()), ...removed].join('\n');
+    removed = [];
+    restoreBtn.hidden = true;
+    save();
+    sync();
+  });
+  shareBtn.addEventListener('click', async () => {
+    const url = `${location.origin}${location.pathname}#items=${encodeURIComponent(text.value.trim())}`;
+    history.replaceState(null, '', url);
+    try {
+      await navigator.clipboard.writeText(url);
+    } catch {
+      /* 복사가 막혀도 주소창에 링크가 들어가 있음 */
+    }
+    shareBtn.textContent = ui.copied;
+    setTimeout(() => (shareBtn.textContent = ui.share), 1600);
+  });
+  if (!stage.requestFullscreen) fullBtn.hidden = true;
+  fullBtn.addEventListener('click', () => (document.fullscreenElement ? document.exitFullscreen() : stage.requestFullscreen()));
+  document.addEventListener('fullscreenchange', () => requestAnimationFrame(size));
+
+  new ResizeObserver(size).observe(canvas);
+  document.fonts?.ready.then(draw);
+  sync();
+  size();
+</script>

@@ -4,6 +4,11 @@ import type { ToolNotes } from './types';
 const es: ToolNotes = {
   labels: { how: 'Cómo funciona', example: 'Ejemplo práctico', mistakes: 'Errores frecuentes' },
   notes: {
+    'spin-wheel': {
+      how: ["El ganador se elige antes de que la ruleta se mueva. Se suman todos los pesos, se toma un número aleatorio seguro entre 0 y ese total, y gana la opción donde cae.", "Luego la ruleta da de cinco a siete vueltas y frena hasta parar dentro de la casilla ganadora, lejos del borde, para que la flecha nunca quede en duda."],
+      example: "Con “Pizza *3, Tacos, Sushi, Paella” los pesos suman 3 + 1 + 1 + 1 = 6, así que Pizza gana 3/6 = 50% de las veces y cada una de las demás 1/6, cerca del 16,7%.",
+      mistakes: ["Escribir la misma opción en dos líneas para que salga más: queda partida en dos casillas. Usa “*2” para una sola casilla más ancha.", "Hacer un sorteo sin activar “Quitar la opción ganadora”, y que la misma persona gane dos veces.", "Compartir en un grupo público un enlace con nombres reales. Quien tenga el enlace puede leer la lista."],
+    },
     'char-count': {
       how: ["Los caracteres se cuentan tal como se ven en pantalla, así que un emoji como 👍🏽 cuenta como uno. “Caracteres” incluye espacios y saltos de línea; “Caracteres sin espacios” no.", "Una palabra es cualquier grupo de texto entre espacios o saltos de línea que tenga una letra o un número. El tiempo de lectura usa unas 218 palabras por minuto, una media para el español."],
       example: "“Aprendí a programar rompiendo cosas.” tiene 5 palabras, 36 caracteres y 32 sin espacios. Se lee en unos 1 o 2 segundos.",

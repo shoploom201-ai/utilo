@@ -9,6 +9,7 @@ type ToolSeo = Record<ToolId, { slug: string; title: string }>;
 
 export const toolSeo: Record<Locale, Partial<ToolSeo>> = {
   hi: {
+    'spin-wheel': { slug: "स्पिन-व्हील", title: "स्पिन व्हील (Spin the Wheel) – मुफ़्त रैंडम नाम चुनने वाला पहिया" },
     'char-count': { slug: "शब्द-गिनती", title: "शब्द गिनती (Word Counter) – हिंदी शब्द और अक्षर मुफ़्त गिनें" },
     saju: { slug: "कोरियन-राशिफल-साजू", title: "कोरियन राशिफल 2027 मुफ़्त – जन्म तिथि और समय से साजू भविष्यफल" },
     'personality-test': { slug: "पर्सनैलिटी-टेस्ट", title: "मुफ़्त MBTI-शैली पर्सनैलिटी टेस्ट – 16 टाइप, खूबियाँ और सही करियर" },
@@ -29,6 +30,7 @@ export const toolSeo: Record<Locale, Partial<ToolSeo>> = {
     tuner: { slug: 'गिटार-ट्यूनर', title: 'गिटार ट्यूनर ऑनलाइन – माइक से गिटार, उकुलेले, वायलिन ट्यून करें' },
   },
   'zh-hant': {
+    'spin-wheel': { slug: "轉盤", title: "線上轉盤｜免費隨機抽籤輪盤（午餐吃什麼・懲罰・抽獎）" },
     'char-count': { slug: "字數計算", title: "字數計算｜線上中文字數統計（含／不含空白、標點）免費" },
     saju: { slug: "韓國四柱八字算命", title: "韓國四柱八字免費算命 2027｜韓國運勢系統・流年・每月運勢・幸運色方位" },
     'personality-test': { slug: "mbti-性格測驗", title: "MBTI 免費測驗｜16 型人格測試與適合的職業（非官方）" },
@@ -50,6 +52,7 @@ export const toolSeo: Record<Locale, Partial<ToolSeo>> = {
     tuner: { slug: '吉他調音器', title: '吉他調音器線上｜用麥克風為吉他・烏克麗麗調音' },
   },
   fr: {
+    'spin-wheel': { slug: "roue-aleatoire", title: "Roue aléatoire en ligne gratuite – Faites tourner la roue des prénoms" },
     'char-count': { slug: "compteur-de-mots", title: "Compteur de mots et de caractères gratuit en ligne" },
     saju: { slug: "horoscope-coreen-saju", title: "Horoscope coréen 2027 gratuit – Saju par date et heure de naissance" },
     'personality-test': { slug: "test-de-personnalite", title: "Test de personnalité gratuit type MBTI – 16 profils, forces et métiers adaptés" },
@@ -73,6 +76,7 @@ export const toolSeo: Record<Locale, Partial<ToolSeo>> = {
     'saas-cost': { slug: 'calculateur-cout-saas', title: 'Calculateur de coûts SaaS – Abonnements logiciels et IA' },
   },
   de: {
+    'spin-wheel': { slug: "gluecksrad", title: "Glücksrad online kostenlos – Zufallsrad für Namen & Entscheidungen" },
     'char-count': { slug: "zeichen-zaehlen", title: "Zeichen zählen & Wörter zählen – kostenloser Zeichenzähler" },
     saju: { slug: "koreanisches-horoskop-saju", title: "Koreanisches Horoskop 2027 kostenlos – Saju nach Geburtsdatum & Uhrzeit" },
     'personality-test': { slug: "persoenlichkeitstest", title: "Kostenloser Persönlichkeitstest im MBTI-Stil – 16 Typen, Stärken & passende Berufe" },
@@ -96,6 +100,7 @@ export const toolSeo: Record<Locale, Partial<ToolSeo>> = {
     'saas-cost': { slug: 'saas-kostenrechner', title: 'SaaS-Kostenrechner – Software- & KI-Abos berechnen und sparen' },
   },
   ko: {
+    'spin-wheel': { slug: "돌림판", title: "돌림판 - 무료 룰렛 돌리기 (점심 메뉴·벌칙·추첨)" },
     'char-count': { slug: "글자수-세기", title: "글자수 세기 - 공백 포함·제외, 바이트, 자소서 글자수 세기" },
     saju: { slug: "무료-사주-운세", title: "무료 사주풀이 2027 - 한국 운세 시스템 (신년운세·월별운세·행운의 색·방향)" },
     'personality-test': { slug: "mbti-검사", title: "MBTI 무료 검사 - 16가지 성격 유형 테스트와 잘 맞는 직업 (비공식)" },
@@ -123,6 +128,7 @@ export const toolSeo: Record<Locale, Partial<ToolSeo>> = {
     'image-to-pdf': { slug: '이미지-pdf-변환', title: '이미지 PDF 변환 - JPG·PNG 사진을 PDF로 합치기 무료' },
   },
   ja: {
+    'spin-wheel': { slug: "ルーレット", title: "ルーレット作成｜無料で回せる抽選ルーレット（ランチ・罰ゲーム・くじ引き）" },
     'char-count': { slug: "文字数カウント", title: "文字数カウント｜空白・改行を除く文字数、原稿用紙換算も無料" },
     saju: { slug: "韓国四柱推命-無料", title: "韓国の四柱推命（サジュ）無料占い2027｜韓国運勢システム・年運・月運・吉方位" },
     'personality-test': { slug: "性格診断-16タイプ", title: "16タイプ性格診断（MBTI風・無料）｜あなたの性格と向いている仕事" },
@@ -150,6 +156,7 @@ export const toolSeo: Record<Locale, Partial<ToolSeo>> = {
     'image-to-pdf': { slug: '画像pdf変換', title: '画像をPDFに変換｜JPG・PNGを1つのPDFにまとめる（無料）' },
   },
   es: {
+    'spin-wheel': { slug: "ruleta-aleatoria", title: "Ruleta aleatoria online gratis – Gira la ruleta de nombres y opciones" },
     'char-count': { slug: "contador-de-palabras", title: "Contador de palabras y caracteres online gratis" },
     saju: { slug: "horoscopo-coreano-saju", title: "Horóscopo coreano 2027 gratis: Saju por fecha y hora de nacimiento" },
     'personality-test': { slug: "test-de-personalidad", title: "Test de personalidad gratis estilo MBTI: 16 tipos, fortalezas y profesiones ideales" },
@@ -177,6 +184,7 @@ export const toolSeo: Record<Locale, Partial<ToolSeo>> = {
     'image-to-pdf': { slug: 'convertir-imagenes-a-pdf', title: 'Convertir imágenes a PDF gratis: JPG y PNG a PDF' },
   },
   en: {
+    'spin-wheel': { slug: "spin-the-wheel", title: "Spin the Wheel – Free Random Picker Wheel for Names & Decisions" },
     'char-count': { slug: "word-counter", title: "Word Counter – Count Words, Characters & Reading Time Free" },
     saju: { slug: "korean-saju-fortune", title: "Korean Fortune System – Free Saju Reading 2027 (Four Pillars of Destiny)" },
     'personality-test': { slug: "personality-test", title: "Free MBTI-Style Personality Test – 16 Types, Strengths & Best-Fit Careers" },

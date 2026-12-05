@@ -19,6 +19,13 @@ const es: Dict = {
     related: 'Más herramientas gratis',
   },
   tools: {
+    'spin-wheel': {
+      name: "Ruleta aleatoria",
+      short: "Escribe tus opciones, gira y deja que la ruleta elija una de forma justa. Ideal para decidir qué comer, tareas, sorteos o turnos.",
+      metaDescription: "Ruleta aleatoria gratis: añade nombres u opciones y gira la ruleta para sorteos, qué comer o quién empieza. Quita ganadores, ajusta probabilidades, comparte el enlace, pantalla completa y sonido. Sin registro.",
+      howTo: ["Escribe una opción por línea o pulsa un ejemplo como “¿Qué comemos?”.", "Pulsa “Girar” o toca la ruleta. Gira unos cinco segundos y muestra el resultado.", "Para sorteos, activa “Quitar la opción ganadora en cada giro”. Con “Compartir enlace” otra persona puede abrir la misma ruleta."],
+      faq: [{"q": "¿El resultado es realmente aleatorio?", "a": "Sí. Antes de girar, el ganador se elige con el generador de números aleatorios seguro del navegador (crypto.getRandomValues). La animación se detiene en esa casilla, así que el momento en que pulsas no cambia nada."}, {"q": "¿Puedo hacer que una opción salga más?", "a": "Añade “*número” detrás. “Pizza *3” sale tres veces más que una opción sin número, y su casilla es tres veces más ancha."}, {"q": "¿Qué contiene el enlace para compartir?", "a": "Solo tus opciones, detrás del # de la dirección. Esa parte nunca se envía a un servidor, pero quien reciba el enlace podrá verlas."}, {"q": "¿Cuántas opciones puedo poner?", "a": "No hay límite, pero con más de unas 50 las casillas quedan estrechas y los textos largos se cortan."}],
+    },
     'char-count': {
       name: "Contador de palabras",
       short: "Pega tu texto y cuenta palabras, caracteres con y sin espacios, oraciones y tiempo de lectura mientras escribes. Fija un objetivo y mira la barra.",

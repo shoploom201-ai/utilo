@@ -4,6 +4,11 @@ import type { ToolNotes } from './types';
 const fr: ToolNotes = {
   labels: { how: 'Comment ça marche', example: 'Exemple chiffré', mistakes: 'Erreurs fréquentes' },
   notes: {
+    'spin-wheel': {
+      how: ["Le gagnant est tiré avant que la roue ne bouge. On additionne tous les poids, on tire un nombre aléatoire sécurisé entre 0 et ce total, et le choix dans lequel il tombe gagne.", "La roue fait ensuite cinq à sept tours et ralentit pour s’arrêter bien à l’intérieur de la case gagnante, jamais sur un bord, pour que la flèche ne soit jamais ambiguë."],
+      example: "Avec « Pizza *3, Crêpes, Sushi, Raclette », les poids font 3 + 1 + 1 + 1 = 6 : Pizza gagne 3/6 = 50 % du temps, et chacun des autres 1/6, environ 16,7 %.",
+      mistakes: ["Écrire deux fois le même choix pour le favoriser : il est coupé en deux cases. Utilisez « *2 » pour une seule case plus large.", "Faire un tirage au sort sans « Retirer le gagnant », si bien que la même personne gagne deux fois.", "Partager dans un groupe public un lien contenant de vrais prénoms. Toute personne qui a le lien voit la liste."],
+    },
     'char-count': {
       how: ["Les caractères sont comptés tels qu’on les voit, un emoji comme 👍🏽 compte donc pour un. « Espaces compris » inclut les espaces et retours à la ligne, « sans espaces » les retire.", "Un mot est un groupe de texte entre deux espaces ou retours à la ligne qui contient une lettre ou un chiffre. Le temps de lecture se base sur environ 195 mots par minute en français."],
       example: "« J’ai appris à coder en cassant des choses. » compte 8 mots, 42 caractères espaces compris et 35 sans espaces.",

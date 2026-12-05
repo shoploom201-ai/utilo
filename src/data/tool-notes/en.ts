@@ -4,6 +4,11 @@ import type { ToolNotes } from './types';
 const en: ToolNotes = {
   labels: { how: 'How it works', example: 'Worked example', mistakes: 'Common mistakes' },
   notes: {
+    'spin-wheel': {
+      how: ["The winner is drawn before the wheel moves. All the weights are added up, one secure random number between 0 and that total is picked, and the entry it falls in wins.", "The wheel then turns five to seven times and slows down, stopping well inside the winning slice rather than on an edge, so the pointer is never ambiguous."],
+      example: "With “Pizza *3, Burger, Sushi, Tacos” the weights add up to 3 + 1 + 1 + 1 = 6, so Pizza wins 3/6 = 50% of the time and each of the others 1/6, about 16.7%.",
+      mistakes: ["Typing the same entry on two lines to boost it, which splits it into two slices. Use “*2” to get one wider slice instead.", "Running a prize draw without “Remove the winner after each spin”, so the same person can win twice.", "Posting a share link with real names in a public group. Anyone with the link can read the list."],
+    },
     'char-count': {
       how: ["Characters are counted as you see them on screen, so an emoji such as 👍🏽 counts as one. “Characters” includes spaces and line breaks; “Characters (no spaces)” leaves them out.", "A word is any run of text between spaces or line breaks that contains a letter or a number. Sentences end at a full stop, question mark, exclamation mark or line break. Reading time uses about 238 words per minute."],
       example: "“I learned to code by breaking things.” has 7 words, 37 characters and 31 characters without spaces. At 238 words per minute it takes about 2 seconds to read.",

@@ -279,7 +279,8 @@ button.btn:disabled { opacity: .55; cursor: progress; transform: none; }
 .time { font-size: clamp(3rem, 14vw, 4.2rem); font-weight: 700; font-variant-numeric: tabular-nums; letter-spacing: .02em; }
 .timer-actions { display: flex; justify-content: center; flex-wrap: wrap; gap: .5rem; }
 .btn.big { padding: .75rem 2.25rem; font-size: 1.1rem; background: var(--mode); }
-.btn.ghost { background: var(--bg); color: var(--text); border: 1px solid var(--border); }
+.btn.ghost { background: var(--surface); color: var(--text); border: 1px solid var(--border); box-shadow: var(--shadow-sm); }
+.btn.ghost:hover { box-shadow: var(--shadow); border-color: color-mix(in srgb, var(--text) 25%, var(--border)); }
 button.btn.ghost { border: 1px solid var(--border); }
 .center { text-align: center; }
 h2.sub { font-size: 1.05rem; margin: .5rem 0 0; }

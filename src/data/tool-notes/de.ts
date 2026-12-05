@@ -4,6 +4,11 @@ import type { ToolNotes } from './types';
 const de: ToolNotes = {
   labels: { how: 'So funktioniert es', example: 'Rechenbeispiel', mistakes: 'Häufige Fehler' },
   notes: {
+    'spin-wheel': {
+      how: ["Der Gewinner wird bestimmt, bevor sich das Rad bewegt. Alle Gewichte werden addiert, eine sichere Zufallszahl zwischen 0 und dieser Summe gezogen, und der Eintrag, in den sie fällt, gewinnt.", "Das Rad dreht sich dann fünf- bis siebenmal und bremst ab, bis es mitten im Gewinnerfeld steht statt am Rand, damit der Zeiger nie zweideutig ist."],
+      example: "Bei „Pizza *3, Döner, Sushi, Pasta“ ergeben die Gewichte 3 + 1 + 1 + 1 = 6. Pizza gewinnt also in 3/6 = 50 % der Fälle, die anderen je in 1/6, etwa 16,7 %.",
+      mistakes: ["Denselben Eintrag zweimal schreiben, um ihn zu bevorzugen – dann gibt es zwei getrennte Felder. Mit „*2“ entsteht ein breiteres Feld.", "Eine Verlosung ohne „Gewinner entfernen“ durchführen, sodass dieselbe Person zweimal gewinnt.", "Einen Link mit echten Namen in einer öffentlichen Gruppe teilen. Jeder mit dem Link sieht die Liste."],
+    },
     'char-count': {
       how: ["Zeichen werden so gezählt, wie man sie sieht, ein Emoji wie 👍🏽 zählt also als eins. „Mit Leerzeichen“ enthält Leerzeichen und Zeilenumbrüche, „ohne Leerzeichen“ nicht.", "Ein Wort ist alles zwischen Leerzeichen oder Zeilenumbrüchen mit mindestens einem Buchstaben oder einer Ziffer. Die Lesezeit rechnet mit etwa 179 Wörtern pro Minute, einem Durchschnitt für Deutsch."],
       example: "„Ich habe Programmieren gelernt, indem ich Dinge kaputt gemacht habe.“ hat 10 Wörter, 68 Zeichen mit und 59 Zeichen ohne Leerzeichen.",

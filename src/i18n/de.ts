@@ -20,6 +20,13 @@ const de = {
     related: 'Weitere kostenlose Tools',
   },
   tools: {
+    'spin-wheel': {
+      name: "Glücksrad",
+      short: "Einträge schreiben, drehen und das Rad wählt fair einen aus. Für Essen, Haushalt, Verlosungen oder wer anfängt.",
+      metaDescription: "Kostenloses Glücksrad online: Namen oder Optionen eingeben und das Zufallsrad drehen. Gewinner entfernen, Gewichtung, Link teilen, Vollbild und Ton. Faire Ergebnisse mit sicheren Zufallszahlen des Browsers. Ohne Anmeldung.",
+      howTo: ["Einen Eintrag pro Zeile schreiben oder ein Beispiel wie „Was essen wir?“ antippen.", "„Drehen“ drücken oder auf das Rad tippen. Es dreht sich etwa fünf Sekunden und zeigt das Ergebnis.", "Bei Verlosungen „Gewinner nach jedem Drehen entfernen“ einschalten. Mit „Link teilen“ kann jemand anderes dasselbe Rad öffnen."],
+      faq: [{"q": "Ist das Ergebnis wirklich zufällig?", "a": "Ja. Bevor sich das Rad bewegt, wird der Gewinner mit dem sicheren Zufallszahlengenerator des Browsers (crypto.getRandomValues) bestimmt. Die Animation hält dann genau dort an, der Zeitpunkt des Klicks spielt keine Rolle."}, {"q": "Kann ich einen Eintrag wahrscheinlicher machen?", "a": "Hänge „*Zahl“ an. „Pizza *3“ kommt dreimal so oft wie ein Eintrag ohne Zahl, und sein Feld ist dreimal so breit."}, {"q": "Was steht im geteilten Link?", "a": "Nur deine Einträge, hinter dem # in der Adresse. Dieser Teil wird nie an einen Server geschickt, aber wer den Link hat, kann die Einträge lesen."}, {"q": "Wie viele Einträge sind möglich?", "a": "Es gibt keine Grenze, aber ab etwa 50 Einträgen werden die Felder schmal und lange Texte abgeschnitten."}],
+    },
     'char-count': {
       name: "Zeichenzähler",
       short: "Text einfügen und sofort Zeichen mit und ohne Leerzeichen, Wörter, Sätze und Lesezeit sehen. Mit Ziellänge und Fortschrittsbalken.",

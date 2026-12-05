@@ -17,6 +17,13 @@ const en = {
     related: 'More free tools',
   },
   tools: {
+    'spin-wheel': {
+      name: "Spin the Wheel",
+      short: "Type your options, spin, and let the wheel pick one fairly. Great for what to eat, chores, prize draws or who goes first.",
+      metaDescription: "Free spin the wheel tool: add names or options and spin a random picker wheel. Remove winners, weight entries, share a link, full screen and sound. Fair results from your browser’s secure random numbers. No sign-up.",
+      howTo: ["Type one option per line, or tap an example like “What to eat”.", "Press “Spin” or tap the wheel. It spins for about five seconds and shows the result.", "For prize draws, turn on “Remove the winner after each spin”. Use “Share link” to send the same wheel to someone else."],
+      faq: [{"q": "Is the result really random?", "a": "Yes. Before the wheel moves, the winner is drawn with your browser’s cryptographic random number generator (crypto.getRandomValues). The animation then stops on that slice, so how or when you click makes no difference."}, {"q": "Can I make one option more likely?", "a": "Add “*number” after it. “Pizza *3” is three times as likely as an entry without a number, and its slice is three times as wide."}, {"q": "What is in the share link?", "a": "Only your entries, placed after the # in the address. That part is never sent to a server, but anyone with the link can read the entries, so take care with names."}, {"q": "How many entries can I add?", "a": "There is no limit, but past about 50 entries the slices get thin and long labels are cut short."}],
+    },
     'char-count': {
       name: "Word Counter",
       short: "Paste your text to count words, characters with and without spaces, sentences and reading time as you type. Set a target and watch the bar fill.",
