@@ -26,7 +26,7 @@ const jsonLd = [
 ];
 ---
 
-<Base lang={lang} title={ui.title} description={ui.intro} paths={samePaths('/blog/')} jsonLd={jsonLd} noindex={posts.length === 0}>
+<Base lang={lang} title={`${ui.title}: ${ui.intro.replace(/[.。।]$/, "")}`} description={ui.intro} paths={samePaths('/blog/')} jsonLd={jsonLd} noindex={posts.length === 0}>
   <header class="blog-head">
     <h1>{ui.title}</h1>
     <p class="lead">{ui.intro}</p>
