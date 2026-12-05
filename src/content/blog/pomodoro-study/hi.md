@@ -49,3 +49,5 @@ tags: [पढ़ाई, पोमोडोरो, फ़ोकस, परीक�
 - तय करें कि इस 25 मिनट में **क्या ख़त्म करना है**।
 
 छोटी शुरुआत करें: आज सिर्फ़ 4 पोमोडोरो। [पढ़ाई टाइमर](/hi/पढ़ाई-टाइमर/) खोलें और पहला सेशन शुरू करें।
+
+*स्रोत: [Francesco Cirillo, The Pomodoro Technique (Penguin Random House)](https://www.penguinrandomhouse.com/books/555557/the-pomodoro-technique-by-francesco-cirillo/9781524760700/)।*

@@ -3,6 +3,7 @@ slug: cambios-fiscales-2027-espana
 title: "Cambios fiscales 2027 en España: IRPF, autónomos, IVA anual y Verifactu"
 description: Lo que cambia en impuestos en 2027 según el Real Decreto-ley 43/2026 y lo que sigue igual — IRPF, pagos fraccionados, módulos, IVA anual y Verifactu.
 date: 2026-11-26
+updated: 2026-12-05
 cover: ./images/es-hacienda.jpg
 coverAlt: Fachada del Ministerio de Hacienda en la calle de Alcalá, Madrid
 coverCredit: "Foto: Balbo / Wikimedia Commons, CC BY-SA 3.0"
@@ -77,4 +78,4 @@ Las medidas del decreto (19 %, IVA anual, aplazamiento de Verifactu) dejarían d
 
 ---
 
-**Fuentes:** BOE, Real Decreto-ley 43/2026 (25 de noviembre de 2026); Agencia Tributaria; análisis de Tirant Prime, Iberley y asesorías fiscales. Este artículo es información general y no sustituye el asesoramiento fiscal personalizado.
+**Fuentes:** [BOE, Real Decreto-ley 43/2026](https://www.boe.es/buscar/doc.php?id=BOE-A-2026-24701) (25 de noviembre de 2026); [Agencia Tributaria – medidas del Real Decreto-ley 43/2026](https://sede.agenciatributaria.gob.es/Sede/todas-noticias/2026/noviembre/25/medidas-tributarias-introducidas-real-decreto-432026.html). Este artículo es información general y no sustituye el asesoramiento fiscal personalizado.

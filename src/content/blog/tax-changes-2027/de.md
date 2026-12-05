@@ -3,6 +3,7 @@ slug: steueraenderungen-2027
 title: "Steueränderungen 2027: Grundfreibetrag, Kindergeld, Arbeitnehmer-Pauschbetrag – was sich ändert"
 description: Die Einkommensteuerreform 2027 im Überblick – höherer Grundfreibetrag, mehr Kindergeld, neuer Pauschbetrag für Beschäftigte und was Sie jetzt tun können.
 date: 2026-11-26
+updated: 2026-12-05
 cover: ./images/de-bmf.jpg
 coverAlt: Das Detlev-Rohwedder-Haus in Berlin, Sitz des Bundesministeriums der Finanzen
 coverCredit: "Foto: Perituss / Wikimedia Commons, CC0"
@@ -68,4 +69,4 @@ Dann gelten zunächst die bisherigen Werte. Ob eine spätere Änderung rückwirk
 
 ---
 
-**Quellen:** Bundesregierung, „Einkommensteuerreform 2027" (Kabinettsbeschluss); Bundestags-Drucksache 21/8235; Haufe, DATEV und NWB. Dieser Artikel ist eine allgemeine Information und ersetzt keine Steuerberatung.
+**Quellen:** [Bundesregierung – Einkommensteuerreform 2027](https://www.bundesregierung.de/breg-de/aktuelles/einkommensteuerreform-2027-2451192), [Bundestags-Drucksache 21/8235 (PDF)](https://dserver.bundestag.de/btd/21/082/2108235.pdf), [Bundestag – Anhörung im Finanzausschuss](https://www.bundestag.de/dokumente/textarchiv/2026/kw45-pa-finanzen-est-1225814). Stand 5. Dezember 2026: noch nicht vom Bundestag verabschiedet. Dieser Artikel ist eine allgemeine Information und ersetzt keine Steuerberatung.

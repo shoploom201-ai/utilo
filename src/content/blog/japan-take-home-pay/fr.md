@@ -3,6 +3,7 @@ slug: travailler-au-japon-salaire-net
 title: Travailler au Japon en 2026 – Combien reste-t-il de votre salaire ? Exemples de 200 000 à 300 000 yens
 description: Impôts et cotisations prélevés sur un salaire au Japon, avec des exemples chiffrés pour 2026, et pourquoi le net baisse la deuxième année.
 date: 2026-12-01
+updated: 2026-12-05
 cover: ./images/cover.jpg
 coverAlt: "La gare de Tokyo côté Marunouchi, entourée de tours de bureaux"
 coverCredit: "Photo : Jason Kwok / Wikimedia Commons, CC BY-SA 4.0"
@@ -56,3 +57,5 @@ Un étranger ayant cotisé au moins **six mois** à la retraite japonaise et qui
 - Les offres affichent du brut : **environ 84–85 % la 1ʳᵉ année**, puis **environ 80–81 %** à partir de la 2ᵉ.
 - La retraite est le plus gros prélèvement, mais une partie peut être récupérée au départ.
 - La préfecture et l’âge (assurance dépendance à partir de 40 ans) changent le résultat : testez votre cas avec le [simulateur](/fr/salaire-net-japon/).
+
+*Vérifié le 5 décembre 2026. Sources : [Kyokai Kenpo – taux par préfecture](https://www.kyoukaikenpo.or.jp/about/business/insurance_rate/rate_prefectures/r08/index.html), [Assurance chômage (MHLW)](https://jsite.mhlw.go.jp/tokyo-hellowork/list/tachikawa/kyushokusha/koyouhokenryouritu08.html), [Japan Pension Service – remboursement forfaitaire](https://www.nenkin.go.jp/service/jukyu/seido/sonota-kyufu/dattai-ichiji/20150406.html).*

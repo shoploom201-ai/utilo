@@ -94,3 +94,5 @@ MBTI 用一個字母代表你在四個面向上的 **偏好**。重點不是哪�
 ---
 
 好奇自己是哪一型？👉 **[馬上做免費 16 型人格測驗](/zh-hant/mbti-性格測驗/)**
+
+*資料來源：[Myers & Briggs Foundation – MBTI 的倫理使用](https://www.myersbriggs.org/unique-features-of-myers-briggs/ethical-use-of-the-mbti/)、[The Myers-Briggs Company – 倫理使用準則](https://eu.themyersbriggs.com/en/About/Terms-of-Business/Guidelines-for-Ethical-Use-of-Tests-and-Questionnaires)。*

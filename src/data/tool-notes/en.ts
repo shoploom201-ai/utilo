@@ -1,0 +1,142 @@
+// 도구 아래 "계산 원리 · 실제 예시 · 자주 하는 실수" (영어). 예시 숫자는 실제 계산기 로직으로 검증함.
+import type { ToolNotes } from './types';
+
+const en: ToolNotes = {
+  labels: { how: 'How it works', example: 'Worked example', mistakes: 'Common mistakes' },
+  notes: {
+    'image-compressor': {
+      how: [
+        'Your browser decodes the image, draws it onto a canvas at the width you chose, and encodes it again in the new format. The quality slider sets how much detail the JPEG or WebP encoder may throw away; PNG is lossless, so the slider does nothing there.',
+        'Re-encoding through a canvas also drops the hidden metadata stored in camera photos, such as the camera model and GPS location.',
+      ],
+      example: 'A 4000 × 3000 phone photo resized to a maximum width of 1600 px becomes 1600 × 1200. That is only 16% of the original pixels, so the file usually shrinks far more than with the quality slider alone.',
+      mistakes: [
+        'Choosing PNG for photos. PNG suits screenshots and graphics; for photos it often produces a larger file than the original JPEG.',
+        'Converting a transparent PNG to JPEG. JPEG has no transparency, so the background becomes white.',
+        'Compressing the same file again and again. Each lossy pass loses a little more detail; always start from the original.',
+      ],
+    },
+    'image-to-pdf': {
+      how: [
+        'Each image becomes one page. With “Same as image” the page takes the size of the picture; with A4 (210 × 297 mm) or US Letter (8.5 × 11 in) the image is scaled to fit inside the margin without being stretched or cropped.',
+        'The PDF is assembled in your browser, so nothing is uploaded.',
+      ],
+      example: 'Three receipt photos taken on a phone, set to A4 with a small margin, give a three-page PDF with each receipt upright on its own page, ready to attach to an expense claim.',
+      mistakes: [
+        'Forgetting the order. Pages follow the list, so use the arrows before you create the PDF.',
+        'Using full-size photos when a form has a file-size limit. Shrink them first with the image compressor, then build the PDF.',
+        'Mixing portrait and landscape pictures on A4. They still fit, but landscape images look small; “Same as image” keeps each page the shape of its photo.',
+      ],
+    },
+    tuner: {
+      how: [
+        'The tuner listens through your microphone, finds the fundamental frequency of the note, and compares it with the nearest target note. The difference is shown in cents: cents = 1200 × log2(measured ÷ target).',
+        'Target notes are calculated from the A4 reference, 440 Hz by default. Change it only if your band or orchestra tunes to another pitch, such as 442 Hz.',
+      ],
+      example: 'The open A string of a guitar (A2) should be 110 Hz. If the tuner hears 108 Hz, that is about −32 cents, so tighten the string. At 111 Hz it is about +16 cents, slightly sharp.',
+      mistakes: [
+        'Letting several strings ring at once. Mute the others so the tuner hears one clear note.',
+        'Tuning down to the note. Go slightly below and tune up, so the string settles and holds its pitch.',
+        'Tuning in a noisy room, or expecting new strings to stay in tune. New strings keep stretching for a day or two.',
+      ],
+    },
+    'typing-practice': {
+      how: [
+        'Speed is measured in words per minute (WPM), where one “word” is five characters including spaces. Only the correctly typed part of the sentence counts, and the timer starts with your first key.',
+        'Accuracy counts every wrong character you typed, even ones you later fixed with Backspace. A new personal best is saved only when accuracy is 90% or higher.',
+      ],
+      example: 'If you type 600 correct characters in 2 minutes 30 seconds, that is 600 ÷ 5 = 120 words in 2.5 minutes, or 48 WPM.',
+      mistakes: [
+        'Chasing speed while accuracy falls. Errors cost more time than they save, and they keep your best from being saved.',
+        'Looking at the keyboard. It feels faster at first but caps your speed later.',
+        'Practising once a week for an hour instead of ten minutes a day. Short daily sessions build muscle memory faster.',
+      ],
+    },
+    metronome: {
+      how: [
+        'BPM means beats per minute, so one beat lasts 60 ÷ BPM seconds. Subdivisions add evenly spaced clicks inside each beat, and the time signature decides which click gets the accent.',
+        'Clicks are scheduled ahead on the browser’s audio clock rather than with ordinary timers, which keeps the beat steady even when the page is busy.',
+      ],
+      example: 'At 120 BPM each beat lasts 0.5 seconds. With eighth notes you hear 240 clicks a minute, and in 3/4 time one bar lasts 1.5 seconds.',
+      mistakes: [
+        'Starting at the target tempo. Begin 20–30% slower and raise the tempo only after a few clean repetitions.',
+        'Turning off the subdivision too early. Eighth-note clicks reveal rushing between beats.',
+        'Tapping the tempo only twice. Tap four or more times so the average is reliable.',
+      ],
+    },
+    'compound-interest-calculator': {
+      how: [
+        'Each month the balance earns interest, and then your monthly deposit is added at the end of the month. The annual rate is converted to an equivalent monthly rate for the compounding you choose, so yearly, monthly and daily give slightly different results.',
+        'Interest earned = final balance − starting amount − all deposits.',
+      ],
+      example: 'Start with 10,000 and add 200 a month for 10 years at 5% compounded monthly. You deposit 34,000 in total and end with about 47,527, so about 13,527 is interest.',
+      mistakes: [
+        'Entering the advertised rate when fees and tax take part of it. Use the rate you really keep.',
+        'Forgetting inflation. 47,527 in ten years buys less than 47,527 today.',
+        'Expecting investments to grow by the same rate every year. Treat the result as an average, not a promise.',
+      ],
+    },
+    'vat-calculator': {
+      how: [
+        'To add tax: gross = net × (1 + rate). To remove tax from a price that already includes it: net = gross ÷ (1 + rate), and the tax is the difference.',
+        'Do not simply subtract the rate from a gross price: taking 20% off 120 gives 96, not the correct 100.',
+      ],
+      example: 'A German invoice shows 59.50 including 19% VAT. 59.50 ÷ 1.19 = 50.00 net, so the VAT is 9.50.',
+      mistakes: [
+        'Applying the standard rate to items with a reduced rate, such as food or books in many countries.',
+        'Mixing up prices “excluding” and “including” tax. Check which one a supplier means before you compare quotes.',
+        'Rounding each line separately on a long invoice. Small differences add up; follow your tax authority’s rounding rules.',
+      ],
+    },
+    sudoku: {
+      how: [
+        'Every row, every column and every 3 × 3 box must contain the numbers 1 to 9 exactly once. Each puzzle here has exactly one solution, so it can always be solved by logic without guessing.',
+        'Today’s puzzle is generated from the date, so everyone gets the same puzzle for each difficulty on the same day.',
+      ],
+      example: 'If a row already contains 1, 2, 4, 5, 6, 7, 8 and 9, its empty cell must be 3 (a “naked single”). If only one cell in a box can take a 7 because the other cells’ rows and columns already have one, that cell is 7 (a “hidden single”).',
+      mistakes: [
+        'Guessing when stuck. Scan each number from 1 to 9 across all boxes before trying anything else.',
+        'Skipping notes on medium and hard puzzles. Pencil marks reveal pairs and hidden singles that are easy to miss.',
+        'Forgetting to update notes after placing a number, which leaves candidates that are no longer possible.',
+      ],
+    },
+    'us-paycheck': {
+      how: [
+        'Federal income tax is calculated on your yearly pay minus pre-tax 401(k) contributions and the standard deduction, using the brackets for your filing status. Social Security (6.2% up to the yearly wage limit) and Medicare (1.45%) are taken from gross pay, and state tax comes from your state’s table.',
+        'The yearly total is divided by the number of paychecks, so the result is an average paycheck.',
+      ],
+      example: 'Single, $60,000 a year in Texas, paid every two weeks: federal tax about $5,020, Social Security $3,720, Medicare $870 and no state income tax. Take-home pay is about $50,390 a year, or about $1,938 per paycheck. The same salary in California adds about $1,649 of state tax.',
+      mistakes: [
+        'Comparing with a pay stub that includes health insurance or other benefit deductions, which this estimate leaves out.',
+        'Expecting a 401(k) to lower Social Security and Medicare. It lowers income tax only.',
+        'Treating a bonus check as normal pay. Bonuses are often withheld at a flat 22%, so they look more heavily taxed.',
+      ],
+    },
+    'loan-calculator': {
+      how: [
+        'With equal payments the monthly amount is P × r ÷ (1 − (1 + r)^−n), where P is the loan, r the monthly rate and n the number of months. Equal principal repays P ÷ n each month plus interest on the remaining balance, so payments fall over time.',
+        'Interest only charges P × r every month and repays the whole loan at the end.',
+      ],
+      example: 'A loan of 10,000 at 5% for 3 years: equal payments are 299.71 a month with 789.52 of interest in total. Equal principal starts at 319.44 a month and costs 770.83 in interest. Interest only costs 1,500.',
+      mistakes: [
+        'Comparing only the monthly payment. A longer term lowers the payment but raises the total interest.',
+        'Ignoring fees and insurance. Compare offers using the APR, which includes most fees.',
+        'Assuming the rate stays fixed. With a variable rate, try a higher rate to see what you could still afford.',
+      ],
+    },
+    'focus-timer': {
+      how: [
+        'The timer runs focus sessions (25 minutes by default) separated by short breaks (5 minutes), with a long break (15 minutes) after every fourth focus session. You can change all three lengths.',
+        'Background sounds are generated live in your browser, so nothing is downloaded or recorded.',
+      ],
+      example: 'A full cycle of four 25-minute sessions takes 4 × 25 + 3 × 5 + 15 = 130 minutes, of which 100 minutes are focused work.',
+      mistakes: [
+        'Checking your phone during breaks. Stand up, drink water or look away from the screen instead.',
+        'Skipping breaks when things go well. Focus usually drops later in the day if you do.',
+        'Starting with a task that is too vague. Decide before you press Start what you will finish in this session.',
+      ],
+    },
+  },
+};
+
+export default en;

@@ -94,3 +94,5 @@ MBTI 공식 검사를 운영하는 The Myers-Briggs Company도 **채용이나 �
 ---
 
 내 유형이 궁금해졌다면 지금 바로 👉 **[16가지 성격 유형 무료 검사 하러 가기](/ko/mbti-검사/)**
+
+*출처: [Myers & Briggs Foundation – MBTI의 윤리적 사용](https://www.myersbriggs.org/unique-features-of-myers-briggs/ethical-use-of-the-mbti/), [The Myers-Briggs Company – 윤리적 사용 지침](https://eu.themyersbriggs.com/en/About/Terms-of-Business/Guidelines-for-Ethical-Use-of-Tests-and-Questionnaires).*

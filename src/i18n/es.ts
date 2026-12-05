@@ -911,6 +911,7 @@ const es: Dict = {
       title: 'Acerca de',
       body: [
         '{site} es una colección de herramientas en línea gratuitas y guías prácticas. Sirve para tareas cotidianas como calcular la cuota de un préstamo, reducir el peso de una foto o medir una sesión de estudio, y también incluye guías de viaje y algunos contenidos para divertirse.',
+        '{site} lo gestiona 아두, que escribe las guías y los artículos del blog y comprueba las cifras con fuentes oficiales.',
         '## Qué encontrarás aquí',
         'Calculadoras de impuestos, salario, préstamos, ahorro y costes de importación. Herramientas para comprimir fotos o convertirlas en PDF. Un temporizador de concentración, sudoku, metrónomo, afinador y radio en directo para aprender idiomas.',
         'Para quienes viajan hay frases útiles, guías de tarjetas de transporte, rutas de senderismo y lavanderías de autoservicio. El blog explica los temas relacionados con las herramientas mediante ejemplos de cálculo.',
@@ -930,13 +931,14 @@ const es: Dict = {
     privacy: {
       title: 'Política de privacidad',
       body: [
-        'Última actualización: 2026-11-23.',
+        'Última actualización: 2026-12-05.',
         'Las herramientas de {site} no recogen datos personales. Los cálculos y el procesamiento de imágenes se hacen en tu navegador y los archivos nunca se suben.',
         'Usamos Google AdSense para mostrar anuncios. Google y sus socios utilizan cookies para mostrar anuncios basados en tus visitas anteriores a este y otros sitios web.',
         'Puedes desactivar la publicidad personalizada en https://www.google.com/settings/ads y obtener más información en https://policies.google.com/technologies/ads.',
         'Nuestro proveedor de alojamiento puede registrar información técnica básica, como la dirección IP y el tipo de navegador, por motivos de seguridad.',
         'Al reproducir una emisora, el audio llega directamente desde la cadena, que recibe información básica de conexión como tu dirección IP. Tu registro de escucha y tus favoritas se guardan solo en tu navegador.',
         'El afinador usa el micrófono solo mientras está activado. El sonido se analiza en tu dispositivo y nunca se graba ni se envía.',
+        'El buscador de lavanderías muestra un mapa de Google Maps insertado. Al cargarse, Google recibe tu dirección IP y datos del navegador y puede usar cookies según su política de privacidad (https://policies.google.com/privacy). El mapa solo muestra la ciudad que eliges; no leemos tu ubicación.',
         'Si tienes preguntas sobre esta política, escríbenos a {email}.',
       ],
     },

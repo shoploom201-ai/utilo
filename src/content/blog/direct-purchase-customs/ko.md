@@ -3,6 +3,7 @@ slug: 해외직구-목록통관-일반통관-차이
 title: "해외직구 목록통관 vs 일반통관 — 150달러·200달러 면세 기준과 세금 붙는 경우 정리"
 description: "해외직구할 때 세금이 안 붙는 목록통관과 신고가 필요한 일반통관의 차이, 150달러(미국 200달러) 면세 기준, 한도를 넘었을 때 과세 방식과 합산과세 주의점을 정리했어요."
 date: 2026-12-02
+updated: 2026-12-05
 cover: ./images/cover.jpg
 coverAlt: "150달러와 200달러 숫자와 택배 상자 그림 일러스트"
 tags: [해외직구, 관세, 목록통관, 통관]
@@ -45,3 +46,5 @@ tags: [해외직구, 관세, 목록통관, 통관]
 > 💡 **사업으로 수입한다면** 관세, 부가세, 운송비를 넣은 개당 원가는 [수입 비용 계산기](/ko/수입-비용-계산기/)로 계산해 볼 수 있어요.
 
 *2026년 12월 기준으로 정리했어요. 기준과 대상 물품은 바뀔 수 있으니 주문 전에 관세청 공식 안내를 확인하세요.*
+
+*2026년 12월 5일 확인. 출처: [관세청 해외직구 예상세액 조회](https://www.customs.go.kr/kcs/ad/tax/BuyTaxCalculation.do), [찾기쉬운 생활법령정보 – 해외직구 통관](https://www.easylaw.go.kr/CSP/CnpClsMainBtr.laf?popMenu=ov&csmSeq=1504&ccfNo=3&cciNo=1&cnpClsNo=2), [정책브리핑 – 해외직구 면세 합산과세](https://www.korea.kr/news/policyNewsView.do?newsId=148922451).*

@@ -3,6 +3,7 @@ slug: 日本打工度假-薪水實領
 title: 日本打工度假・工作實領薪水 2026｜月薪 20 萬、25 萬、30 萬日圓實拿多少？
 description: 在日本領薪水會被扣健保、厚生年金、雇用保險、所得稅和住民稅。用 2026 年費率算給你看，也說明為什麼第二年實領會變少。
 date: 2026-12-01
+updated: 2026-12-05
 cover: ./images/cover.jpg
 coverAlt: "被辦公大樓包圍的東京車站丸之內站舍"
 coverCredit: "照片：Jason Kwok / Wikimedia Commons, CC BY-SA 4.0"
@@ -56,3 +57,5 @@ tags: [日本, 打工度假, 日本工作, 實領薪水]
 - 徵才廣告寫的是稅前月薪，**第一年大約實領 84～85%**，**第二年起大約 80～81%**。
 - 年金扣得最多，但回國時可以用脫退一時金退回一部分。
 - 地區和年齡（40 歲以上另加介護保險）都會影響金額，請用 [計算機](/zh-hant/日本薪水實領計算/) 輸入自己的條件。
+
+*2026 年 12 月 5 日確認。資料來源：[協會健保 各都道府縣保險費率](https://www.kyoukaikenpo.or.jp/about/business/insurance_rate/rate_prefectures/r08/index.html)、[僱用保險費率（厚生勞動省）](https://jsite.mhlw.go.jp/tokyo-hellowork/list/tachikawa/kyushokusha/koyouhokenryouritu08.html)、[日本年金機構 脫退一時金](https://www.nenkin.go.jp/service/jukyu/seido/sonota-kyufu/dattai-ichiji/20150406.html)。*

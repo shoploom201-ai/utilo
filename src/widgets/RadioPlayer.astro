@@ -4,6 +4,7 @@ import radio from '../data/radio.json';
 import { t, type Locale } from '../i18n';
 import { radioTargets, radioPath } from '../i18n/seo';
 import AdSlot from '../components/AdSlot.astro';
+import { RADIO_TIPS } from '../data/radio-tips';
 
 interface Props {
   lang: Locale;
@@ -32,6 +33,7 @@ const sorted = [...stations].sort((a, b) => order[a.type as keyof typeof order] 
 const typeLabel = { news: ui.news, talk: ui.talk, music: ui.music } as Record<string, string>;
 const levelLabel = { news: ui.levelNews, talk: ui.levelTalk, music: ui.levelMusic } as Record<string, string>;
 const GOAL_MIN = 15;
+const tips = (RADIO_TIPS as Record<string, Partial<Record<Locale, { title: string; points: string[] }>>>)[target]?.[lang];
 const others = radioTargets(lang).filter((o) => o.target !== target);
 const otherName = (l: Locale) => new Intl.DisplayNames([lang], { type: 'language' }).of(l) ?? l;
 const clientData = sorted.map((s) => ({ id: s.id, name: s.name, url: s.url, hls: s.hls }));
@@ -113,6 +115,15 @@ const clientData = sorted.map((s) => ({ id: s.id, name: s.name, url: s.url, hls:
 
 <!-- ① 방송 목록 아래 -->
 <AdSlot lang={lang} position="afterTool" />
+
+{
+  tips && (
+    <section class="prose">
+      <h2>{tips.title}</h2>
+      <ul>{tips.points.map((p) => <li>{p}</li>)}</ul>
+    </section>
+  )
+}
 
 <section class="prose">
   <h2>{fill(r.guideTitle)}</h2>

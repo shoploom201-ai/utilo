@@ -1,0 +1,28 @@
+---
+// 도구 아래 "계산 원리 · 실제 예시 · 자주 하는 실수". 데이터: src/data/tool-notes/<언어>.ts
+import type { Locale } from '../i18n';
+import type { ToolId } from '../tools';
+import type { ToolNotes } from '../data/tool-notes/types';
+
+interface Props {
+  lang: Locale;
+  id: ToolId;
+}
+const { lang, id } = Astro.props;
+const all = import.meta.glob<{ default: ToolNotes }>('../data/tool-notes/*.ts', { eager: true });
+const data = all[`../data/tool-notes/${lang}.ts`]?.default;
+const note = data?.notes[id];
+---
+
+{
+  data && note && (
+    <section class="prose tool-notes">
+      <h2>{data.labels.how}</h2>
+      {note.how.map((p) => <p>{p}</p>)}
+      <h2>{data.labels.example}</h2>
+      <p>{note.example}</p>
+      <h2>{data.labels.mistakes}</h2>
+      <ul>{note.mistakes.map((m) => <li>{m}</li>)}</ul>
+    </section>
+  )
+}

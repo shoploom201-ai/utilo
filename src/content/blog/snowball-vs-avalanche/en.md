@@ -3,6 +3,7 @@ slug: debt-snowball-vs-avalanche-example
 title: "Debt Snowball vs Avalanche – A Real Worked Example With Three Debts"
 description: "Snowball pays the smallest balance first, avalanche the highest interest rate first. We ran both on the same three debts and a $500 monthly budget to show the actual difference in time and interest."
 date: 2026-12-02
+updated: 2026-12-05
 cover: ./images/cover.jpg
 coverAlt: "Illustration: “$500 / mo” with three steps"
 tags: [debt, budgeting, credit cards, personal finance]
@@ -53,3 +54,5 @@ Total monthly budget for debt: **$500** (so $195 extra on top of the minimums). 
 > ⚠️ **Check first** Some loans charge prepayment fees, and promotional 0% rates can end on a fixed date. Read your statements before deciding where extra money goes.
 
 Run your own numbers in the [debt payoff calculator](/en/debt-payoff-calculator/).
+
+*Source: [CFPB – Reducing debt worksheet (PDF)](https://files.consumerfinance.gov/f/documents/cfpb_ymyg-toolkit_reducing-debt-worksheet.pdf).*

@@ -3,6 +3,7 @@ slug: arbeiten-in-japan-nettogehalt
 title: Arbeiten in Japan 2026 – Was bleibt netto vom Gehalt? Beispiele für 200.000 bis 300.000 Yen
 description: Welche Steuern und Sozialabgaben in Japan vom Bruttogehalt abgehen, mit Rechenbeispielen für 2026 – und warum im zweiten Jahr weniger übrig bleibt.
 date: 2026-12-01
+updated: 2026-12-05
 cover: ./images/cover.jpg
 coverAlt: "Der Bahnhof Tokio (Marunouchi-Seite) zwischen Bürotürmen"
 coverCredit: "Foto: Jason Kwok / Wikimedia Commons, CC BY-SA 4.0"
@@ -56,3 +57,5 @@ Ausländer, die mindestens **sechs Monate** in die japanische Rentenversicherung
 - Stellenanzeigen nennen Bruttowerte: Im **1. Jahr bleiben rund 84–85 %**, ab dem **2. Jahr rund 80–81 %**.
 - Den größten Abzug macht die Rente – ein Teil lässt sich bei der Ausreise zurückholen.
 - Präfektur und Alter (ab 40 kommt die Pflegeversicherung dazu) verändern das Ergebnis, also rechne mit dem [Rechner](/de/brutto-netto-rechner-japan/) nach.
+
+*Stand: 5. Dezember 2026. Quellen: [Kyokai Kenpo – Beitragssätze nach Präfektur](https://www.kyoukaikenpo.or.jp/about/business/insurance_rate/rate_prefectures/r08/index.html), [Arbeitslosenversicherung (MHLW)](https://jsite.mhlw.go.jp/tokyo-hellowork/list/tachikawa/kyushokusha/koyouhokenryouritu08.html), [Japan Pension Service – Austrittspauschale](https://www.nenkin.go.jp/service/jukyu/seido/sonota-kyufu/dattai-ichiji/20150406.html).*

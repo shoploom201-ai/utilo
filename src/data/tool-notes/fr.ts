@@ -1,0 +1,130 @@
+// Sous chaque outil : « Comment ça marche · Exemple chiffré · Erreurs fréquentes » (français). Chiffres vérifiés avec la logique du calculateur.
+import type { ToolNotes } from './types';
+
+const fr: ToolNotes = {
+  labels: { how: 'Comment ça marche', example: 'Exemple chiffré', mistakes: 'Erreurs fréquentes' },
+  notes: {
+    'image-compressor': {
+      how: [
+        'Le navigateur ouvre l’image, la redessine sur un canevas à la largeur choisie, puis l’enregistre à nouveau dans le nouveau format. Le curseur de qualité fixe la part de détails que JPEG ou WebP peuvent abandonner ; PNG est sans perte, le curseur n’y change donc rien.',
+        'Ce nouvel enregistrement supprime aussi les métadonnées cachées des photos, comme le modèle d’appareil et la position GPS.',
+      ],
+      example: 'Une photo de téléphone de 4000 × 3000 réduite à 1600 px de large devient 1600 × 1200 : seulement 16 % des pixels d’origine, d’où un fichier bien plus léger qu’en baissant seulement la qualité.',
+      mistakes: [
+        'Enregistrer des photos en PNG. Le PNG convient aux captures d’écran et aux graphiques ; pour une photo, il donne souvent un fichier plus lourd que le JPEG d’origine.',
+        'Convertir un PNG transparent en JPEG. Le JPEG n’a pas de transparence : le fond devient blanc.',
+        'Compresser plusieurs fois le même fichier. Chaque passage avec perte enlève un peu de détail ; repartez toujours de l’original.',
+      ],
+    },
+    'image-to-pdf': {
+      how: [
+        'Chaque image devient une page. Avec « Comme l’image », la page prend la taille de la photo ; en A4 (210 × 297 mm) ou US Letter, l’image est ajustée dans la marge sans être déformée ni rognée.',
+        'Le PDF est créé dans votre navigateur : rien n’est envoyé.',
+      ],
+      example: 'Trois photos de tickets prises au téléphone, en A4 avec une petite marge, donnent un PDF de trois pages avec un ticket droit par page, prêt pour une note de frais.',
+      mistakes: [
+        'Oublier l’ordre. Les pages suivent la liste : réordonnez avec les flèches avant de créer le PDF.',
+        'Utiliser des photos en pleine taille alors que le formulaire limite le poids. Réduisez-les d’abord avec le compresseur d’images.',
+        'Mélanger portrait et paysage en A4. Tout rentre, mais les photos en paysage paraissent petites ; « Comme l’image » garde la forme de chaque photo.',
+      ],
+    },
+    tuner: {
+      how: [
+        'L’accordeur écoute par le micro, trouve la fréquence fondamentale de la note et la compare à la note cible la plus proche. L’écart s’affiche en cents : cents = 1200 × log2(fréquence mesurée ÷ fréquence cible).',
+        'Les notes cibles sont calculées à partir du La4 de référence, 440 Hz par défaut. Ne le changez que si votre groupe ou orchestre s’accorde à une autre hauteur, comme 442 Hz.',
+      ],
+      example: 'La corde de La de la guitare (La2) doit sonner à 110 Hz. Si l’accordeur entend 108 Hz, c’est environ −32 cents : tendez la corde. À 111 Hz, c’est environ +16 cents, un peu trop haut.',
+      mistakes: [
+        'Laisser sonner plusieurs cordes. Étouffez les autres pour que l’accordeur n’entende qu’une note.',
+        'Accorder en descendant vers la note. Partez un peu en dessous et remontez : la corde se stabilise et tient mieux.',
+        'Accorder dans le bruit, ou croire que des cordes neuves tiendront tout de suite. Elles se détendent encore un jour ou deux.',
+      ],
+    },
+    'typing-practice': {
+      how: [
+        'La vitesse se mesure en mots par minute (MPM) : cinq caractères corrects, espaces compris, comptent pour un mot. Seule la partie correctement tapée de la phrase compte, et le chrono démarre à la première touche.',
+        'La précision compte chaque caractère erroné, même corrigé ensuite avec la touche d’effacement. Un nouveau record n’est enregistré qu’avec au moins 90 % de précision.',
+      ],
+      example: 'Si vous tapez 600 caractères corrects en 2 minutes 30, cela fait 600 ÷ 5 = 120 mots en 2,5 minutes, soit 48 MPM.',
+      mistakes: [
+        'Chercher la vitesse quand la précision baisse. Les erreurs coûtent plus de temps qu’elles n’en font gagner, et le record n’est pas enregistré.',
+        'Regarder le clavier. Cela semble plus rapide au début, puis freine vos progrès.',
+        'S’entraîner une heure par semaine plutôt que dix minutes par jour. Les séances courtes et quotidiennes s’ancrent plus vite.',
+      ],
+    },
+    metronome: {
+      how: [
+        'BPM signifie battements par minute : un temps dure 60 ÷ BPM secondes. Les subdivisions ajoutent des clics réguliers dans chaque temps, et la mesure décide quel clic est accentué.',
+        'Les clics sont programmés à l’avance sur l’horloge audio du navigateur, pas avec des minuteurs ordinaires : le tempo reste stable même si la page est occupée.',
+      ],
+      example: 'À 120 BPM, un temps dure 0,5 seconde. En croches, vous entendez 240 clics par minute, et une mesure à 3/4 dure 1,5 seconde.',
+      mistakes: [
+        'Commencer directement au tempo visé. Partez 20 à 30 % plus lentement et accélérez après quelques passages propres.',
+        'Couper la subdivision trop tôt. Les clics de croches révèlent si vous pressez entre les temps.',
+        'Taper le tempo seulement deux fois. Tapez au moins quatre fois pour une moyenne fiable.',
+      ],
+    },
+    'compound-interest-calculator': {
+      how: [
+        'Chaque mois, le solde produit des intérêts, puis le versement mensuel est ajouté en fin de mois. Le taux annuel est converti en taux mensuel équivalent selon la capitalisation choisie ; annuelle, mensuelle et quotidienne donnent donc des résultats un peu différents.',
+        'Intérêts = solde final − capital de départ − tous les versements.',
+      ],
+      example: 'Départ avec 10 000 €, 200 € par mois pendant 10 ans à 5 % capitalisés chaque mois : vous versez 34 000 € au total et finissez avec environ 47 527 €, dont environ 13 527 € d’intérêts.',
+      mistakes: [
+        'Saisir le taux affiché alors que frais et prélèvements en prennent une partie. Utilisez le rendement qui vous reste vraiment.',
+        'Oublier l’inflation. Dans dix ans, 47 527 € achèteront moins qu’aujourd’hui.',
+        'Croire qu’un placement rapporte le même taux chaque année. Le résultat est une moyenne indicative, pas une promesse.',
+      ],
+    },
+    'vat-calculator': {
+      how: [
+        'Ajouter la taxe : TTC = HT × (1 + taux). Retirer la taxe d’un prix TTC : HT = TTC ÷ (1 + taux) ; la différence est la TVA.',
+        'Ne retirez pas simplement le pourcentage : enlever 20 % à 120 € donne 96 €, alors que le bon HT est 100 €.',
+      ],
+      example: 'Une facture de 120 € TTC avec 20 % de TVA : 120 ÷ 1,20 = 100 € HT et 20 € de TVA. Pour un produit alimentaire à 5,5 %, 10,55 € TTC font 10,00 € HT.',
+      mistakes: [
+        'Appliquer le taux normal à des produits à taux réduit, comme beaucoup d’aliments ou les livres.',
+        'Confondre prix HT et TTC dans les devis. Vérifiez avant de comparer.',
+        'Arrondir chaque ligne séparément sur une longue facture. Les écarts s’additionnent.',
+      ],
+    },
+    sudoku: {
+      how: [
+        'Chaque ligne, chaque colonne et chaque carré de 3 × 3 doit contenir les chiffres de 1 à 9 une seule fois. Chaque grille ici a une solution unique : elle se résout par la logique, sans deviner.',
+        'La grille du jour est créée à partir de la date : tout le monde joue la même grille pour chaque niveau le même jour.',
+      ],
+      example: 'Si une ligne contient déjà 1, 2, 4, 5, 6, 7, 8 et 9, sa case vide est forcément 3. Si, dans un carré, toutes les cases sauf une sont exclues pour le 7 parce que leur ligne ou leur colonne a déjà un 7, le 7 va dans la case restante.',
+      mistakes: [
+        'Deviner quand on bloque. Passez d’abord chaque chiffre de 1 à 9 dans tous les carrés.',
+        'Ne pas prendre de notes en moyen et difficile. Les candidats font apparaître des paires et des singletons cachés.',
+        'Oublier de nettoyer les notes après avoir placé un chiffre, ce qui laisse des candidats devenus impossibles.',
+      ],
+    },
+    'loan-calculator': {
+      how: [
+        'Avec des mensualités constantes, vous payez chaque mois P × r ÷ (1 − (1 + r)^−n), où P est le montant emprunté, r le taux mensuel et n le nombre de mois. Avec un amortissement constant, vous remboursez P ÷ n de capital plus les intérêts du capital restant : la mensualité baisse avec le temps.',
+        'Avec un prêt in fine, vous payez seulement les intérêts (P × r par mois) et remboursez tout le capital à la fin.',
+      ],
+      example: 'Un prêt de 10 000 € à 5 % sur 3 ans : la mensualité constante est de 299,71 €, pour 789,52 € d’intérêts au total. L’amortissement constant commence à 319,44 € et coûte 770,83 € d’intérêts ; le prêt in fine coûte 1 500 €.',
+      mistakes: [
+        'Comparer seulement la mensualité. Une durée plus longue la réduit mais augmente le coût total des intérêts.',
+        'Oublier frais et assurance. Comparez les offres avec le TAEG, qui inclut la plupart des frais.',
+        'Considérer un taux variable comme fixe. Testez un taux supérieur de 1 à 2 points pour voir si vous pourriez encore payer.',
+      ],
+    },
+    'focus-timer': {
+      how: [
+        'Le minuteur alterne des séances de concentration (25 minutes par défaut) et de courtes pauses (5 minutes), avec une longue pause (15 minutes) après chaque quatrième séance. Les trois durées sont réglables.',
+        'Les sons d’ambiance sont générés en direct dans votre navigateur : rien n’est téléchargé ni enregistré.',
+      ],
+      example: 'Un cycle complet de quatre séances de 25 minutes dure 4 × 25 + 3 × 5 + 15 = 130 minutes, dont 100 minutes de travail concentré.',
+      mistakes: [
+        'Regarder son téléphone pendant les pauses. Levez-vous, buvez de l’eau ou quittez l’écran des yeux.',
+        'Sauter les pauses quand tout va bien. On le paie souvent plus tard dans la journée.',
+        'Commencer avec une tâche floue. Décidez avant de démarrer ce que vous finirez pendant cette séance.',
+      ],
+    },
+  },
+};
+
+export default fr;

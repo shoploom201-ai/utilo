@@ -3,6 +3,7 @@ slug: 2027-tax-changes-us
 title: "US Tax Changes for 2027: New Brackets, Standard Deduction and What to Do Now"
 description: The IRS has released the 2027 numbers. Standard deduction $16,600 single / $33,200 joint, child tax credit $2,300, plus the 2027 filing season explained.
 date: 2026-11-26
+updated: 2026-12-05
 cover: ./images/us-irs.jpg
 coverAlt: The Internal Revenue Service Building on the Federal Triangle in Washington, D.C.
 coverCredit: "Photo: Carol M. Highsmith / Library of Congress, public domain"
@@ -70,4 +71,4 @@ The numbers above are already official. Congress can always pass new tax laws, b
 
 ---
 
-**Sources:** IRS news release on the tax year 2027 inflation adjustments and Revenue Procedure 2026-35 (Nov. 5, 2026); KPMG and Journal of Accountancy summaries. This article is general information, not tax advice for your situation.
+**Sources:** [IRS news release on tax year 2027 inflation adjustments](https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2027-taxpayers-continue-to-benefit-from-the-working-families-tax-cuts) and [Revenue Procedure 2026-35 (PDF)](https://www.irs.gov/pub/irs-drop/rp-26-35.pdf) (Nov. 5, 2026). This article is general information, not tax advice for your situation.

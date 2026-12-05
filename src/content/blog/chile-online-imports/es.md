@@ -3,6 +3,7 @@ slug: iva-compras-internacionales-chile-shein-temu
 title: IVA en compras internacionales en Chile 2026 – Cuánto pagas al comprar ropa en Shein, Temu o AliExpress
 description: Desde el 25 de octubre de 2025 las compras online en el extranjero de hasta US$500 pagan IVA del 19% en Chile. Qué cambió, quién cobra el impuesto y cuánto pagas sobre US$500, con ejemplos.
 date: 2026-12-01
+updated: 2026-12-05
 cover: ./images/cover.jpg
 coverAlt: "Casilleros automáticos de paquetería (foto ilustrativa)"
 coverCredit: "Foto: Explicatory / Wikimedia Commons, CC0"
@@ -52,3 +53,5 @@ Sobre **US$500**, Aduana indica que corresponde un **arancel del 6%** sobre el v
 - Sobre US$500: **6% de arancel + 19% de IVA**.
 
 Las reglas pueden cambiar: antes de una compra grande, revisa la información vigente en el sitio del Servicio Nacional de Aduanas.
+
+*Revisado el 5 de diciembre de 2026. Fuentes: [Aduana de Chile – cambios en tus compras internacionales](https://www.aduana.cl/cambios-en-tus-compras-internacionales/aduana/2025-10-15/153938.html), [SII – IVA a bienes importados](https://www.sii.cl/destacados/iva_bienes/index.html), [Aduana – cuánto impuesto se paga al importar](https://www.aduana.cl/cuanto-impuesto-se-paga-al-importar/aduana/2022-06-29/121230.html).*

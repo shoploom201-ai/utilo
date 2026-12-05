@@ -3,6 +3,7 @@ slug: iva-por-pais-america-latina
 title: "Cuánto IVA se paga en cada país de América Latina (2026) – Tabla y cómo calcularlo"
 description: "Tasa general de IVA en 18 países de América Latina según PwC Worldwide Tax Summaries, con fórmulas para sumar o quitar el IVA a un precio y ejemplos."
 date: 2026-12-02
+updated: 2026-12-05
 cover: ./images/cover.jpg
 coverAlt: "Ilustración: «IVA 7–22%» con un recibo"
 tags: [IVA, impuestos, América Latina, precios]
@@ -56,3 +57,5 @@ Ejemplo en México (16%): 1.160 ÷ 1,16 = **1.000**, así que el IVA es 160.
 La [calculadora de IVA](/es/calculadora-iva/) suma o quita el IVA automáticamente para **México** y **España**, entre otros países. Para los demás países de la tabla, usa las fórmulas de arriba con su tasa.
 
 *Las tasas pueden cambiar con reformas fiscales. Antes de facturar o fijar precios, confirma la tasa vigente con la autoridad tributaria de cada país.*
+
+*Revisado el 5 de diciembre de 2026. Fuente: [PwC Worldwide Tax Summaries – tasas de IVA](https://taxsummaries.pwc.com/quick-charts/value-added-tax-vat-rates).*

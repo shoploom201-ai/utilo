@@ -3,6 +3,7 @@ slug: impots-2027-ce-qui-change
 title: "Impôts 2027 : ce qui change pour les ménages (barème +2,1 %, retraites, déclaration)"
 description: Le projet de loi de finances 2027 en clair — nouveau barème de l'impôt sur le revenu, abattement des retraités, indemnités ALD et calendrier de la déclaration.
 date: 2026-11-26
+updated: 2026-12-05
 cover: ./images/fr-bercy.jpg
 coverAlt: Le ministère de l'Économie et des Finances à Bercy, au bord de la Seine
 coverCredit: "Photo : Dinkum / Wikimedia Commons, CC0"
@@ -73,4 +74,4 @@ Non. Elles font partie du projet et peuvent être modifiées ou supprimées par 
 
 ---
 
-**Sources :** projet de loi de finances pour 2027 (article 2), dossier du ministère de l'Économie, La finance pour tous, Que Choisir. Cet article est une information générale et ne remplace pas un conseil fiscal personnalisé.
+**Sources :** [projet de loi de finances pour 2027 (PDF)](https://www.assemblee-nationale.fr/dyn/17/textes/l17b3210_projet-loi.pdf), [rapport général du Sénat, article 2](https://www.senat.fr/rap/l26-156-21/l26-156-212.html). Cet article est une information générale et ne remplace pas un conseil fiscal personnalisé.

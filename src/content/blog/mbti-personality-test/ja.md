@@ -94,3 +94,5 @@ MBTIの公式検査を運営するThe Myers-Briggs Company自身も、**採用�
 ---
 
 自分のタイプが気になったら 👉 **[無料の16タイプ性格診断はこちら](/ja/性格診断-16タイプ/)**
+
+*出典：[Myers & Briggs Foundation – MBTIの倫理的な使い方](https://www.myersbriggs.org/unique-features-of-myers-briggs/ethical-use-of-the-mbti/)、[The Myers-Briggs Company – 倫理的利用のガイドライン](https://eu.themyersbriggs.com/en/About/Terms-of-Business/Guidelines-for-Ethical-Use-of-Tests-and-Questionnaires)。*

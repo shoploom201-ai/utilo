@@ -36,7 +36,9 @@ const jsonLd = [
     dateModified: (post.data.updated ?? post.data.date).toISOString(),
     inLanguage: lang,
     mainEntityOfPage: url,
-    author: { '@type': 'Organization', name: SITE.name, url: new URL(`/${lang}/`, site).href },
+    author: SITE.author.name
+      ? { '@type': 'Person', name: SITE.author.name, url: new URL(`/${lang}/about/`, site).href }
+      : { '@type': 'Organization', name: SITE.name, url: new URL(`/${lang}/`, site).href },
     publisher: { '@type': 'Organization', name: SITE.name },
     keywords: post.data.tags.join(', ') || undefined,
   },
@@ -68,6 +70,7 @@ const jsonLd = [
       <h1>{post.data.title}</h1>
       <p class="post-lede">{post.data.description}</p>
       <p class="post-meta">
+        {SITE.author.name && <><a href={`/${lang}/about/`}>{ui.by} {SITE.author.name}</a> · </>}
         <time datetime={post.data.date.toISOString()}>{formatDate(post.data.date, lang)}</time>
         {post.data.updated && <> · {ui.updated} <time datetime={post.data.updated.toISOString()}>{formatDate(post.data.updated, lang)}</time></>}
         {' · '}{ui.minRead.replace('{n}', String(minutes))}

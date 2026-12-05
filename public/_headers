@@ -1,0 +1,6 @@
+# Cloudflare Pages 응답 헤더. 기본 주소(utilo-5mq.pages.dev 등)는 검색에 나오지 않게 하고, 실제 주소 kitwise.uk만 색인되게 함.
+https://:project.pages.dev/*
+  X-Robots-Tag: noindex
+
+https://:version.:project.pages.dev/*
+  X-Robots-Tag: noindex

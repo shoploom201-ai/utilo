@@ -909,6 +909,7 @@ const en = {
       title: 'About',
       body: [
         '{site} is a collection of free online tools and practical guides. It covers everyday jobs such as working out a loan payment, shrinking a photo or timing a study session, along with travel guides and a few things just for fun.',
+        '{site} is run by 아두, who writes the guides and blog posts and checks the figures against official sources.',
         '## What you will find here',
         'Calculators for tax, pay, loans, savings and import costs. Image tools that compress photos or turn them into a PDF. A focus timer, sudoku, metronome, instrument tuner and live radio for language learners.',
         'For travellers there are phrases, transit card guides, hiking routes and self-service laundry guides. The blog explains the topics behind the tools with worked examples.',
@@ -928,13 +929,14 @@ const en = {
     privacy: {
       title: 'Privacy Policy',
       body: [
-        'Last updated: 2026-11-23.',
+        'Last updated: 2026-12-05.',
         'The tools on {site} do not collect personal information. Calculations and image processing happen in your browser, and files are never uploaded.',
         'We use Google AdSense to show ads. Google and its partners use cookies to serve ads based on your previous visits to this and other websites.',
         'You can turn off personalised advertising at https://www.google.com/settings/ads or learn more at https://policies.google.com/technologies/ads.',
         'Our hosting provider may record standard technical information such as IP address and browser type for security purposes.',
         'When you play a radio station, the audio is streamed directly from that broadcaster, which receives standard connection information such as your IP address. Your listening log and favourites are stored only in your browser.',
         'The tuner uses your microphone only while it is switched on. The sound is analysed on your device and is never recorded or sent anywhere.',
+        'The laundromat finder shows an embedded Google Maps map. When it loads, Google receives your IP address and browser information and may set cookies under its own privacy policy (https://policies.google.com/privacy). The map only shows the city you choose; we do not read your location.',
         'If you have questions about this policy, contact us at {email}.',
       ],
     },

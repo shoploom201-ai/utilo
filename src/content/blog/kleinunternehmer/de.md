@@ -3,6 +3,7 @@ slug: kleinunternehmerregelung-grenzen
 title: "Kleinunternehmerregelung seit 2025 – 25.000 € und 100.000 € einfach erklärt"
 description: "Seit dem 1. Januar 2025 gelten neue Umsatzgrenzen für Kleinunternehmer nach § 19 UStG. Was die 25.000-€- und die 100.000-€-Grenze bedeuten, was im Gründungsjahr gilt und worauf du bei Rechnungen achten musst."
 date: 2026-12-02
+updated: 2026-12-05
 cover: ./images/cover.jpg
 coverAlt: "Illustration: „25.000 €“ mit einem kleinen Laden"
 tags: [Kleinunternehmer, Umsatzsteuer, Selbstständigkeit, Gründung]
@@ -44,3 +45,5 @@ Sobald du die Grenzen überschreitest oder zur Regelbesteuerung wechselst, musst
 - Keine Umsatzsteuer auf Rechnungen, aber auch kein Vorsteuerabzug
 
 *Stand: Dezember 2026. Allgemeine Information, keine Steuerberatung. Das Bundesfinanzministerium hat zur neuen Regelung ein Anwendungsschreiben veröffentlicht; im Zweifel hilft das Finanzamt oder eine Steuerberatung.*
+
+*Stand: 5. Dezember 2026. Quellen: [BMF-Schreiben zur Kleinunternehmerregelung (PDF)](https://www.bundesfinanzministerium.de/Content/DE/Downloads/BMF_Schreiben/Steuerarten/Umsatzsteuer/Umsatzsteuer-Anwendungserlass/2025-03-18-sonderregelung-kleinunternehmer.pdf?__blob=publicationFile), [IHK Stuttgart – Kleinunternehmerregelung](https://www.ihk.de/stuttgart/fuer-unternehmen/recht-und-steuern/steuerrecht/umsatzsteuer-national/kleinunternehmerregelung-in-der-umsatzsteuer-1843632).*

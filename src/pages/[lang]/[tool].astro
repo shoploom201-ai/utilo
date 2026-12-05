@@ -33,6 +33,7 @@ import { toolSeo, radioSeo, radioTargets, radioPath } from '../../i18n/seo';
 import { tools, toolsFor, toolPath, toolPaths, type ToolId } from '../../tools';
 import { SITE } from '../../site';
 import AdSlot from '../../components/AdSlot.astro';
+import ToolNotes from '../../components/ToolNotes.astro';
 
 type PageProps = { kind: 'tool'; id: ToolId } | { kind: 'radio'; target: Locale };
 
@@ -149,6 +150,7 @@ const Widget = page.kind === 'tool' ? widgets[page.id] : null;
 
 <Base lang={lang} title={title} description={description} paths={paths} jsonLd={jsonLd}>
   {page.kind === 'radio' ? <RadioPlayer lang={lang} target={page.target} /> : Widget && <Widget lang={lang} />}
+  {page.kind === 'tool' && <ToolNotes lang={lang} id={page.id} />}
   <!-- ③ "다른 도구" 목록 위 -->
   <AdSlot lang={lang} position="beforeRelated" />
   <section>

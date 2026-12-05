@@ -94,3 +94,5 @@ The Myers-Briggs Company खुद कहती है कि MBTI को **भ�
 ---
 
 अपना टाइप जानने के लिए तैयार? 👉 **[मुफ़्त 16 टाइप पर्सनैलिटी टेस्ट दें](/hi/पर्सनैलिटी-टेस्ट/)**
+
+*स्रोत: [Myers & Briggs Foundation – MBTI का नैतिक उपयोग](https://www.myersbriggs.org/unique-features-of-myers-briggs/ethical-use-of-the-mbti/), [The Myers-Briggs Company – नैतिक उपयोग के दिशानिर्देश](https://eu.themyersbriggs.com/en/About/Terms-of-Business/Guidelines-for-Ethical-Use-of-Tests-and-Questionnaires)।*

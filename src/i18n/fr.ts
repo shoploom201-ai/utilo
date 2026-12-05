@@ -804,6 +804,7 @@ const fr = {
       title: 'À propos',
       body: [
         '{site} est une collection d’outils en ligne gratuits et de guides pratiques. Le site aide pour des tâches courantes, comme calculer une mensualité de prêt, alléger une photo ou chronométrer une séance de travail. Il propose aussi des guides de voyage et quelques contenus pour se divertir.',
+        '{site} est tenu par 아두, qui rédige les guides et les articles du blog et vérifie les chiffres auprès des sources officielles.',
         '## Ce que vous trouverez ici',
         'Des calculatrices pour la TVA, les prêts, les intérêts composés, les frais d’importation et le salaire net au Japon. Des outils pour compresser des photos ou les convertir en PDF. Un minuteur Pomodoro, un sudoku, un métronome, un accordeur et des radios en direct pour apprendre les langues.',
         'Pour les voyageurs, le site réunit des phrases utiles et des guides sur les cartes de transport, les itinéraires de trek et les laveries libre-service. Le blog explique les sujets liés aux outils avec des exemples de calcul.',
@@ -823,13 +824,14 @@ const fr = {
     privacy: {
       title: 'Politique de confidentialité',
       body: [
-        'Dernière mise à jour : 23/11/2026.',
+        'Dernière mise à jour : 05/12/2026.',
         'Les outils de {site} ne collectent aucune donnée personnelle. Les calculs et le traitement des images ont lieu dans votre navigateur, et les fichiers ne sont jamais envoyés.',
         'Nous utilisons Google AdSense pour afficher des annonces. Google et ses partenaires utilisent des cookies pour diffuser des annonces en fonction de vos visites sur ce site et d’autres sites.',
         'Vous pouvez désactiver la publicité personnalisée sur https://www.google.com/settings/ads ou en savoir plus sur https://policies.google.com/technologies/ads.',
         'Notre hébergeur peut enregistrer des informations techniques standard, comme l’adresse IP et le type de navigateur, à des fins de sécurité.',
         'Quand vous écoutez une radio, le son est diffusé directement par la station, qui reçoit des informations de connexion standard comme votre adresse IP. Votre suivi d’écoute et vos favoris sont stockés uniquement dans votre navigateur.',
         'L’accordeur n’utilise votre micro que lorsqu’il est activé. Le son est analysé sur votre appareil et n’est jamais enregistré ni envoyé.',
+        'L’outil de recherche de laveries affiche une carte Google Maps intégrée. Au chargement, Google reçoit votre adresse IP et des informations sur le navigateur et peut déposer des cookies selon sa politique de confidentialité (https://policies.google.com/privacy). La carte n’affiche que la ville choisie ; nous ne lisons pas votre position.',
         'Pour toute question sur cette politique, écrivez-nous à {email}.',
       ],
     },

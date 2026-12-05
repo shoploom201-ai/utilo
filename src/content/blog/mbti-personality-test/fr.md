@@ -94,3 +94,5 @@ Utilisez la liste « **Les 16 types** » sur la page du test et cliquez sur n’
 ---
 
 Envie de connaître le vôtre ? 👉 **[Faire le test de personnalité gratuit](/fr/test-de-personnalite/)**
+
+*Sources : [Myers & Briggs Foundation – usage éthique du MBTI](https://www.myersbriggs.org/unique-features-of-myers-briggs/ethical-use-of-the-mbti/), [The Myers-Briggs Company – lignes directrices éthiques](https://eu.themyersbriggs.com/en/About/Terms-of-Business/Guidelines-for-Ethical-Use-of-Tests-and-Questionnaires).*

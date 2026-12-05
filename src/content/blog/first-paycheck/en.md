@@ -3,6 +3,7 @@ slug: why-is-my-first-paycheck-smaller
 title: "Why Is My First Paycheck Smaller Than Expected? 6 Common Reasons"
 description: "Your first paycheck at a new job often looks lower than salary ÷ pay periods. Here are the usual reasons – partial pay periods, payroll timing, tax withholding, FICA and benefit deductions – and how to check your stub."
 date: 2026-12-02
+updated: 2026-12-05
 cover: ./images/cover.jpg
 coverAlt: "Illustration: “7.65%” with an envelope and a dollar sign"
 tags: [paycheck, taxes, new job, withholding]
@@ -55,3 +56,5 @@ Health, dental and vision premiums, 401(k) contributions and similar deductions 
 Once you are on a regular schedule, the [paycheck calculator](/en/paycheck-calculator/) should land close to your normal take-home pay.
 
 *General information, not tax advice.*
+
+*Checked December 5, 2026. Sources: [IRS Publication 15 (Circular E), Employer’s Tax Guide](https://www.irs.gov/publications/p15).*

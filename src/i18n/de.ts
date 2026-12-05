@@ -804,6 +804,7 @@ const de = {
       title: 'Über uns',
       body: [
         '{site} ist eine Sammlung kostenloser Online-Tools und praktischer Ratgeber. Sie hilft bei alltäglichen Aufgaben, etwa eine Kreditrate zu berechnen, ein Foto zu verkleinern oder eine Lerneinheit zu stoppen. Dazu kommen Reiseinformationen und einige Inhalte zur Unterhaltung.',
+        '{site} wird von 아두 betrieben. Von hier stammen die Ratgeber und Blogbeiträge, und die Zahlen werden mit offiziellen Quellen abgeglichen.',
         '## Was Sie hier finden',
         'Rechner für Mehrwertsteuer, Kredite, Zinseszins, Importkosten und das Nettogehalt in Japan. Bildwerkzeuge, die Fotos komprimieren oder in ein PDF umwandeln. Außerdem einen Pomodoro-Timer, Sudoku, ein Metronom, ein Stimmgerät und Live-Radio zum Sprachenlernen.',
         'Für Reisende gibt es Sprachführer, Informationen zu Nahverkehrskarten, Trekkingrouten und Waschsalons. Der Blog erklärt die Themen hinter den Tools anhand von Rechenbeispielen.',
@@ -823,13 +824,14 @@ const de = {
     privacy: {
       title: 'Datenschutzerklärung',
       body: [
-        'Stand: 23.11.2026.',
+        'Stand: 05.12.2026.',
         'Die Tools auf {site} erheben keine personenbezogenen Daten. Berechnungen und Bildbearbeitung finden in Ihrem Browser statt; Dateien werden nie hochgeladen.',
         'Wir verwenden Google AdSense für Werbung. Google und seine Partner setzen Cookies ein, um Anzeigen auf Grundlage Ihrer früheren Besuche auf dieser und anderen Websites auszuliefern.',
         'Personalisierte Werbung können Sie unter https://www.google.com/settings/ads deaktivieren; mehr dazu unter https://policies.google.com/technologies/ads.',
         'Unser Hosting-Anbieter kann aus Sicherheitsgründen technische Standardinformationen wie IP-Adresse und Browsertyp protokollieren.',
         'Wenn Sie einen Radiosender abspielen, kommt der Ton direkt vom jeweiligen Sender, der dabei übliche Verbindungsdaten wie Ihre IP-Adresse erhält. Hörprotokoll und Favoriten werden nur in Ihrem Browser gespeichert.',
         'Das Stimmgerät nutzt Ihr Mikrofon nur, solange es eingeschaltet ist. Der Ton wird auf Ihrem Gerät analysiert und nie aufgenommen oder übertragen.',
+        'Die Waschsalon-Suche zeigt eine eingebettete Google-Maps-Karte. Beim Laden erhält Google deine IP-Adresse und Browserdaten und kann nach seiner Datenschutzerklärung (https://policies.google.com/privacy) Cookies setzen. Die Karte zeigt nur die gewählte Stadt; deinen Standort lesen wir nicht aus.',
         'Bei Fragen zu dieser Erklärung erreichen Sie uns unter {email}.',
       ],
     },

@@ -3,6 +3,7 @@ slug: 일본-워홀-취업-월급-실수령액
 title: 일본 워킹홀리데이·취업 월급 실수령액 2026 — 월 20만·25만·30만 엔이면 손에 얼마?
 description: 일본 회사 월급에서 건강보험·후생연금·고용보험·소득세·주민세가 얼마씩 빠지는지 2026년 기준으로 계산했어요. 첫해와 2년 차가 다른 이유까지.
 date: 2026-12-01
+updated: 2026-12-05
 cover: ./images/cover.jpg
 coverAlt: "빌딩 숲 사이에 있는 도쿄역 마루노우치 역사 앞 광장"
 coverCredit: "사진: Jason Kwok / Wikimedia Commons, CC BY-SA 4.0"
@@ -56,3 +57,5 @@ tags: [일본, 워킹홀리데이, 일본취업, 실수령액]
 - 공고의 월급은 세전 금액이고, 첫해에는 **약 84~85%**, 2년 차에는 **약 80~81%** 정도가 손에 들어온다고 보면 돼요.
 - 연금이 가장 크게 빠지지만, 귀국하면 탈퇴일시금으로 일부를 돌려받을 수 있어요.
 - 정확한 금액은 지역과 나이(40세 이상은 개호보험 추가)에 따라 달라지니 [계산기](/ko/일본-월급-실수령액-계산기/)로 내 조건을 넣어 보세요.
+
+*2026년 12월 5일 확인. 출처: [협회건보 도도부현별 보험료율](https://www.kyoukaikenpo.or.jp/about/business/insurance_rate/rate_prefectures/r08/index.html), [고용보험료율(후생노동성)](https://jsite.mhlw.go.jp/tokyo-hellowork/list/tachikawa/kyushokusha/koyouhokenryouritu08.html), [일본연금기구 탈퇴일시금](https://www.nenkin.go.jp/service/jukyu/seido/sonota-kyufu/dattai-ichiji/20150406.html).*

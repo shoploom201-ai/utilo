@@ -3,6 +3,7 @@ slug: 手取り率-日本-アメリカ-比較
 title: 海外就職で手取りはどう変わる？日本とアメリカの「手取り率」を2026年の税率で比較
 description: 同じ額面でも国が変われば手取りは変わります。日本（東京）とアメリカ（テキサス・カリフォルニア・ニューヨーク）の手取り率を2026年の税率で計算して比べました。
 date: 2026-12-01
+updated: 2026-12-05
 cover: ./images/cover.jpg
 coverAlt: "高層ビルに囲まれた東京駅丸の内駅舎前の広場"
 coverCredit: "写真: Jason Kwok / Wikimedia Commons, CC BY-SA 4.0"
@@ -53,3 +54,5 @@ tags: [手取り, 海外就職, アメリカ, 税金]
 - 天引きの合計だけ見ると、**日本もアメリカも額面の約8割前後** が手取りになる水準で、大きな差はありません。
 - ただしアメリカは **医療保険料が別** で、**州や市によって差が大きい** のが特徴です。
 - 具体的な額面や州で比べたいときは、[日本の手取り計算](/ja/手取り計算/) と [アメリカの手取り計算](/ja/アメリカ-給与-手取り計算/) を並べて使ってみてください。
+
+*2026年12月5日確認。出典：[協会けんぽ 都道府県別保険料率](https://www.kyoukaikenpo.or.jp/about/business/insurance_rate/rate_prefectures/r08/index.html)、[雇用保険料率](https://jsite.mhlw.go.jp/tokyo-hellowork/list/tachikawa/kyushokusha/koyouhokenryouritu08.html)、[日本年金機構 脱退一時金](https://www.nenkin.go.jp/service/jukyu/seido/sonota-kyufu/dattai-ichiji/20150406.html)。*

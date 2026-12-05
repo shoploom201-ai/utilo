@@ -3,6 +3,7 @@ slug: sondertilgung-lohnt-sich-rechenbeispiel
 title: "Sondertilgung bei der Baufinanzierung – Lohnt sich das? Rechenbeispiel mit 300.000 €"
 description: "Was eine jährliche Sondertilgung bei Zinsbindung von 10 Jahren bringt: Restschuld und Zinsersparnis im Rechenbeispiel, dazu Kündigungsrecht nach § 489 BGB und Vorfälligkeitsentschädigung."
 date: 2026-12-02
+updated: 2026-12-05
 cover: ./images/cover.jpg
 coverAlt: "Illustration: „300.000 €“ mit einem Haus"
 tags: [Baufinanzierung, Sondertilgung, Kredit, Immobilien]
@@ -50,3 +51,5 @@ Willst du während der Zinsbindung **mehr zurückzahlen als vereinbart** oder de
 Probiere eigene Szenarien im [Kreditrechner](/de/kreditrechner/) aus.
 
 *Allgemeine Information, keine Finanz- oder Rechtsberatung.*
+
+*Stand: 5. Dezember 2026. Quellen: [§ 489 BGB](https://www.gesetze-im-internet.de/bgb/__489.html), [Verbraucherzentrale – Baufinanzierung vorzeitig ablösen](https://www.verbraucherzentrale.de/wissen/geld-versicherungen/bau-und-immobilienfinanzierung/baufinanzierung-vorzeitig-abloesen-ohne-extrakosten-aus-dem-baukredit-12773).*

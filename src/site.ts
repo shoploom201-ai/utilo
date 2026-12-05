@@ -4,6 +4,12 @@ export const SITE = {
   email: 'shoploom201@gmail.com',
 
   /**
+   * 글쓴이(운영자) 표시. name을 채우면 블로그 글 위에 "글: 이름"이 보이고, 검색엔진용 정보(JSON-LD)도 사람(Person)으로 바뀝니다.
+   * 비어 있으면 지금처럼 사이트 이름만 씁니다. 실제 이름이나 꾸준히 쓸 필명만 넣으세요.
+   */
+  author: { name: '아두' },
+
+  /**
    * Google AdSense — 승인 후에만 채우세요. 비어 있으면 광고 스크립트도 빈칸도 나오지 않습니다.
    * client: 게시자 ID (예: 'ca-pub-1234567890123456') — AdSense > 계정 > 계정 정보
    * slots : 광고 단위 ID (숫자). AdSense > 광고 > 광고 단위 기준 > "디스플레이 광고"를 3개 만들어 각각의 data-ad-slot 값을 넣으세요.
