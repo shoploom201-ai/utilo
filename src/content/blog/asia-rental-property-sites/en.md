@@ -19,14 +19,14 @@ Type the place name plus the local words from the tables below into the site’s
 
 | Place | Country | Start with |
 |---|---|---|
-| Bali (Ubud · Canggu · Sanur) | Indonesia | Travelio · Bali Home Immo · Rumah123 |
-| Chiang Mai | Thailand | Renthub · Livinginsider · DDproperty |
-| Hua Hin · Pattaya | Thailand | DDproperty · FazWaz · Hipflat |
-| Da Nang · Hoi An | Vietnam | Batdongsan · Nhà Tốt |
-| Penang · Kuala Lumpur | Malaysia | PropertyGuru · iProperty · Mudah.my |
-| Cebu · Dumaguete | Philippines | Lamudi · Dot Property · Rentpad |
-| Siem Reap · Phnom Penh | Cambodia | Realestate.com.kh · Khmer24 |
-| Colombo · Galle | Sri Lanka | ikman.lk · LankaPropertyWeb |
+| Bali (Ubud · Canggu · Sanur) | Indonesia | [Travelio](https://www.travelio.com/) · [Bali Home Immo](https://www.balihomeimmo.com/) · [Rumah123](https://www.rumah123.com/) |
+| Chiang Mai | Thailand | [Renthub](https://www.renthub.in.th/) · [Livinginsider](https://www.livinginsider.com/) · [DDproperty](https://www.ddproperty.com/) |
+| Hua Hin · Pattaya | Thailand | [DDproperty](https://www.ddproperty.com/) · [FazWaz](https://www.fazwaz.com/) · [Hipflat](https://www.hipflat.co.th/) |
+| Da Nang · Hoi An | Vietnam | [Batdongsan.com.vn](https://batdongsan.com.vn/) · [Nhà Tốt](https://www.nhatot.com/) · [Mogi](https://mogi.vn/) |
+| Penang · Kuala Lumpur | Malaysia | [PropertyGuru](https://www.propertyguru.com.my/) · [iProperty](https://www.iproperty.com.my/) · [Mudah.my](https://www.mudah.my/) |
+| Cebu · Dumaguete | Philippines | [Lamudi](https://www.lamudi.com.ph/) · [Dot Property](https://www.dotproperty.com.ph/) · [Rentpad](https://rentpad.com.ph/) |
+| Siem Reap · Phnom Penh | Cambodia | [Realestate.com.kh](https://www.realestate.com.kh/) · [Khmer24](https://www.khmer24.com/) |
+| Colombo · Galle | Sri Lanka | [ikman.lk](https://ikman.lk/) · [LankaPropertyWeb](https://www.lankapropertyweb.com/) |
 
 ## Southeast Asia
 
@@ -34,7 +34,7 @@ Type the place name plus the local words from the tables below into the site’s
 |---|---|---|
 | **Indonesia** | [Rumah123](https://www.rumah123.com/) · [99.co Indonesia](https://www.99.co/id) · [Travelio](https://www.travelio.com/) · [Mamikos](https://mamikos.com/) · [Bali Home Immo](https://www.balihomeimmo.com/) | `sewa bulanan` · `kos` · `sewa villa` |
 | **Thailand** | [DDproperty](https://www.ddproperty.com/) · [Hipflat](https://www.hipflat.co.th/) · [Livinginsider](https://www.livinginsider.com/) · [Renthub](https://www.renthub.in.th/) · [FazWaz](https://www.fazwaz.com/) · [Dot Property](https://www.dotproperty.co.th/) | `คอนโดให้เช่า` · `รายเดือน` |
-| **Vietnam** | [Batdongsan.com.vn](https://batdongsan.com.vn/) · [Nhà Tốt](https://www.nhatot.com/) · [Alonhadat](https://alonhadat.com.vn/) | `cho thuê căn hộ` · `theo tháng` |
+| **Vietnam** | [Batdongsan.com.vn](https://batdongsan.com.vn/) · [Nhà Tốt](https://www.nhatot.com/) · [Mogi](https://mogi.vn/) · [Homedy](https://homedy.com/) · [Rever](https://www.rever.vn/) · [Dot Property](https://www.dotproperty.com.vn/) · [Muaban.net](https://muaban.net/) · [Alonhadat](https://alonhadat.com.vn/) | `cho thuê căn hộ` · `theo tháng` |
 | **Malaysia** | [PropertyGuru](https://www.propertyguru.com.my/) · [iProperty](https://www.iproperty.com.my/) · [Mudah.my](https://www.mudah.my/) · [EdgeProp](https://www.edgeprop.my/) · [Speedhome](https://speedhome.com/) | `rumah sewa` · `bilik sewa` |
 | **Singapore** | [PropertyGuru](https://www.propertyguru.com.sg/) · [99.co](https://www.99.co/) · [SRX](https://www.srx.com.sg/) · [EdgeProp](https://www.edgeprop.sg/) · [HDB](https://www.hdb.gov.sg/) | `room rental` · `HDB rental` |
 | **Philippines** | [Lamudi](https://www.lamudi.com.ph/) · [Dot Property](https://www.dotproperty.com.ph/) · [Rentpad](https://rentpad.com.ph/) · [Carousell](https://www.carousell.ph/) | `condo for rent` · `bedspace` |
@@ -43,35 +43,35 @@ Type the place name plus the local words from the tables below into the site’s
 
 ### Indonesia
 
-**Travelio** focuses on monthly apartment and villa rentals, **Mamikos** on *kos* (rooms in a boarding house, very common for longer stays) and **Bali Home Immo** on Bali villas and land. Rumah123 and 99.co cover the whole country.
+[**Travelio**](https://www.travelio.com/) focuses on monthly apartment and villa rentals, [**Mamikos**](https://mamikos.com/) on *kos* (rooms in a boarding house, very common for longer stays) and [**Bali Home Immo**](https://www.balihomeimmo.com/) on Bali villas and land. [Rumah123](https://www.rumah123.com/) and [99.co](https://www.99.co/id) cover the whole country.
 
 ![Indonesia](./images/bali-ubud-houses.jpg)
 *Photo: Jakub Hałun / Wikimedia Commons, CC BY-SA 4.0*
 
 ### Thailand
 
-**Renthub** lists apartments and dorm-style buildings rented by the month, and **Livinginsider** is a busy board for condo rentals. FazWaz and Hipflat have English pages that are handy for Chiang Mai, Hua Hin and Pattaya.
+[**Renthub**](https://www.renthub.in.th/) lists apartments and dorm-style buildings rented by the month, and [**Livinginsider**](https://www.livinginsider.com/) is a busy board for condo rentals. [FazWaz](https://www.fazwaz.com/) and [Hipflat](https://www.hipflat.co.th/) have English pages that are handy for Chiang Mai, Hua Hin and Pattaya.
 
 ![Thailand](./images/chiang-mai.jpg)
 *Photo: Jakub Hałun / Wikimedia Commons, CC BY-SA 4.0*
 
 ### Vietnam
 
-Most listings are in Vietnamese. **Nhà Tốt** is the property section of the Chợ Tốt classifieds. Search with *cho thuê căn hộ* (apartment for rent) plus the district name.
+Most listings are in Vietnamese. [**Nhà Tốt**](https://www.nhatot.com/) is the property section of the [Chợ Tốt](https://www.chotot.com/) classifieds. Search with *cho thuê căn hộ* (apartment for rent) plus the district name.
 
 ![Vietnam](./images/da-nang.jpg)
 *Photo: Jpatokal / Wikimedia Commons, CC BY-SA 4.0*
 
 ### Malaysia
 
-**Mudah.my** is a general classifieds site with many rooms for rent. PropertyGuru and iProperty are the big portals for Penang and Kuala Lumpur, and **Speedhome** is a rental-only platform.
+[**Mudah.my**](https://www.mudah.my/) is a general classifieds site with many rooms for rent. [PropertyGuru](https://www.propertyguru.com.my/) and [iProperty](https://www.iproperty.com.my/) are the big portals for Penang and Kuala Lumpur, and [**Speedhome**](https://speedhome.com/) is a rental-only platform.
 
 ![Malaysia](./images/penang.jpg)
 *Photo: C.W. Tan / Wikimedia Commons, CC0*
 
 ### Philippines
 
-**Rentpad** is rental-only, and *bedspace* means renting a single bed in a shared room. Lamudi and Dot Property cover both sales and rentals across the country.
+[**Rentpad**](https://rentpad.com.ph/) is rental-only, and *bedspace* means renting a single bed in a shared room. [Lamudi](https://www.lamudi.com.ph/) and [Dot Property](https://www.dotproperty.com.ph/) cover both sales and rentals across the country.
 
 ## East Asia
 
@@ -86,14 +86,14 @@ Most listings are in Vietnamese. **Nhà Tốt** is the property section of the C
 
 ### Japan
 
-SUUMO, LIFULL HOME’S and at home are in Japanese. **Real Estate Japan** lists in English. For a short stay, search *マンスリーマンション* (furnished monthly apartment).
+[SUUMO](https://suumo.jp/), [LIFULL HOME’S](https://www.homes.co.jp/) and [at home](https://www.athome.co.jp/) are in Japanese. [**Real Estate Japan**](https://realestate.co.jp/en/) lists in English. For a short stay, search *マンスリーマンション* (furnished monthly apartment).
 
 ![Japan](./images/tokyo.jpg)
 *Photo: Real Estate Japan / Wikimedia Commons, CC BY 2.0*
 
 ### South Korea
 
-In Korea, *월세* is monthly rent with a deposit and *전세* is a large lump-sum deposit with no monthly rent. Zigbang and Dabang are the go-to apps for studios (*원룸*).
+In Korea, *월세* is monthly rent with a deposit and *전세* is a large lump-sum deposit with no monthly rent. [Zigbang](https://www.zigbang.com/) and [Dabang](https://www.dabangapp.com/) are the go-to apps for studios (*원룸*).
 
 ## South Asia
 

@@ -19,14 +19,14 @@ tags: ["एशिया", "विदेश में किराया", "र�
 
 | जगह | देश | पहले ये देखें |
 |---|---|---|
-| Bali (Ubud · Canggu · Sanur) | इंडोनेशिया | Travelio · Bali Home Immo · Rumah123 |
-| Chiang Mai | थाईलैंड | Renthub · Livinginsider · DDproperty |
-| Hua Hin · Pattaya | थाईलैंड | DDproperty · FazWaz · Hipflat |
-| Da Nang · Hoi An | वियतनाम | Batdongsan · Nhà Tốt |
-| Penang · Kuala Lumpur | मलेशिया | PropertyGuru · iProperty · Mudah.my |
-| Cebu · Dumaguete | फ़िलिपींस | Lamudi · Dot Property · Rentpad |
-| Siem Reap · Phnom Penh | कंबोडिया | Realestate.com.kh · Khmer24 |
-| Colombo · Galle | श्रीलंका | ikman.lk · LankaPropertyWeb |
+| Bali (Ubud · Canggu · Sanur) | इंडोनेशिया | [Travelio](https://www.travelio.com/) · [Bali Home Immo](https://www.balihomeimmo.com/) · [Rumah123](https://www.rumah123.com/) |
+| Chiang Mai | थाईलैंड | [Renthub](https://www.renthub.in.th/) · [Livinginsider](https://www.livinginsider.com/) · [DDproperty](https://www.ddproperty.com/) |
+| Hua Hin · Pattaya | थाईलैंड | [DDproperty](https://www.ddproperty.com/) · [FazWaz](https://www.fazwaz.com/) · [Hipflat](https://www.hipflat.co.th/) |
+| Da Nang · Hoi An | वियतनाम | [Batdongsan.com.vn](https://batdongsan.com.vn/) · [Nhà Tốt](https://www.nhatot.com/) · [Mogi](https://mogi.vn/) |
+| Penang · Kuala Lumpur | मलेशिया | [PropertyGuru](https://www.propertyguru.com.my/) · [iProperty](https://www.iproperty.com.my/) · [Mudah.my](https://www.mudah.my/) |
+| Cebu · Dumaguete | फ़िलिपींस | [Lamudi](https://www.lamudi.com.ph/) · [Dot Property](https://www.dotproperty.com.ph/) · [Rentpad](https://rentpad.com.ph/) |
+| Siem Reap · Phnom Penh | कंबोडिया | [Realestate.com.kh](https://www.realestate.com.kh/) · [Khmer24](https://www.khmer24.com/) |
+| Colombo · Galle | श्रीलंका | [ikman.lk](https://ikman.lk/) · [LankaPropertyWeb](https://www.lankapropertyweb.com/) |
 
 ## दक्षिण-पूर्व एशिया
 
@@ -34,7 +34,7 @@ tags: ["एशिया", "विदेश में किराया", "र�
 |---|---|---|
 | **इंडोनेशिया** | [Rumah123](https://www.rumah123.com/) · [99.co Indonesia](https://www.99.co/id) · [Travelio](https://www.travelio.com/) · [Mamikos](https://mamikos.com/) · [Bali Home Immo](https://www.balihomeimmo.com/) | `sewa bulanan` · `kos` · `sewa villa` |
 | **थाईलैंड** | [DDproperty](https://www.ddproperty.com/) · [Hipflat](https://www.hipflat.co.th/) · [Livinginsider](https://www.livinginsider.com/) · [Renthub](https://www.renthub.in.th/) · [FazWaz](https://www.fazwaz.com/) · [Dot Property](https://www.dotproperty.co.th/) | `คอนโดให้เช่า` · `รายเดือน` |
-| **वियतनाम** | [Batdongsan.com.vn](https://batdongsan.com.vn/) · [Nhà Tốt](https://www.nhatot.com/) · [Alonhadat](https://alonhadat.com.vn/) | `cho thuê căn hộ` · `theo tháng` |
+| **वियतनाम** | [Batdongsan.com.vn](https://batdongsan.com.vn/) · [Nhà Tốt](https://www.nhatot.com/) · [Mogi](https://mogi.vn/) · [Homedy](https://homedy.com/) · [Rever](https://www.rever.vn/) · [Dot Property](https://www.dotproperty.com.vn/) · [Muaban.net](https://muaban.net/) · [Alonhadat](https://alonhadat.com.vn/) | `cho thuê căn hộ` · `theo tháng` |
 | **मलेशिया** | [PropertyGuru](https://www.propertyguru.com.my/) · [iProperty](https://www.iproperty.com.my/) · [Mudah.my](https://www.mudah.my/) · [EdgeProp](https://www.edgeprop.my/) · [Speedhome](https://speedhome.com/) | `rumah sewa` · `bilik sewa` |
 | **सिंगापुर** | [PropertyGuru](https://www.propertyguru.com.sg/) · [99.co](https://www.99.co/) · [SRX](https://www.srx.com.sg/) · [EdgeProp](https://www.edgeprop.sg/) · [HDB](https://www.hdb.gov.sg/) | `room rental` · `HDB rental` |
 | **फ़िलिपींस** | [Lamudi](https://www.lamudi.com.ph/) · [Dot Property](https://www.dotproperty.com.ph/) · [Rentpad](https://rentpad.com.ph/) · [Carousell](https://www.carousell.ph/) | `condo for rent` · `bedspace` |
@@ -43,35 +43,35 @@ tags: ["एशिया", "विदेश में किराया", "र�
 
 ### इंडोनेशिया
 
-**Travelio** महीने के हिसाब से अपार्टमेंट और विला देता है, **Mamikos** *kos* (पेइंग-गेस्ट जैसे कमरे, लंबे ठहराव में आम) पर केंद्रित है, और **Bali Home Immo** बाली के विला और ज़मीन पर। Rumah123 और 99.co पूरे इंडोनेशिया को कवर करते हैं।
+[**Travelio**](https://www.travelio.com/) महीने के हिसाब से अपार्टमेंट और विला देता है, [**Mamikos**](https://mamikos.com/) *kos* (पेइंग-गेस्ट जैसे कमरे, लंबे ठहराव में आम) पर केंद्रित है, और [**Bali Home Immo**](https://www.balihomeimmo.com/) बाली के विला और ज़मीन पर। [Rumah123](https://www.rumah123.com/) और [99.co](https://www.99.co/id) पूरे इंडोनेशिया को कवर करते हैं।
 
 ![इंडोनेशिया](./images/bali-ubud-houses.jpg)
 *फ़ोटो: Jakub Hałun / Wikimedia Commons, CC BY-SA 4.0*
 
 ### थाईलैंड
 
-**Renthub** पर महीने के किराये वाले अपार्टमेंट और हॉस्टल जैसी इमारतें बहुत हैं, और **Livinginsider** कोंडो किराये का सक्रिय बोर्ड है। FazWaz और Hipflat के अंग्रेज़ी पेज चियांग माई, हुआ हिन और पटाया के लिए काम आते हैं।
+[**Renthub**](https://www.renthub.in.th/) पर महीने के किराये वाले अपार्टमेंट और हॉस्टल जैसी इमारतें बहुत हैं, और [**Livinginsider**](https://www.livinginsider.com/) कोंडो किराये का सक्रिय बोर्ड है। [FazWaz](https://www.fazwaz.com/) और [Hipflat](https://www.hipflat.co.th/) के अंग्रेज़ी पेज चियांग माई, हुआ हिन और पटाया के लिए काम आते हैं।
 
 ![थाईलैंड](./images/chiang-mai.jpg)
 *फ़ोटो: Jakub Hałun / Wikimedia Commons, CC BY-SA 4.0*
 
 ### वियतनाम
 
-ज़्यादातर लिस्टिंग वियतनामी में हैं। **Nhà Tốt** क्लासिफ़ाइड साइट Chợ Tốt का प्रॉपर्टी हिस्सा है। *cho thuê căn hộ* (अपार्टमेंट किराये पर) के साथ इलाक़े का नाम लिखकर सर्च करें।
+ज़्यादातर लिस्टिंग वियतनामी में हैं। [**Nhà Tốt**](https://www.nhatot.com/) क्लासिफ़ाइड साइट [Chợ Tốt](https://www.chotot.com/) का प्रॉपर्टी हिस्सा है। *cho thuê căn hộ* (अपार्टमेंट किराये पर) के साथ इलाक़े का नाम लिखकर सर्च करें।
 
 ![वियतनाम](./images/da-nang.jpg)
 *फ़ोटो: Jpatokal / Wikimedia Commons, CC BY-SA 4.0*
 
 ### मलेशिया
 
-**Mudah.my** पर कमरों के बहुत विज्ञापन हैं। पेनांग और कुआलालंपुर के लिए PropertyGuru और iProperty बड़े पोर्टल हैं, और **Speedhome** सिर्फ़ किराये का प्लेटफ़ॉर्म है।
+[**Mudah.my**](https://www.mudah.my/) पर कमरों के बहुत विज्ञापन हैं। पेनांग और कुआलालंपुर के लिए [PropertyGuru](https://www.propertyguru.com.my/) और [iProperty](https://www.iproperty.com.my/) बड़े पोर्टल हैं, और [**Speedhome**](https://speedhome.com/) सिर्फ़ किराये का प्लेटफ़ॉर्म है।
 
 ![मलेशिया](./images/penang.jpg)
 *फ़ोटो: C.W. Tan / Wikimedia Commons, CC0*
 
 ### फ़िलिपींस
 
-**Rentpad** सिर्फ़ किराये के लिए है, और *bedspace* का मतलब साझा कमरे में सिर्फ़ एक बिस्तर किराये पर लेना है। Lamudi और Dot Property पूरे देश में बिक्री और किराया दोनों दिखाते हैं।
+[**Rentpad**](https://rentpad.com.ph/) सिर्फ़ किराये के लिए है, और *bedspace* का मतलब साझा कमरे में सिर्फ़ एक बिस्तर किराये पर लेना है। [Lamudi](https://www.lamudi.com.ph/) और [Dot Property](https://www.dotproperty.com.ph/) पूरे देश में बिक्री और किराया दोनों दिखाते हैं।
 
 ## पूर्वी एशिया
 
@@ -86,14 +86,14 @@ tags: ["एशिया", "विदेश में किराया", "र�
 
 ### जापान
 
-SUUMO, LIFULL HOME’S और at home जापानी में हैं। **Real Estate Japan** पर अंग्रेज़ी में घर मिलते हैं। कम समय के लिए *マンスリーマンション* (फ़र्निश्ड मासिक अपार्टमेंट) सर्च करें।
+[SUUMO](https://suumo.jp/), [LIFULL HOME’S](https://www.homes.co.jp/) और [at home](https://www.athome.co.jp/) जापानी में हैं। [**Real Estate Japan**](https://realestate.co.jp/en/) पर अंग्रेज़ी में घर मिलते हैं। कम समय के लिए *マンスリーマンション* (फ़र्निश्ड मासिक अपार्टमेंट) सर्च करें।
 
 ![जापान](./images/tokyo.jpg)
 *फ़ोटो: Real Estate Japan / Wikimedia Commons, CC BY 2.0*
 
 ### दक्षिण कोरिया
 
-कोरिया में *월세* यानी डिपॉज़िट के साथ मासिक किराया, और *전세* यानी एक बड़ी डिपॉज़िट, मासिक किराया नहीं। स्टूडियो के लिए Zigbang और Dabang ऐप सबसे ज़्यादा इस्तेमाल होते हैं।
+कोरिया में *월세* यानी डिपॉज़िट के साथ मासिक किराया, और *전세* यानी एक बड़ी डिपॉज़िट, मासिक किराया नहीं। स्टूडियो के लिए [Zigbang](https://www.zigbang.com/) और [Dabang](https://www.dabangapp.com/) ऐप सबसे ज़्यादा इस्तेमाल होते हैं।
 
 ## दक्षिण एशिया
 

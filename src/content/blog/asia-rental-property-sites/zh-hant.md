@@ -19,14 +19,14 @@ tags: ["亞洲", "海外租屋", "旅居", "退休移居"]
 
 | 地點 | 國家 | 先看這些網站 |
 |---|---|---|
-| Bali (Ubud · Canggu · Sanur) | 印尼 | Travelio · Bali Home Immo · Rumah123 |
-| Chiang Mai | 泰國 | Renthub · Livinginsider · DDproperty |
-| Hua Hin · Pattaya | 泰國 | DDproperty · FazWaz · Hipflat |
-| Da Nang · Hoi An | 越南 | Batdongsan · Nhà Tốt |
-| Penang · Kuala Lumpur | 馬來西亞 | PropertyGuru · iProperty · Mudah.my |
-| Cebu · Dumaguete | 菲律賓 | Lamudi · Dot Property · Rentpad |
-| Siem Reap · Phnom Penh | 柬埔寨 | Realestate.com.kh · Khmer24 |
-| Colombo · Galle | 斯里蘭卡 | ikman.lk · LankaPropertyWeb |
+| Bali (Ubud · Canggu · Sanur) | 印尼 | [Travelio](https://www.travelio.com/) · [Bali Home Immo](https://www.balihomeimmo.com/) · [Rumah123](https://www.rumah123.com/) |
+| Chiang Mai | 泰國 | [Renthub](https://www.renthub.in.th/) · [Livinginsider](https://www.livinginsider.com/) · [DDproperty](https://www.ddproperty.com/) |
+| Hua Hin · Pattaya | 泰國 | [DDproperty](https://www.ddproperty.com/) · [FazWaz](https://www.fazwaz.com/) · [Hipflat](https://www.hipflat.co.th/) |
+| Da Nang · Hoi An | 越南 | [Batdongsan.com.vn](https://batdongsan.com.vn/) · [Nhà Tốt](https://www.nhatot.com/) · [Mogi](https://mogi.vn/) |
+| Penang · Kuala Lumpur | 馬來西亞 | [PropertyGuru](https://www.propertyguru.com.my/) · [iProperty](https://www.iproperty.com.my/) · [Mudah.my](https://www.mudah.my/) |
+| Cebu · Dumaguete | 菲律賓 | [Lamudi](https://www.lamudi.com.ph/) · [Dot Property](https://www.dotproperty.com.ph/) · [Rentpad](https://rentpad.com.ph/) |
+| Siem Reap · Phnom Penh | 柬埔寨 | [Realestate.com.kh](https://www.realestate.com.kh/) · [Khmer24](https://www.khmer24.com/) |
+| Colombo · Galle | 斯里蘭卡 | [ikman.lk](https://ikman.lk/) · [LankaPropertyWeb](https://www.lankapropertyweb.com/) |
 
 ## 東南亞
 
@@ -34,7 +34,7 @@ tags: ["亞洲", "海外租屋", "旅居", "退休移居"]
 |---|---|---|
 | **印尼** | [Rumah123](https://www.rumah123.com/) · [99.co Indonesia](https://www.99.co/id) · [Travelio](https://www.travelio.com/) · [Mamikos](https://mamikos.com/) · [Bali Home Immo](https://www.balihomeimmo.com/) | `sewa bulanan` · `kos` · `sewa villa` |
 | **泰國** | [DDproperty](https://www.ddproperty.com/) · [Hipflat](https://www.hipflat.co.th/) · [Livinginsider](https://www.livinginsider.com/) · [Renthub](https://www.renthub.in.th/) · [FazWaz](https://www.fazwaz.com/) · [Dot Property](https://www.dotproperty.co.th/) | `คอนโดให้เช่า` · `รายเดือน` |
-| **越南** | [Batdongsan.com.vn](https://batdongsan.com.vn/) · [Nhà Tốt](https://www.nhatot.com/) · [Alonhadat](https://alonhadat.com.vn/) | `cho thuê căn hộ` · `theo tháng` |
+| **越南** | [Batdongsan.com.vn](https://batdongsan.com.vn/) · [Nhà Tốt](https://www.nhatot.com/) · [Mogi](https://mogi.vn/) · [Homedy](https://homedy.com/) · [Rever](https://www.rever.vn/) · [Dot Property](https://www.dotproperty.com.vn/) · [Muaban.net](https://muaban.net/) · [Alonhadat](https://alonhadat.com.vn/) | `cho thuê căn hộ` · `theo tháng` |
 | **馬來西亞** | [PropertyGuru](https://www.propertyguru.com.my/) · [iProperty](https://www.iproperty.com.my/) · [Mudah.my](https://www.mudah.my/) · [EdgeProp](https://www.edgeprop.my/) · [Speedhome](https://speedhome.com/) | `rumah sewa` · `bilik sewa` |
 | **新加坡** | [PropertyGuru](https://www.propertyguru.com.sg/) · [99.co](https://www.99.co/) · [SRX](https://www.srx.com.sg/) · [EdgeProp](https://www.edgeprop.sg/) · [HDB](https://www.hdb.gov.sg/) | `room rental` · `HDB rental` |
 | **菲律賓** | [Lamudi](https://www.lamudi.com.ph/) · [Dot Property](https://www.dotproperty.com.ph/) · [Rentpad](https://rentpad.com.ph/) · [Carousell](https://www.carousell.ph/) | `condo for rent` · `bedspace` |
@@ -43,35 +43,35 @@ tags: ["亞洲", "海外租屋", "旅居", "退休移居"]
 
 ### 印尼
 
-**Travelio** 主打月租公寓和別墅，**Mamikos** 專找 *kos*（類似分租套房，長住很常見），**Bali Home Immo** 以峇里島的別墅和土地為主。Rumah123 和 99.co 則涵蓋印尼全國。
+[**Travelio**](https://www.travelio.com/) 主打月租公寓和別墅，[**Mamikos**](https://mamikos.com/) 專找 *kos*（類似分租套房，長住很常見），[**Bali Home Immo**](https://www.balihomeimmo.com/) 以峇里島的別墅和土地為主。[Rumah123](https://www.rumah123.com/) 和 [99.co](https://www.99.co/id) 則涵蓋印尼全國。
 
 ![印尼](./images/bali-ubud-houses.jpg)
 *照片: Jakub Hałun / Wikimedia Commons, CC BY-SA 4.0*
 
 ### 泰國
 
-**Renthub** 有很多按月出租的公寓和宿舍型大樓，**Livinginsider** 是公寓出租貼文很活躍的看板。FazWaz 和 Hipflat 有英文頁面，找清邁、華欣、芭達雅都方便。
+[**Renthub**](https://www.renthub.in.th/) 有很多按月出租的公寓和宿舍型大樓，[**Livinginsider**](https://www.livinginsider.com/) 是公寓出租貼文很活躍的看板。[FazWaz](https://www.fazwaz.com/) 和 [Hipflat](https://www.hipflat.co.th/) 有英文頁面，找清邁、華欣、芭達雅都方便。
 
 ![泰國](./images/chiang-mai.jpg)
 *照片: Jakub Hałun / Wikimedia Commons, CC BY-SA 4.0*
 
 ### 越南
 
-物件大多是越南文。**Nhà Tốt** 是二手交易網站 Chợ Tốt 的房地產區。用 *cho thuê căn hộ*（公寓出租）加上區名來搜尋。
+物件大多是越南文。[**Nhà Tốt**](https://www.nhatot.com/) 是二手交易網站 [Chợ Tốt](https://www.chotot.com/) 的房地產區。用 *cho thuê căn hộ*（公寓出租）加上區名來搜尋。
 
 ![越南](./images/da-nang.jpg)
 *照片: Jpatokal / Wikimedia Commons, CC BY-SA 4.0*
 
 ### 馬來西亞
 
-**Mudah.my** 是分租房間很多的分類廣告網站。檳城和吉隆坡則以 PropertyGuru、iProperty 為主，**Speedhome** 是專做租屋的平台。
+[**Mudah.my**](https://www.mudah.my/) 是分租房間很多的分類廣告網站。檳城和吉隆坡則以 [PropertyGuru](https://www.propertyguru.com.my/)、[iProperty](https://www.iproperty.com.my/) 為主，[**Speedhome**](https://speedhome.com/) 是專做租屋的平台。
 
 ![馬來西亞](./images/penang.jpg)
 *照片: C.W. Tan / Wikimedia Commons, CC0*
 
 ### 菲律賓
 
-**Rentpad** 只做租屋，*bedspace* 是在共用房間裡只租一張床。Lamudi 和 Dot Property 則涵蓋全國的買賣與出租。
+[**Rentpad**](https://rentpad.com.ph/) 只做租屋，*bedspace* 是在共用房間裡只租一張床。[Lamudi](https://www.lamudi.com.ph/) 和 [Dot Property](https://www.dotproperty.com.ph/) 則涵蓋全國的買賣與出租。
 
 ## 東亞
 
@@ -86,14 +86,14 @@ tags: ["亞洲", "海外租屋", "旅居", "退休移居"]
 
 ### 日本
 
-SUUMO、LIFULL HOME’S、at home 都是日文網站，**Real Estate Japan** 可以用英文找。短住的話，搜尋 *マンスリーマンション*（附家具的月租公寓）。
+[SUUMO](https://suumo.jp/)、[LIFULL HOME’S](https://www.homes.co.jp/)、[at home](https://www.athome.co.jp/) 都是日文網站，[**Real Estate Japan**](https://realestate.co.jp/en/) 可以用英文找。短住的話，搜尋 *マンスリーマンション*（附家具的月租公寓）。
 
 ![日本](./images/tokyo.jpg)
 *照片: Real Estate Japan / Wikimedia Commons, CC BY 2.0*
 
 ### 南韓
 
-韓國有 *월세*（押金＋每月房租）和 *전세*（只付一大筆押金、不用月租）兩種。套房（*원룸*）最常用 Zigbang（직방）和 Dabang（다방）這兩個 App。
+韓國有 *월세*（押金＋每月房租）和 *전세*（只付一大筆押金、不用月租）兩種。套房（*원룸*）最常用 [Zigbang](https://www.zigbang.com/)（[직방](https://www.zigbang.com/)）和 [Dabang](https://www.dabangapp.com/)（[다방](https://www.dabangapp.com/)）這兩個 App。
 
 ## 南亞
 

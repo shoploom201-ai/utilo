@@ -19,14 +19,14 @@ tags: ["아시아", "해외 월세", "한 달 살기", "은퇴 이민"]
 
 | 지역 | 나라 | 먼저 볼 사이트 |
 |---|---|---|
-| Bali (Ubud · Canggu · Sanur) | 인도네시아 | Travelio · Bali Home Immo · Rumah123 |
-| Chiang Mai | 태국 | Renthub · Livinginsider · DDproperty |
-| Hua Hin · Pattaya | 태국 | DDproperty · FazWaz · Hipflat |
-| Da Nang · Hoi An | 베트남 | Batdongsan · Nhà Tốt |
-| Penang · Kuala Lumpur | 말레이시아 | PropertyGuru · iProperty · Mudah.my |
-| Cebu · Dumaguete | 필리핀 | Lamudi · Dot Property · Rentpad |
-| Siem Reap · Phnom Penh | 캄보디아 | Realestate.com.kh · Khmer24 |
-| Colombo · Galle | 스리랑카 | ikman.lk · LankaPropertyWeb |
+| Bali (Ubud · Canggu · Sanur) | 인도네시아 | [Travelio](https://www.travelio.com/) · [Bali Home Immo](https://www.balihomeimmo.com/) · [Rumah123](https://www.rumah123.com/) |
+| Chiang Mai | 태국 | [Renthub](https://www.renthub.in.th/) · [Livinginsider](https://www.livinginsider.com/) · [DDproperty](https://www.ddproperty.com/) |
+| Hua Hin · Pattaya | 태국 | [DDproperty](https://www.ddproperty.com/) · [FazWaz](https://www.fazwaz.com/) · [Hipflat](https://www.hipflat.co.th/) |
+| Da Nang · Hoi An | 베트남 | [Batdongsan.com.vn](https://batdongsan.com.vn/) · [Nhà Tốt](https://www.nhatot.com/) · [Mogi](https://mogi.vn/) |
+| Penang · Kuala Lumpur | 말레이시아 | [PropertyGuru](https://www.propertyguru.com.my/) · [iProperty](https://www.iproperty.com.my/) · [Mudah.my](https://www.mudah.my/) |
+| Cebu · Dumaguete | 필리핀 | [Lamudi](https://www.lamudi.com.ph/) · [Dot Property](https://www.dotproperty.com.ph/) · [Rentpad](https://rentpad.com.ph/) |
+| Siem Reap · Phnom Penh | 캄보디아 | [Realestate.com.kh](https://www.realestate.com.kh/) · [Khmer24](https://www.khmer24.com/) |
+| Colombo · Galle | 스리랑카 | [ikman.lk](https://ikman.lk/) · [LankaPropertyWeb](https://www.lankapropertyweb.com/) |
 
 ## 동남아시아
 
@@ -34,7 +34,7 @@ tags: ["아시아", "해외 월세", "한 달 살기", "은퇴 이민"]
 |---|---|---|
 | **인도네시아** | [Rumah123](https://www.rumah123.com/) · [99.co Indonesia](https://www.99.co/id) · [Travelio](https://www.travelio.com/) · [Mamikos](https://mamikos.com/) · [Bali Home Immo](https://www.balihomeimmo.com/) | `sewa bulanan` · `kos` · `sewa villa` |
 | **태국** | [DDproperty](https://www.ddproperty.com/) · [Hipflat](https://www.hipflat.co.th/) · [Livinginsider](https://www.livinginsider.com/) · [Renthub](https://www.renthub.in.th/) · [FazWaz](https://www.fazwaz.com/) · [Dot Property](https://www.dotproperty.co.th/) | `คอนโดให้เช่า` · `รายเดือน` |
-| **베트남** | [Batdongsan.com.vn](https://batdongsan.com.vn/) · [Nhà Tốt](https://www.nhatot.com/) · [Alonhadat](https://alonhadat.com.vn/) | `cho thuê căn hộ` · `theo tháng` |
+| **베트남** | [Batdongsan.com.vn](https://batdongsan.com.vn/) · [Nhà Tốt](https://www.nhatot.com/) · [Mogi](https://mogi.vn/) · [Homedy](https://homedy.com/) · [Rever](https://www.rever.vn/) · [Dot Property](https://www.dotproperty.com.vn/) · [Muaban.net](https://muaban.net/) · [Alonhadat](https://alonhadat.com.vn/) | `cho thuê căn hộ` · `theo tháng` |
 | **말레이시아** | [PropertyGuru](https://www.propertyguru.com.my/) · [iProperty](https://www.iproperty.com.my/) · [Mudah.my](https://www.mudah.my/) · [EdgeProp](https://www.edgeprop.my/) · [Speedhome](https://speedhome.com/) | `rumah sewa` · `bilik sewa` |
 | **싱가포르** | [PropertyGuru](https://www.propertyguru.com.sg/) · [99.co](https://www.99.co/) · [SRX](https://www.srx.com.sg/) · [EdgeProp](https://www.edgeprop.sg/) · [HDB](https://www.hdb.gov.sg/) | `room rental` · `HDB rental` |
 | **필리핀** | [Lamudi](https://www.lamudi.com.ph/) · [Dot Property](https://www.dotproperty.com.ph/) · [Rentpad](https://rentpad.com.ph/) · [Carousell](https://www.carousell.ph/) | `condo for rent` · `bedspace` |
@@ -43,35 +43,35 @@ tags: ["아시아", "해외 월세", "한 달 살기", "은퇴 이민"]
 
 ### 인도네시아
 
-**Travelio**는 월 단위 아파트·빌라, **Mamikos**는 *kos*(하숙형 방, 장기 체류에 흔함), **Bali Home Immo**는 발리 빌라와 땅 매물이 중심이에요. Rumah123과 99.co는 인도네시아 전체를 다룹니다.
+[**Travelio**](https://www.travelio.com/)는 월 단위 아파트·빌라, [**Mamikos**](https://mamikos.com/)는 *kos*(하숙형 방, 장기 체류에 흔함), [**Bali Home Immo**](https://www.balihomeimmo.com/)는 발리 빌라와 땅 매물이 중심이에요. [Rumah123](https://www.rumah123.com/)과 [99.co](https://www.99.co/id)는 인도네시아 전체를 다룹니다.
 
 ![인도네시아](./images/bali-ubud-houses.jpg)
 *사진: Jakub Hałun / Wikimedia Commons, CC BY-SA 4.0*
 
 ### 태국
 
-**Renthub**은 월세로 내놓는 아파트·기숙사형 건물이 많고, **Livinginsider**는 콘도 임대 글이 활발한 게시판이에요. FazWaz와 Hipflat은 영어 화면이 있어 치앙마이·후아힌·파타야를 찾을 때 편해요.
+[**Renthub**](https://www.renthub.in.th/)은 월세로 내놓는 아파트·기숙사형 건물이 많고, [**Livinginsider**](https://www.livinginsider.com/)는 콘도 임대 글이 활발한 게시판이에요. [FazWaz](https://www.fazwaz.com/)와 [Hipflat](https://www.hipflat.co.th/)은 영어 화면이 있어 치앙마이·후아힌·파타야를 찾을 때 편해요.
 
 ![태국](./images/chiang-mai.jpg)
 *사진: Jakub Hałun / Wikimedia Commons, CC BY-SA 4.0*
 
 ### 베트남
 
-대부분 베트남어로 올라와요. **Nhà Tốt**은 중고 거래 사이트 Chợ Tốt의 부동산 코너예요. *cho thuê căn hộ*(아파트 임대)에 구 이름을 붙여 검색하세요.
+대부분 베트남어로 올라와요. [**Nhà Tốt**](https://www.nhatot.com/)은 중고 거래 사이트 [Chợ Tốt](https://www.chotot.com/)의 부동산 코너예요. *cho thuê căn hộ*(아파트 임대)에 구 이름을 붙여 검색하세요.
 
 ![베트남](./images/da-nang.jpg)
 *사진: Jpatokal / Wikimedia Commons, CC BY-SA 4.0*
 
 ### 말레이시아
 
-**Mudah.my**는 방 매물이 많은 생활 정보 사이트예요. 페낭·쿠알라룸푸르는 PropertyGuru와 iProperty가 대표적이고, **Speedhome**은 임대 전용 플랫폼이에요.
+[**Mudah.my**](https://www.mudah.my/)는 방 매물이 많은 생활 정보 사이트예요. 페낭·쿠알라룸푸르는 [PropertyGuru](https://www.propertyguru.com.my/)와 [iProperty](https://www.iproperty.com.my/)가 대표적이고, [**Speedhome**](https://speedhome.com/)은 임대 전용 플랫폼이에요.
 
 ![말레이시아](./images/penang.jpg)
 *사진: C.W. Tan / Wikimedia Commons, CC0*
 
 ### 필리핀
 
-**Rentpad**는 임대 전용이고, *bedspace*는 여럿이 쓰는 방에서 침대 하나만 빌리는 형태예요. Lamudi와 Dot Property는 매매와 임대를 전국 단위로 다뤄요.
+[**Rentpad**](https://rentpad.com.ph/)는 임대 전용이고, *bedspace*는 여럿이 쓰는 방에서 침대 하나만 빌리는 형태예요. [Lamudi](https://www.lamudi.com.ph/)와 [Dot Property](https://www.dotproperty.com.ph/)는 매매와 임대를 전국 단위로 다뤄요.
 
 ## 동아시아
 
@@ -86,14 +86,14 @@ tags: ["아시아", "해외 월세", "한 달 살기", "은퇴 이민"]
 
 ### 일본
 
-SUUMO, LIFULL HOME’S, at home은 일본어 사이트예요. **Real Estate Japan**은 영어로 볼 수 있어요. 짧게 머물 거라면 *マンスリーマンション*(가구 딸린 월 단위 집)을 검색하세요.
+[SUUMO](https://suumo.jp/), [LIFULL HOME’S](https://www.homes.co.jp/), [at home](https://www.athome.co.jp/)은 일본어 사이트예요. [**Real Estate Japan**](https://realestate.co.jp/en/)은 영어로 볼 수 있어요. 짧게 머물 거라면 *マンスリーマンション*(가구 딸린 월 단위 집)을 검색하세요.
 
 ![일본](./images/tokyo.jpg)
 *사진: Real Estate Japan / Wikimedia Commons, CC BY 2.0*
 
 ### 한국
 
-한국은 *월세*(보증금 + 매달 집세)와 *전세*(큰 보증금만 내고 월세 없음)가 있어요. 원룸은 직방·다방 앱이 가장 많이 쓰입니다.
+한국은 *월세*(보증금 + 매달 집세)와 *전세*(큰 보증금만 내고 월세 없음)가 있어요. 원룸은 [직방](https://www.zigbang.com/)·[다방](https://www.dabangapp.com/) 앱이 가장 많이 쓰입니다.
 
 ## 남아시아
 
