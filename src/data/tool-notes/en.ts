@@ -146,6 +146,42 @@ const en: ToolNotes = {
         'Starting with a task that is too vague. Decide before you press Start what you will finish in this session.',
       ],
     },
+    mortgage: {
+      how: [
+        'Principal and interest use the standard amortization formula: payment = loan × r / (1 − (1 + r)^−n), where r is the yearly rate divided by 12 and n is the number of months. Early payments are mostly interest; the share going to principal grows every month.',
+        'Property tax is the yearly rate times the home price, divided by 12. Insurance is the yearly premium divided by 12. PMI is added only when the down payment is under 20%, and it stops in the month the balance falls to 78% of the price, the point where US lenders must cancel it automatically.',
+      ],
+      example: 'A $400,000 home with 20% down ($80,000) at 6.5% for 30 years: principal and interest come to $2,022.62 a month, plus $366.67 property tax (1.1%) and $150 insurance, for $2,539.28 in total. Over 30 years you pay about $408,142 in interest. With 10% down the same home costs $2,972.11 a month at first, including $180 of PMI that lasts about 9 years and adds roughly $19,620 in all.',
+      mistakes: [
+        'Comparing loans by the rate alone. A 15-year loan on the same $320,000 costs $2,787.54 a month but only about $181,758 in interest, less than half the 30-year total.',
+        'Leaving out property tax and insurance. In the example they add over $500 a month, about 20% of the payment.',
+        'Assuming PMI lasts for the whole loan. It ends automatically at 78% of the original price, and you can usually ask the lender to cancel it at 80%.',
+      ],
+    },
+    'debt-payoff': {
+      how: [
+        'Each month, interest is added to every balance (APR ÷ 12), then every debt gets its minimum payment. Whatever is left of your monthly budget goes to one target debt: the highest APR first for the avalanche method, the smallest balance first for the snowball method.',
+        'When a debt is paid off, its minimum payment is not freed up for spending: your budget stays the same, so that money rolls into the next target. This roll-over is what makes both methods much faster than paying minimums.',
+      ],
+      example: 'Three debts: $3,500 at 28.99% (minimum $90), $900 at 21.99% ($30) and $8,000 at 12.5% ($160), with a $600 monthly budget. Both methods clear everything in 25 months. The avalanche costs $2,052.87 in interest and the snowball $2,109.47, about $57 more, but the snowball pays off the $900 card in month 3 instead of month 12. Paying only the $280 of minimums would take 77 months and about $8,956 in interest.',
+      mistakes: [
+        'Entering a budget equal to the minimums and expecting a plan. With no extra money there is nothing to roll over, and high-APR cards can take years.',
+        'Adding new purchases to a card you are paying down. The plan assumes the balances only go down.',
+        'Picking a method by the math alone. The gap is often small; the one you will actually stick with is the better plan.',
+      ],
+    },
+    'saas-cost': {
+      how: [
+        'Each subscription is entered at its monthly list price, per user or as a flat fee. If it is billed yearly, the annual discount is taken off before converting it to a monthly cost. The total is then multiplied by 12 and divided by your team size for a cost per person.',
+        'Two kinds of savings are shown separately: cancelling tools you mark as “not needed”, and switching the tools you keep from monthly to annual billing.',
+      ],
+      example: 'A 10-person team pays $15 per user monthly for a design tool (20% off if paid yearly), $8.75 per user yearly for chat and $99 a month for a CRM nobody uses. That is $336.50 a month, $4,038 a year, or $403.80 per person. Cancelling the CRM saves $1,188 a year and switching the design tool to annual billing saves another $360, bringing the bill down to $2,490.',
+      mistakes: [
+        'Counting seats for people who have left. Per-user tools keep charging until the seat is removed, not when the person leaves.',
+        'Switching to annual billing for a tool you are still trialling. The discount only pays off if you keep it for the full year.',
+        'Forgetting free tiers that turned paid, and tools on personal cards that are expensed later.',
+      ],
+    },
   },
 };
 
