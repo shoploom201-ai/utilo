@@ -7,6 +7,7 @@ import LoanCalculator from '../../widgets/LoanCalculator.astro';
 import CompoundInterest from '../../widgets/CompoundInterest.astro';
 import ImageCompressor from '../../widgets/ImageCompressor.astro';
 import ImageToPdf from '../../widgets/ImageToPdf.astro';
+import QrCode from '../../widgets/QrCode.astro';
 import RadioPlayer from '../../widgets/RadioPlayer.astro';
 import FocusTimer from '../../widgets/FocusTimer.astro';
 import TypingPractice from '../../widgets/TypingPractice.astro';
@@ -84,6 +85,7 @@ const widgets = {
   'compound-interest-calculator': CompoundInterest,
   'image-compressor': ImageCompressor,
   'image-to-pdf': ImageToPdf,
+  'qr-code': QrCode,
 } satisfies Record<ToolId, unknown>;
 
 let title: string;

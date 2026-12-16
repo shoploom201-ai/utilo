@@ -23,6 +23,7 @@ export const tools = [
   { id: 'compound-interest-calculator', category: 'finance' },
   { id: 'image-compressor', category: 'image' },
   { id: 'image-to-pdf', category: 'image' },
+  { id: 'qr-code', category: 'image' },
   { id: 'car-diagnosis', category: 'car' },
   { id: 'phrasebook', category: 'travel' },
   { id: 'transit-cards', category: 'travel' },

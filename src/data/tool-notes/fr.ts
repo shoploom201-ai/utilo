@@ -4,6 +4,11 @@ import type { ToolNotes } from './types';
 const fr: ToolNotes = {
   labels: { how: 'Comment ça marche', example: 'Exemple chiffré', mistakes: 'Erreurs fréquentes' },
   notes: {
+    'qr-code': {
+      how: ["Le texte est converti en octets (UTF-8, donc les accents, le coréen, le japonais et les emojis fonctionnent) puis placé dans une grille carrée, avec des données supplémentaires de correction d’erreurs. La plus petite grille possible est utilisée : plus le contenu est long, plus le code est dense.", "Pour le Wi-Fi, l’outil écrit le format courant WIFI:T:…;S:…;P:…;;. Dans un nom ou un mot de passe, l’antislash, le point-virgule, la virgule, les guillemets doubles et les deux-points sont précédés d’un antislash. Une fiche contact est écrite en texte vCard 3.0."],
+      example: "« https://example.com » (19 caractères) au niveau M tient dans une grille de 25 × 25. Avec une bordure blanche de 4 modules et une cible de 512 px, chaque module fait 15 px : le PNG mesure (25 + 8) × 15 = 495 px de large. Au niveau H, la grille passe à 29 × 29 et l’image à 481 px. Un code Wi-Fi pour le réseau Home avec le mot de passe abc123 contient le texte WIFI:T:WPA;S:Home;P:abc123;;",
+      mistakes: ["Imprimer le code très petit, ou clair sur fond clair. Testez-le à la distance où il sera lu.", "Rogner la bordure blanche. Cette marge vide fait partie de ce dont les lecteurs ont besoin.", "Y mettre un lien que vous pourriez supprimer ou modifier. Le code contient le texte tel quel et ne peut pas être modifié ensuite : il faut en créer un nouveau."],
+    },
     'spin-wheel': {
       how: ["Le gagnant est tiré avant que la roue ne bouge. On additionne tous les poids, on tire un nombre aléatoire sécurisé entre 0 et ce total, et le choix dans lequel il tombe gagne.", "La roue fait ensuite cinq à sept tours et ralentit pour s’arrêter bien à l’intérieur de la case gagnante, jamais sur un bord, pour que la flèche ne soit jamais ambiguë."],
       example: "Avec « Pizza *3, Crêpes, Sushi, Raclette », les poids font 3 + 1 + 1 + 1 = 6 : Pizza gagne 3/6 = 50 % du temps, et chacun des autres 1/6, environ 16,7 %.",

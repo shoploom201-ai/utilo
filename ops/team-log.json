@@ -1,0 +1,50 @@
+[
+  {
+    "date": "2026-12-16",
+    "team": "util",
+    "kind": "tool",
+    "id": "qr-code",
+    "title": "QR코드 만들기",
+    "summary": "링크·텍스트, 와이파이 접속 정보, 연락처를 QR코드로 만들어 PNG·SVG로 저장하는 도구. 오류 복원 수준·크기·색 선택, 브라우저 안에서만 동작.",
+    "urls": {
+      "ko": "https://kitwise.uk/ko/qr코드-만들기/",
+      "en": "https://kitwise.uk/en/qr-code-generator/",
+      "ja": "https://kitwise.uk/ja/qrコード作成/",
+      "es": "https://kitwise.uk/es/generador-de-codigos-qr/",
+      "de": "https://kitwise.uk/de/qr-code-erstellen/",
+      "fr": "https://kitwise.uk/fr/generateur-qr-code/",
+      "zh-hant": "https://kitwise.uk/zh-hant/qr-code產生器/",
+      "hi": "https://kitwise.uk/hi/qr-कोड-जनरेटर/"
+    },
+    "rejected": [
+      {
+        "idea": "이미지 형식 변환기(JPG↔PNG↔WebP)",
+        "reason": "기존 '이미지 압축·변환' 도구(image-compressor)가 이미 형식 변환을 함 — 검색 의도 중복"
+      },
+      {
+        "idea": "글자수·단어 수 세기 확장",
+        "reason": "char-count 와 동일"
+      },
+      {
+        "idea": "비밀번호 생성기",
+        "reason": "중복은 없으나 기존 카테고리에 맞지 않아 보류 (다음 후보)"
+      },
+      {
+        "idea": "날짜·D-day 계산기",
+        "reason": "중복은 없으나 이번엔 image 카테고리를 늘리는 쪽을 우선해 보류 (다음 후보)"
+      }
+    ],
+    "factCheck": {
+      "claims": 13,
+      "verified": 9,
+      "removed": 2,
+      "note": "jsQR 디코더로 되읽기 5건 통과(URL, 한·일 UTF-8 글, 와이파이 특수문자 escape, vCard, 1200자). 손계산: HELLO M=21칸, example.com M=25칸·512px→15px×33=495px, H=29칸·481px, 와이파이 문자열 WIFI:T:WPA;S:Home;P:abc123;;. 헤드리스 브라우저에서 입력→결과·PNG/SVG 저장·360px 가로 넘침 없음 확인. 라이브러리 기본이 1바이트라 한글이 깨지는 버그를 찾아 UTF-8로 수정. 오류복원 %·최대 용량 숫자는 공식 출처(qrcode.com)에 접속하지 못해 문구에서 뺌. 일반 상식 2건(빈 여백 필요, 반전색 일부 스캐너 미지원)은 단정하지 않는 표현으로 유지."
+    },
+    "sources": [
+      "https://github.com/zxing/zxing/wiki/Barcode-Contents",
+      "https://www.npmjs.com/package/qrcode-generator (MIT, 2.0.4)"
+    ],
+    "status": "published",
+    "blockedReason": ""
+  }
+]

@@ -4,6 +4,11 @@ import type { ToolNotes } from './types';
 const es: ToolNotes = {
   labels: { how: 'Cómo funciona', example: 'Ejemplo práctico', mistakes: 'Errores frecuentes' },
   notes: {
+    'qr-code': {
+      how: ["El texto se convierte en bytes (UTF-8, así que funcionan tildes, ñ, coreano, japonés y emojis) y se coloca en una cuadrícula cuadrada, a la que se añaden datos extra de corrección de errores. Se usa la cuadrícula más pequeña en la que cabe, así que cuanto más contenido, más denso es el código.", "Para el WiFi se escribe el formato habitual WIFI:T:…;S:…;P:…;;. La barra invertida, el punto y coma, la coma, las comillas dobles y los dos puntos dentro del nombre o la contraseña llevan una barra invertida delante. La tarjeta de contacto se escribe como texto vCard 3.0."],
+      example: "«https://example.com» (19 caracteres) con nivel M cabe en una cuadrícula de 25 × 25. Con un borde en blanco de 4 cuadros y un objetivo de 512 px, cada cuadro mide 15 px, así que el PNG tiene (25 + 8) × 15 = 495 px de ancho. Con nivel H la cuadrícula pasa a 29 × 29 y la imagen a 481 px. Un código WiFi para la red Home con la contraseña abc123 contiene el texto WIFI:T:WPA;S:Home;P:abc123;;",
+      mistakes: ["Imprimir el código muy pequeño o con un color claro sobre un fondo claro. Pruébalo a la distancia real de lectura.", "Recortar el borde en blanco. Ese margen vacío forma parte de lo que necesitan los lectores.", "Poner un enlace que luego puedes borrar o cambiar. El código guarda el texto tal cual, así que no se puede editar después; hay que crear uno nuevo."],
+    },
     'spin-wheel': {
       how: ["El ganador se elige antes de que la ruleta se mueva. Se suman todos los pesos, se toma un número aleatorio seguro entre 0 y ese total, y gana la opción donde cae.", "Luego la ruleta da de cinco a siete vueltas y frena hasta parar dentro de la casilla ganadora, lejos del borde, para que la flecha nunca quede en duda."],
       example: "Con “Pizza *3, Tacos, Sushi, Paella” los pesos suman 3 + 1 + 1 + 1 = 6, así que Pizza gana 3/6 = 50% de las veces y cada una de las demás 1/6, cerca del 16,7%.",

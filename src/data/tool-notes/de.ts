@@ -4,6 +4,11 @@ import type { ToolNotes } from './types';
 const de: ToolNotes = {
   labels: { how: 'So funktioniert es', example: 'Rechenbeispiel', mistakes: 'Häufige Fehler' },
   notes: {
+    'qr-code': {
+      how: ["Der Text wird in Bytes umgewandelt (UTF-8, daher gehen Umlaute, Koreanisch, Japanisch und Emojis) und in ein quadratisches Raster gesetzt, dazu kommen Daten zur Fehlerkorrektur. Es wird das kleinste passende Raster verwendet – je länger der Inhalt, desto dichter der Code.", "Für WLAN wird das gängige Format WIFI:T:…;S:…;P:…;; geschrieben. Backslash, Semikolon, Komma, doppelte Anführungszeichen und Doppelpunkt in Name oder Passwort bekommen einen Backslash davor. Eine Visitenkarte wird als vCard-3.0-Text geschrieben."],
+      example: "„https://example.com“ (19 Zeichen) passt bei Stufe M in ein Raster von 25 × 25 Feldern. Mit 4 Feldern weißem Rand und 512 px Zielgröße ist jedes Feld 15 px groß, das PNG also (25 + 8) × 15 = 495 px breit. Bei Stufe H wächst das Raster auf 29 × 29 und das Bild auf 481 px. Ein WLAN-Code für das Netz Home mit dem Passwort abc123 enthält den Text WIFI:T:WPA;S:Home;P:abc123;;",
+      mistakes: ["Den Code sehr klein oder hell auf hellem Grund drucken. Teste ihn aus der Entfernung, aus der er gelesen wird.", "Den weißen Rand abschneiden. Dieser leere Rand gehört zu dem, was Scanner brauchen.", "Einen Link einsetzen, den du später löschen oder ändern könntest. Der Code enthält den Text unverändert und lässt sich nicht nachträglich bearbeiten – erstelle dann einen neuen."],
+    },
     'spin-wheel': {
       how: ["Der Gewinner wird bestimmt, bevor sich das Rad bewegt. Alle Gewichte werden addiert, eine sichere Zufallszahl zwischen 0 und dieser Summe gezogen, und der Eintrag, in den sie fällt, gewinnt.", "Das Rad dreht sich dann fünf- bis siebenmal und bremst ab, bis es mitten im Gewinnerfeld steht statt am Rand, damit der Zeiger nie zweideutig ist."],
       example: "Bei „Pizza *3, Döner, Sushi, Pasta“ ergeben die Gewichte 3 + 1 + 1 + 1 = 6. Pizza gewinnt also in 3/6 = 50 % der Fälle, die anderen je in 1/6, etwa 16,7 %.",

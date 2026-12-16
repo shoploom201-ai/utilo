@@ -1,0 +1,230 @@
+---
+// QR 코드 만들기. 계산: src/lib/qrcode.ts (qrcode-generator). 입력한 내용은 서버로 보내지 않습니다.
+import ToolInfo from '../components/ToolInfo.astro';
+import { t, type Locale } from '../i18n';
+
+const { lang } = Astro.props as { lang: Locale };
+const d = t(lang);
+const tool = d.tools['qr-code']!;
+const ui = tool.ui;
+---
+
+<h1>{tool.name}</h1>
+<p class="lead">{tool.short}</p>
+
+<section class="tool card qr" id="qr" data-labels={JSON.stringify(ui)}>
+  <div class="qr-form">
+    <label>
+      {ui.type}
+      <select id="qr-type">
+        <option value="text">{ui.typeText}</option>
+        <option value="wifi">{ui.typeWifi}</option>
+        <option value="contact">{ui.typeContact}</option>
+      </select>
+    </label>
+
+    <div class="qr-panel" data-panel="text">
+      <label>
+        {ui.text}
+        <textarea id="qr-text" rows="3" placeholder={ui.textPh} spellcheck="false" autocomplete="off"></textarea>
+      </label>
+    </div>
+
+    <div class="qr-panel grid-2" data-panel="wifi" hidden>
+      <label>
+        {ui.ssid}
+        <input id="qr-ssid" type="text" autocomplete="off" />
+      </label>
+      <label>
+        {ui.password}
+        <input id="qr-pass" type="text" autocomplete="off" />
+      </label>
+      <label>
+        {ui.security}
+        <select id="qr-sec">
+          <option value="WPA">{ui.secWpa}</option>
+          <option value="WEP">{ui.secWep}</option>
+          <option value="nopass">{ui.secNone}</option>
+        </select>
+      </label>
+      <label class="qr-check">
+        <input id="qr-hidden" type="checkbox" />
+        <span>{ui.hidden}</span>
+      </label>
+    </div>
+
+    <div class="qr-panel grid-2" data-panel="contact" hidden>
+      <label>
+        {ui.name}
+        <input id="qr-name" type="text" autocomplete="off" />
+      </label>
+      <label>
+        {ui.org}
+        <input id="qr-org" type="text" autocomplete="off" />
+      </label>
+      <label>
+        {ui.phone}
+        <input id="qr-phone" type="tel" autocomplete="off" />
+      </label>
+      <label>
+        {ui.email}
+        <input id="qr-email" type="email" autocomplete="off" />
+      </label>
+    </div>
+
+    <div class="grid-2">
+      <label>
+        {ui.ecc}
+        <select id="qr-ecc">
+          <option value="L">{ui.eccL}</option>
+          <option value="M" selected>{ui.eccM}</option>
+          <option value="Q">{ui.eccQ}</option>
+          <option value="H">{ui.eccH}</option>
+        </select>
+      </label>
+      <label>
+        {ui.size}
+        <select id="qr-size">
+          <option value="256">256 px</option>
+          <option value="512" selected>512 px</option>
+          <option value="1024">1024 px</option>
+          <option value="2048">2048 px</option>
+        </select>
+      </label>
+      <label>
+        {ui.fg}
+        <input id="qr-fg" type="color" value="#000000" />
+      </label>
+      <label>
+        {ui.bg}
+        <input id="qr-bg" type="color" value="#ffffff" />
+      </label>
+    </div>
+  </div>
+
+  <div class="qr-out">
+    <div class="qr-stage" id="qr-stage">
+      <canvas id="qr-canvas" width="1" height="1" role="img" aria-label={ui.preview} hidden></canvas>
+      <p class="qr-empty" id="qr-empty">{ui.empty}</p>
+    </div>
+    <p class="note" id="qr-info" aria-live="polite"></p>
+    <p class="note qr-warn" id="qr-warn" role="status" hidden></p>
+    <div class="actions">
+      <button type="button" class="btn" id="qr-png" disabled>{ui.downloadPng}</button>
+      <button type="button" class="btn ghost" id="qr-svg" disabled>{ui.downloadSvg}</button>
+    </div>
+    <p class="note">{ui.scanTest}</p>
+  </div>
+  <p class="privacy-note">{d.common.privacyNote}</p>
+</section>
+
+<ToolInfo lang={lang} howTo={tool.howTo} faq={tool.faq} />
+
+<style>
+  .qr { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 340px); gap: 1.5rem; align-items: start; }
+  .qr-form { display: grid; gap: 1rem; min-width: 0; }
+  .qr-form label { display: grid; gap: .35rem; }
+  .qr-panel[hidden] { display: none; }
+  .qr .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .85rem; }
+  .qr-form textarea { width: 100%; resize: vertical; }
+  .qr-form input[type='color'] { width: 100%; height: 44px; padding: 2px; }
+  .qr-check { display: flex !important; align-items: center; gap: .55rem; align-self: end; min-height: 44px; }
+  .qr-check input { width: 1.2rem; height: 1.2rem; }
+  .qr-out { display: grid; gap: .75rem; min-width: 0; }
+  .qr-stage { display: grid; place-items: center; aspect-ratio: 1; border: 1px dashed var(--border); border-radius: var(--radius-sm); background: var(--surface-2); padding: .75rem; }
+  .qr-stage canvas { width: 100%; height: 100%; object-fit: contain; image-rendering: pixelated; border-radius: 4px; }
+  .qr-stage canvas[hidden] { display: none; }
+  .qr-empty { margin: 0; color: var(--muted); text-align: center; }
+  .qr-warn { color: var(--bad); font-weight: 600; }
+  .qr-warn[hidden] { display: none; }
+  @media (max-width: 760px) {
+    .qr { grid-template-columns: minmax(0, 1fr); }
+    .qr-stage { max-width: 360px; width: 100%; justify-self: center; }
+    .actions .btn { flex: 1; }
+  }
+  @media (max-width: 420px) {
+    .qr .grid-2 { grid-template-columns: minmax(0, 1fr); }
+  }
+</style>
+
+<script>
+  import { makeMatrix, wifiPayload, vcardPayload, toSvg, cellSizeFor, contrast, type Ecc, type WifiSecurity, type Matrix } from '../lib/qrcode';
+
+  const root = document.getElementById('qr')!;
+  const L = JSON.parse(root.dataset.labels ?? '{}') as Record<string, string>;
+  const $ = <T extends HTMLElement>(id: string) => root.querySelector<T>('#' + id)!;
+  const typeEl = $<HTMLSelectElement>('qr-type');
+  const eccEl = $<HTMLSelectElement>('qr-ecc');
+  const sizeEl = $<HTMLSelectElement>('qr-size');
+  const fgEl = $<HTMLInputElement>('qr-fg');
+  const bgEl = $<HTMLInputElement>('qr-bg');
+  const canvas = $<HTMLCanvasElement>('qr-canvas');
+  const emptyEl = $<HTMLElement>('qr-empty');
+  const info = $<HTMLElement>('qr-info');
+  const warn = $<HTMLElement>('qr-warn');
+  const pngBtn = $<HTMLButtonElement>('qr-png');
+  const svgBtn = $<HTMLButtonElement>('qr-svg');
+  const val = (id: string) => $<HTMLInputElement>(id).value.trim();
+  const MARGIN = 4; // 조용한 구역(칸 수). 스캐너가 읽으려면 필요한 여백입니다.
+
+  let matrix: Matrix | null = null;
+
+  function payload(): string {
+    switch (typeEl.value) {
+      case 'wifi':
+        return wifiPayload({ ssid: $<HTMLInputElement>('qr-ssid').value, password: $<HTMLInputElement>('qr-pass').value, security: $<HTMLSelectElement>('qr-sec').value as WifiSecurity, hidden: $<HTMLInputElement>('qr-hidden').checked });
+      case 'contact':
+        return vcardPayload({ name: val('qr-name'), phone: val('qr-phone'), email: val('qr-email'), org: val('qr-org') });
+      default:
+        return $<HTMLTextAreaElement>('qr-text').value.trim();
+    }
+  }
+
+  function render() {
+    root.querySelectorAll<HTMLElement>('[data-panel]').forEach((p) => (p.hidden = p.dataset.panel !== typeEl.value));
+    $<HTMLInputElement>('qr-pass').disabled = typeEl.value === 'wifi' && $<HTMLSelectElement>('qr-sec').value === 'nopass';
+    const text = payload();
+    matrix = text ? makeMatrix(text, eccEl.value as Ecc) : null;
+    const ok = !!matrix;
+    canvas.hidden = !ok;
+    emptyEl.hidden = ok;
+    pngBtn.disabled = svgBtn.disabled = !ok;
+    warn.hidden = true;
+    info.textContent = '';
+    if (!text) { emptyEl.textContent = L.empty; return; }
+    if (!matrix) { emptyEl.textContent = L.tooLong; return; }
+    const n = matrix.length;
+    const cell = cellSizeFor(Number(sizeEl.value), n, MARGIN);
+    const px = (n + MARGIN * 2) * cell;
+    canvas.width = canvas.height = px;
+    const ctx = canvas.getContext('2d')!;
+    ctx.fillStyle = bgEl.value;
+    ctx.fillRect(0, 0, px, px);
+    ctx.fillStyle = fgEl.value;
+    for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) if (matrix[r][c]) ctx.fillRect((c + MARGIN) * cell, (r + MARGIN) * cell, cell, cell);
+    info.textContent = L.info.replace('{n}', `${n}×${n}`).replace('{px}', `${px}×${px}`);
+    const k = contrast(fgEl.value, bgEl.value);
+    if (k.inverted) { warn.textContent = L.inverted; warn.hidden = false; }
+    else if (k.ratio < 3) { warn.textContent = L.lowContrast; warn.hidden = false; }
+  }
+
+  function save(blob: Blob, name: string) {
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = name;
+    document.body.append(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 2000);
+  }
+
+  pngBtn.addEventListener('click', () => canvas.toBlob((b) => b && save(b, 'qrcode.png'), 'image/png'));
+  svgBtn.addEventListener('click', () => {
+    if (!matrix) return;
+    save(new Blob([toSvg(matrix, { margin: MARGIN, fg: fgEl.value, bg: bgEl.value })], { type: 'image/svg+xml' }), 'qrcode.svg');
+  });
+  root.addEventListener('input', render);
+  root.addEventListener('change', render);
+  render();
+</script>

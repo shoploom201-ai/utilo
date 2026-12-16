@@ -4,6 +4,11 @@ import type { ToolNotes } from './types';
 const en: ToolNotes = {
   labels: { how: 'How it works', example: 'Worked example', mistakes: 'Common mistakes' },
   notes: {
+    'qr-code': {
+      how: ["The text is converted to bytes (UTF-8, so accents, Korean, Japanese and emoji work) and placed in a square grid, with extra error-correction data added around it. The smallest grid that fits is used, so longer content gives a denser code.", "For Wi-Fi the tool writes the common WIFI:T:…;S:…;P:…;; text format. The characters backslash, semicolon, comma, double quote and colon inside a name or password are escaped with a backslash. A contact card is written as a vCard 3.0 text."],
+      example: "“https://example.com” (19 characters) at level M fits a 25 × 25 grid. With a 4-square blank border and a 512 px target, each square is 15 px, so the PNG is (25 + 8) × 15 = 495 px wide. At level H the grid grows to 29 × 29 and the image to 481 px. A Wi-Fi code for network Home with password abc123 holds the text WIFI:T:WPA;S:Home;P:abc123;;",
+      mistakes: ["Printing the code very small or with a pale color on a pale background. Scan it from the distance people will use it.", "Cropping the blank border. The empty margin around the code is part of what scanners need.", "Putting a short link that you may later delete or change. A QR code holds the text as it is, so you cannot edit it afterwards; make a new code instead."],
+    },
     'spin-wheel': {
       how: ["The winner is drawn before the wheel moves. All the weights are added up, one secure random number between 0 and that total is picked, and the entry it falls in wins.", "The wheel then turns five to seven times and slows down, stopping well inside the winning slice rather than on an edge, so the pointer is never ambiguous."],
       example: "With “Pizza *3, Burger, Sushi, Tacos” the weights add up to 3 + 1 + 1 + 1 = 6, so Pizza wins 3/6 = 50% of the time and each of the others 1/6, about 16.7%.",

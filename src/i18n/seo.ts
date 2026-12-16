@@ -9,6 +9,7 @@ type ToolSeo = Record<ToolId, { slug: string; title: string }>;
 
 export const toolSeo: Record<Locale, Partial<ToolSeo>> = {
   hi: {
+    'qr-code': { slug: "qr-कोड-जनरेटर", title: "QR कोड जनरेटर – लिंक, वाई-फ़ाई और संपर्क के लिए मुफ़्त QR कोड (PNG और SVG)" },
     'spin-wheel': { slug: "स्पिन-व्हील", title: "स्पिन व्हील (Spin the Wheel) – मुफ़्त रैंडम नाम चुनने वाला पहिया" },
     'char-count': { slug: "शब्द-गिनती", title: "शब्द गिनती (Word Counter) – हिंदी शब्द और अक्षर मुफ़्त गिनें" },
     saju: { slug: "कोरियन-राशिफल-साजू", title: "कोरियन राशिफल 2027 मुफ़्त – जन्म तिथि और समय से साजू भविष्यफल" },
@@ -30,6 +31,7 @@ export const toolSeo: Record<Locale, Partial<ToolSeo>> = {
     tuner: { slug: 'गिटार-ट्यूनर', title: 'गिटार ट्यूनर ऑनलाइन – माइक से गिटार, उकुलेले, वायलिन ट्यून करें' },
   },
   'zh-hant': {
+    'qr-code': { slug: "qr-code產生器", title: "QR Code 產生器｜免費製作網址、WiFi、聯絡人 QR Code（PNG・SVG 下載）" },
     'spin-wheel': { slug: "轉盤", title: "線上轉盤｜免費隨機抽籤輪盤（午餐吃什麼・懲罰・抽獎）" },
     'char-count': { slug: "字數計算", title: "字數計算｜線上中文字數統計（含／不含空白、標點）免費" },
     saju: { slug: "韓國四柱八字算命", title: "韓國四柱八字免費算命 2027｜韓國運勢系統・流年・每月運勢・幸運色方位" },
@@ -52,6 +54,7 @@ export const toolSeo: Record<Locale, Partial<ToolSeo>> = {
     tuner: { slug: '吉他調音器', title: '吉他調音器線上｜用麥克風為吉他・烏克麗麗調音' },
   },
   fr: {
+    'qr-code': { slug: "generateur-qr-code", title: "Générateur de QR code gratuit – QR pour liens, Wi-Fi et contacts (PNG et SVG)" },
     'spin-wheel': { slug: "roue-aleatoire", title: "Roue aléatoire en ligne gratuite – Faites tourner la roue des prénoms" },
     'char-count': { slug: "compteur-de-mots", title: "Compteur de mots et de caractères gratuit en ligne" },
     saju: { slug: "horoscope-coreen-saju", title: "Horoscope coréen 2027 gratuit – Saju par date et heure de naissance" },
@@ -76,6 +79,7 @@ export const toolSeo: Record<Locale, Partial<ToolSeo>> = {
     'saas-cost': { slug: 'calculateur-cout-saas', title: 'Calculateur de coûts SaaS – Abonnements logiciels et IA' },
   },
   de: {
+    'qr-code': { slug: "qr-code-erstellen", title: "QR-Code erstellen – kostenloser QR-Code-Generator für Links, WLAN und Kontakte (PNG & SVG)" },
     'spin-wheel': { slug: "gluecksrad", title: "Glücksrad online kostenlos – Zufallsrad für Namen & Entscheidungen" },
     'char-count': { slug: "zeichen-zaehlen", title: "Zeichen zählen & Wörter zählen – kostenloser Zeichenzähler" },
     saju: { slug: "koreanisches-horoskop-saju", title: "Koreanisches Horoskop 2027 kostenlos – Saju nach Geburtsdatum & Uhrzeit" },
@@ -100,6 +104,7 @@ export const toolSeo: Record<Locale, Partial<ToolSeo>> = {
     'saas-cost': { slug: 'saas-kostenrechner', title: 'SaaS-Kostenrechner – Software- & KI-Abos berechnen und sparen' },
   },
   ko: {
+    'qr-code': { slug: "qr코드-만들기", title: "QR코드 만들기 – 링크·와이파이·연락처 QR 무료 생성 (PNG·SVG 저장)" },
     'spin-wheel': { slug: "돌림판", title: "돌림판 - 무료 룰렛 돌리기 (점심 메뉴·벌칙·추첨)" },
     'char-count': { slug: "글자수-세기", title: "글자수 세기 - 공백 포함·제외, 바이트, 자소서 글자수 세기" },
     saju: { slug: "무료-사주-운세", title: "무료 사주풀이 2027 - 한국 운세 시스템 (신년운세·월별운세·행운의 색·방향)" },
@@ -128,6 +133,7 @@ export const toolSeo: Record<Locale, Partial<ToolSeo>> = {
     'image-to-pdf': { slug: '이미지-pdf-변환', title: '이미지 PDF 변환 - JPG·PNG 사진을 PDF로 합치기 무료' },
   },
   ja: {
+    'qr-code': { slug: "qrコード作成", title: "QRコード作成｜URL・Wi-Fi・連絡先のQRコードを無料で作成（PNG・SVG保存）" },
     'spin-wheel': { slug: "ルーレット", title: "ルーレット作成｜無料で回せる抽選ルーレット（ランチ・罰ゲーム・くじ引き）" },
     'char-count': { slug: "文字数カウント", title: "文字数カウント｜空白・改行を除く文字数、原稿用紙換算も無料" },
     saju: { slug: "韓国四柱推命-無料", title: "韓国の四柱推命（サジュ）無料占い2027｜韓国運勢システム・年運・月運・吉方位" },
@@ -156,6 +162,7 @@ export const toolSeo: Record<Locale, Partial<ToolSeo>> = {
     'image-to-pdf': { slug: '画像pdf変換', title: '画像をPDFに変換｜JPG・PNGを1つのPDFにまとめる（無料）' },
   },
   es: {
+    'qr-code': { slug: "generador-de-codigos-qr", title: "Generador de códigos QR gratis – QR para enlaces, WiFi y contactos (PNG y SVG)" },
     'spin-wheel': { slug: "ruleta-aleatoria", title: "Ruleta aleatoria online gratis – Gira la ruleta de nombres y opciones" },
     'char-count': { slug: "contador-de-palabras", title: "Contador de palabras y caracteres online gratis" },
     saju: { slug: "horoscopo-coreano-saju", title: "Horóscopo coreano 2027 gratis: Saju por fecha y hora de nacimiento" },
@@ -184,6 +191,7 @@ export const toolSeo: Record<Locale, Partial<ToolSeo>> = {
     'image-to-pdf': { slug: 'convertir-imagenes-a-pdf', title: 'Convertir imágenes a PDF gratis: JPG y PNG a PDF' },
   },
   en: {
+    'qr-code': { slug: "qr-code-generator", title: "QR Code Generator – Free QR Codes for Links, Wi-Fi and Contacts (PNG & SVG)" },
     'spin-wheel': { slug: "spin-the-wheel", title: "Spin the Wheel – Free Random Picker Wheel for Names & Decisions" },
     'char-count': { slug: "word-counter", title: "Word Counter – Count Words, Characters & Reading Time Free" },
     saju: { slug: "korean-saju-fortune", title: "Korean Fortune System – Free Saju Reading 2027 (Four Pillars of Destiny)" },

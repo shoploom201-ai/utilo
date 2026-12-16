@@ -21,6 +21,7 @@ export const toolIcon: Record<ToolId, string> = {
   'compound-interest-calculator': '📈',
   'image-compressor': '🗜️',
   'image-to-pdf': '📄',
+  'qr-code': '🔳',
   'car-diagnosis': '🚗',
   phrasebook: '💬',
   'transit-cards': '🚇',
