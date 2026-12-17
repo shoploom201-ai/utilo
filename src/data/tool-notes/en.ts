@@ -4,6 +4,11 @@ import type { ToolNotes } from './types';
 const en: ToolNotes = {
   labels: { how: 'How it works', example: 'Worked example', mistakes: 'Common mistakes' },
   notes: {
+    'date-calculator': {
+      how: ["Every date is turned into a day number counted from a fixed starting point, so daylight saving time and time zones never shift the result. The days between two dates are the difference of the two numbers.","Years, months and days are found on the calendar: whole months are added to the start date as long as the result does not pass the end date, and the days left over are counted. Weekdays are counted by skipping every Saturday and Sunday."],
+      example: "Start on 17 December 2026 (a Thursday) and add 100 days: the result is 27 March 2027, a Saturday. The gap is 14 weeks and 2 days, or 3 months and 10 days on the calendar, and it contains 72 weekdays because public holidays are not subtracted. From 17 to 24 December 2026 is 7 days, or 8 days if the end date is counted too.",
+      mistakes: ["Counting both the first and the last day by hand and getting one day more than the tool. Decide first whether the end date counts, then use the checkbox.","Treating 30 days as one month. Months have 28 to 31 days, so “1 month later” and “30 days later” are often different dates.","Reading the weekday count as working days. Public holidays and company days off are not removed."],
+    },
     'qr-code': {
       how: ["The text is converted to bytes (UTF-8, so accents, Korean, Japanese and emoji work) and placed in a square grid, with extra error-correction data added around it. The smallest grid that fits is used, so longer content gives a denser code.", "For Wi-Fi the tool writes the common WIFI:T:…;S:…;P:…;; text format. The characters backslash, semicolon, comma, double quote and colon inside a name or password are escaped with a backslash. A contact card is written as a vCard 3.0 text."],
       example: "“https://example.com” (19 characters) at level M fits a 25 × 25 grid. With a 4-square blank border and a 512 px target, each square is 15 px, so the PNG is (25 + 8) × 15 = 495 px wide. At level H the grid grows to 29 × 29 and the image to 481 px. A Wi-Fi code for network Home with password abc123 holds the text WIFI:T:WPA;S:Home;P:abc123;;",

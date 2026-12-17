@@ -8,6 +8,7 @@ export const toolIcon: Record<ToolId, string> = {
   tuner: '🎸',
   sudoku: '🧩',
   'focus-timer': '⏱️',
+  'date-calculator': '📅',
   'typing-practice': '⌨️',
   'vat-calculator': '🧾',
   'us-paycheck': '💵',

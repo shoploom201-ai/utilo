@@ -10,6 +10,7 @@ export const tools = [
   { id: 'tuner', category: 'music' },
   { id: 'sudoku', category: 'puzzle' },
   { id: 'focus-timer', category: 'study' },
+  { id: 'date-calculator', category: 'study' },
   { id: 'typing-practice', category: 'study' },
   { id: 'vat-calculator', category: 'tax' },
   { id: 'us-paycheck', category: 'finance' },

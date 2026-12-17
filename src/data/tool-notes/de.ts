@@ -4,6 +4,11 @@ import type { ToolNotes } from './types';
 const de: ToolNotes = {
   labels: { how: 'So funktioniert es', example: 'Rechenbeispiel', mistakes: 'Häufige Fehler' },
   notes: {
+    'date-calculator': {
+      how: ["Jedes Datum wird in eine fortlaufende Tagesnummer ab einem festen Startpunkt umgewandelt, daher verschieben Sommerzeit und Zeitzonen das Ergebnis nicht. Die Tage zwischen zwei Daten sind die Differenz der Nummern.","Jahre, Monate und Tage werden im Kalender bestimmt: Zum Startdatum werden ganze Monate addiert, solange das Enddatum nicht überschritten wird, die übrigen Tage werden gezählt. Arbeitstage zählen ohne Samstage und Sonntage."],
+      example: "Startet man am 17. Dezember 2026 (Donnerstag) und addiert 100 Tage, ergibt das den 27. März 2027, einen Samstag. Der Abstand beträgt 14 Wochen und 2 Tage, im Kalender 3 Monate und 10 Tage, und enthält 72 Arbeitstage, weil Feiertage nicht abgezogen werden. Vom 17. bis 24. Dezember 2026 sind es 7 Tage, mit Endtag 8.",
+      mistakes: ["Ersten und letzten Tag von Hand mitzählen und einen Tag mehr erhalten als der Rechner. Erst klären, ob der Endtag zählt, dann das Kontrollkästchen nutzen.","30 Tage als einen Monat behandeln. Monate haben 28 bis 31 Tage, „einen Monat später“ und „30 Tage später“ sind oft verschiedene Tage.","Die Zahl der Arbeitstage als Werktage im Betrieb lesen. Feiertage und betriebsfreie Tage sind nicht abgezogen."],
+    },
     'qr-code': {
       how: ["Der Text wird in Bytes umgewandelt (UTF-8, daher gehen Umlaute, Koreanisch, Japanisch und Emojis) und in ein quadratisches Raster gesetzt, dazu kommen Daten zur Fehlerkorrektur. Es wird das kleinste passende Raster verwendet – je länger der Inhalt, desto dichter der Code.", "Für WLAN wird das gängige Format WIFI:T:…;S:…;P:…;; geschrieben. Backslash, Semikolon, Komma, doppelte Anführungszeichen und Doppelpunkt in Name oder Passwort bekommen einen Backslash davor. Eine Visitenkarte wird als vCard-3.0-Text geschrieben."],
       example: "„https://example.com“ (19 Zeichen) passt bei Stufe M in ein Raster von 25 × 25 Feldern. Mit 4 Feldern weißem Rand und 512 px Zielgröße ist jedes Feld 15 px groß, das PNG also (25 + 8) × 15 = 495 px breit. Bei Stufe H wächst das Raster auf 29 × 29 und das Bild auf 481 px. Ein WLAN-Code für das Netz Home mit dem Passwort abc123 enthält den Text WIFI:T:WPA;S:Home;P:abc123;;",

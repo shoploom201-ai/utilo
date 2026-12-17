@@ -1,0 +1,201 @@
+---
+import ToolInfo from '../components/ToolInfo.astro';
+import { t, type Locale } from '../i18n';
+
+const { lang } = Astro.props as { lang: Locale };
+const d = t(lang);
+const tool = d.tools['date-calculator']!;
+const ui = tool.ui;
+---
+
+  <h1>{tool.name}</h1>
+  <p class="lead">{tool.short}</p>
+
+  <section class="tool card" id="datecalc" data-lang={lang} data-end-before={ui.endBefore}>
+    <fieldset>
+      <legend class="sr-only">{ui.modeBetween} / {ui.modeAdd}</legend>
+      <div class="radio-row">
+        <label><input type="radio" name="dc-mode" value="between" checked /> {ui.modeBetween}</label>
+        <label><input type="radio" name="dc-mode" value="add" /> {ui.modeAdd}</label>
+      </div>
+    </fieldset>
+
+    <div id="dc-between">
+      <div class="grid-2">
+        <label>
+          {ui.start}
+          <input id="dc-start" type="date" min="0001-01-01" max="9999-12-31" />
+        </label>
+        <label>
+          {ui.end}
+          <input id="dc-end" type="date" min="0001-01-01" max="9999-12-31" />
+        </label>
+      </div>
+      <p class="dc-actions">
+        <button type="button" class="btn ghost" id="dc-today" aria-label={`${ui.today}: ${ui.start}`}>{ui.today}</button>
+      </p>
+      <label class="dc-check"><input type="checkbox" id="dc-inclusive" /> {ui.includeEnd}</label>
+      <p class="dc-msg" id="dc-msg" role="status"></p>
+      <dl class="results" aria-live="polite">
+        <div class="total"><dt>{ui.totalDays}</dt><dd id="dc-days">—</dd></div>
+        <div><dt>{ui.weeksDays}</dt><dd id="dc-weeks">—</dd></div>
+        <div><dt>{ui.ymd}</dt><dd id="dc-ymd">—</dd></div>
+        <div><dt>{ui.business}</dt><dd id="dc-biz">—</dd></div>
+      </dl>
+    </div>
+
+    <div id="dc-add" hidden>
+      <label>
+        {ui.base}
+        <input id="dc-base" type="date" min="0001-01-01" max="9999-12-31" />
+      </label>
+      <fieldset>
+        <legend>{ui.op}</legend>
+        <div class="radio-row">
+          <label><input type="radio" name="dc-op" value="1" checked /> {ui.opAdd}</label>
+          <label><input type="radio" name="dc-op" value="-1" /> {ui.opSub}</label>
+        </div>
+      </fieldset>
+      <div class="grid-2">
+        <label>
+          {ui.amount}
+          <input id="dc-amount" type="number" inputmode="numeric" min="0" max="100000" step="1" value="100" />
+        </label>
+        <label>
+          {ui.unit}
+          <select id="dc-unit">
+            <option value="day">{ui.uDays}</option>
+            <option value="week">{ui.uWeeks}</option>
+            <option value="month">{ui.uMonths}</option>
+            <option value="year">{ui.uYears}</option>
+            <option value="biz">{ui.uBusiness}</option>
+          </select>
+        </label>
+      </div>
+      <dl class="results" aria-live="polite">
+        <div class="total"><dt>{ui.resultDate}</dt><dd id="dc-result">—</dd></div>
+      </dl>
+    </div>
+
+    <p class="privacy-note">{d.common.privacyNote}</p>
+  </section>
+
+  <p class="note">{ui.disclaimer}</p>
+
+  <ToolInfo lang={lang} howTo={tool.howTo} faq={tool.faq} />
+
+<style>
+  .dc-actions { margin: .25rem 0 .5rem; }
+  .dc-check { display: flex; gap: .5rem; align-items: center; font-weight: 500; }
+  .dc-msg { min-height: 0; margin: .5rem 0 0; color: var(--muted, #555); font-size: .9rem; }
+  .dc-msg:empty { display: none; }
+  #datecalc input[type='date'] { max-width: 100%; min-width: 0; }
+</style>
+
+<script>
+  import { addBusinessDays, addMonths, businessDays, fromDayNumber, parseISO, toDayNumber, toISO, ymdDiff } from '../lib/datecalc';
+
+  const root = document.getElementById('datecalc') as HTMLElement;
+  const lang = root.dataset.lang ?? 'en';
+  const $ = <T extends HTMLElement>(id: string) => root.querySelector<T>(id)!;
+  const unitFmt = (unit: string) => new Intl.NumberFormat(lang, { style: 'unit', unit, unitDisplay: 'long', maximumFractionDigits: 0 });
+  const dayF = unitFmt('day'), weekF = unitFmt('week'), monthF = unitFmt('month'), yearF = unitFmt('year');
+  const numF = new Intl.NumberFormat(lang, { maximumFractionDigits: 0 });
+  const dateF = new Intl.DateTimeFormat(lang, { dateStyle: 'full', timeZone: 'UTC' });
+  const DAY = 86_400_000;
+  const dash = '—';
+  const endBeforeText = root.dataset.endBefore ?? '';
+
+  const start = $<HTMLInputElement>('#dc-start');
+  const end = $<HTMLInputElement>('#dc-end');
+  const base = $<HTMLInputElement>('#dc-base');
+  const inclusive = $<HTMLInputElement>('#dc-inclusive');
+  const msg = $<HTMLElement>('#dc-msg');
+  const out = {
+    days: $('#dc-days'), weeks: $('#dc-weeks'), ymd: $('#dc-ymd'), biz: $('#dc-biz'), result: $('#dc-result'),
+  };
+
+  const todayISO = () => {
+    const n = new Date();
+    return toISO({ y: n.getFullYear(), m: n.getMonth() + 1, d: n.getDate() });
+  };
+
+  function between() {
+    const a = parseISO(start.value);
+    const b = parseISO(end.value);
+    msg.textContent = '';
+    if (!a || !b) {
+      out.days.textContent = out.weeks.textContent = out.ymd.textContent = out.biz.textContent = dash;
+      return;
+    }
+    let from = toDayNumber(a);
+    let to = toDayNumber(b);
+    if (to < from) {
+      [from, to] = [to, from];
+      msg.textContent = msg.dataset.endBefore ?? '';
+    }
+    if (inclusive.checked) to += 1; // 끝나는 날도 센다 = 끝 날짜를 하루 뒤로 미룬 것과 같다
+    const total = to - from;
+    out.days.textContent = dayF.format(total);
+    const w = Math.floor(total / 7);
+    const rest = total % 7;
+    out.weeks.textContent = `${weekF.format(w)} ${dayF.format(rest)}`;
+    const diff = ymdDiff(fromDayNumber(from), fromDayNumber(to));
+    const parts: string[] = [];
+    if (diff.years) parts.push(yearF.format(diff.years));
+    if (diff.months) parts.push(monthF.format(diff.months));
+    if (diff.days || parts.length === 0) parts.push(dayF.format(diff.days));
+    out.ymd.textContent = parts.join(' ');
+    out.biz.textContent = numF.format(businessDays(from, to, false));
+  }
+
+  function add() {
+    const a = parseISO(base.value);
+    const n = Math.floor(parseFloat($<HTMLInputElement>('#dc-amount').value));
+    const sign = root.querySelector<HTMLInputElement>('input[name="dc-op"]:checked')?.value === '-1' ? -1 : 1;
+    const unit = $<HTMLSelectElement>('#dc-unit').value;
+    if (!a || !(n >= 0) || n > 100000) {
+      out.result.textContent = dash;
+      return;
+    }
+    const k = sign * n;
+    const day = toDayNumber(a);
+    let result: number;
+    if (unit === 'day') result = day + k;
+    else if (unit === 'week') result = day + 7 * k;
+    else if (unit === 'month') result = toDayNumber(addMonths(a, k));
+    else if (unit === 'year') result = toDayNumber(addMonths(a, 12 * k));
+    else result = addBusinessDays(day, k);
+    const y = fromDayNumber(result).y;
+    out.result.textContent = y >= 1 && y <= 9999 ? dateF.format(new Date(result * DAY)) : dash;
+  }
+
+  function mode() {
+    const m = root.querySelector<HTMLInputElement>('input[name="dc-mode"]:checked')?.value ?? 'between';
+    $('#dc-between').hidden = m !== 'between';
+    $('#dc-add').hidden = m !== 'add';
+  }
+
+  const t0 = todayISO();
+  start.value = t0;
+  base.value = t0;
+  end.value = toISO(fromDayNumber(toDayNumber(parseISO(t0)!) + 100));
+  msg.dataset.endBefore = endBeforeText;
+
+  $('#dc-today').addEventListener('click', () => {
+    start.value = todayISO();
+    between();
+  });
+  root.addEventListener('input', () => {
+    between();
+    add();
+  });
+  root.addEventListener('change', () => {
+    mode();
+    between();
+    add();
+  });
+  mode();
+  between();
+  add();
+</script>
