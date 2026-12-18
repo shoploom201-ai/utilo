@@ -93,5 +93,52 @@
     ],
     "status": "published",
     "blockedReason": ""
+  },
+  {
+    "date": "2026-12-18",
+    "team": "blog",
+    "kind": "post",
+    "id": "count-days-between-dates",
+    "title": "12월 18일부터 1월 1일까지 14일? 15일? — 두 날짜 사이 일수 세는 법과 자주 틀리는 3가지",
+    "summary": "끝나는 날 포함 여부, 한 달 뒤와 30일 뒤의 차이, 평일만 세기를 2026-12-18 기준 계산 예시로 설명한 글. 이번 주 새로 생긴 날짜 계산기 도구로 연결.",
+    "urls": {
+      "ko": "https://kitwise.uk/ko/blog/두-날짜-사이-일수-계산-방법/",
+      "en": "https://kitwise.uk/en/blog/how-to-count-days-between-two-dates/",
+      "ja": "https://kitwise.uk/ja/blog/日数の数え方-2つの日付の間/",
+      "es": "https://kitwise.uk/es/blog/como-contar-dias-entre-dos-fechas/",
+      "de": "https://kitwise.uk/de/blog/tage-zwischen-zwei-daten-berechnen/",
+      "fr": "https://kitwise.uk/fr/blog/calculer-nombre-de-jours-entre-deux-dates/",
+      "zh-hant": "https://kitwise.uk/zh-hant/blog/兩個日期相差幾天怎麼算/",
+      "hi": "https://kitwise.uk/hi/blog/दो-तारीखों-के-बीच-दिन-कैसे-गिनें/"
+    },
+    "rejected": [
+      {
+        "idea": "와이파이 QR코드 손님에게 공유하기",
+        "reason": "중복은 없으나 OS별 스캔 기능·메뉴 설명이 많아 이번 실행에서 확인 못 할 사실 주장이 많음 (다음 후보)"
+      },
+      {
+        "idea": "100일·200일 기념일 날짜 계산",
+        "reason": "날짜 계산기와 검색 의도가 겹치고 이번 글에 하위 항목으로 흡수됨"
+      },
+      {
+        "idea": "연말 D-day 카운트다운(크리스마스·새해)",
+        "reason": "이번 글의 예시와 거의 같아 별도 글로는 중복"
+      },
+      {
+        "idea": "명함·메뉴판용 QR코드 인쇄 크기",
+        "reason": "크기·스캔 거리 수치의 공식 출처를 확인하지 못해 보류"
+      }
+    ],
+    "factCheck": {
+      "claims": 34,
+      "verified": 34,
+      "removed": 0,
+      "note": "모든 숫자는 날짜 산술(파이썬 date 계산)로 직접 재계산해 8개 언어 일치 확인: 12/18→12/25=7일, →1/1=14일(양끝 포함 15), 평일 10일, +30/90/100일 날짜·요일, 1/31+1개월=2/28·+30일=3/2, 3/1까지 29일(2028은 30), 2027 364·2028 365일. 도구 동작(월말 맞춤, 공휴일 미제외, 년월일 표시)은 src/lib/datecalc.ts 와 대조. 법·요금·제도 숫자는 쓰지 않았고 기한 기준은 문서를 따르라고만 안내."
+    },
+    "sources": [
+      "직접 계산(Python date), src/lib/datecalc.ts"
+    ],
+    "status": "published",
+    "blockedReason": ""
   }
 ]
