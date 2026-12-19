@@ -187,5 +187,47 @@
     ],
     "status": "published",
     "blockedReason": ""
+  },
+  {
+    "date": "2026-12-20",
+    "team": "blog",
+    "kind": "post",
+    "id": "national-pension-rate-2027",
+    "title": "2027년 국민연금 보험료율 10% — 월급별로 얼마 더 빠지는지 계산해 봤어요",
+    "summary": "2027년 국민연금 보험료율 9.5%→10%(직장가입자 본인 몫 4.75%→5%)를 기준소득월액별 예시 표와 상·하한(2026.7~2027.6 41만~659만 원) 기준으로 정리한 한국어 글.",
+    "urls": {
+      "ko": "https://kitwise.uk/ko/blog/2027-국민연금-보험료율-10퍼센트-월급-계산/"
+    },
+    "rejected": [],
+    "factCheck": {
+      "note": "보험료율 연도별 변경, 부담 비율, 기준소득월액 정의·상하한·고시 시기를 국민연금공단 연금보험료 페이지와 대조(2026-12-20 재확인 일치). 월급별 금액은 직접 재계산 일치. 출처 없는 '상여금 달 보험료' 문장은 삭제."
+    },
+    "sources": [
+      "https://www.nps.or.kr/pnsinfo/ntpsklg/getOHAF0038M0.do"
+    ],
+    "status": "published",
+    "blockedReason": ""
+  },
+  {
+    "date": "2026-12-20",
+    "team": "blog",
+    "kind": "post",
+    "id": "paycheck-2027-401k-ss-cap",
+    "title": "2027 401(k) Limit and Social Security Wage Cap: What Changes in Your January Paycheck",
+    "summary": "2027 401(k) 한도 $25,500와 사회보장세 상한 $192,300가 격주 급여에서 어떻게 달라지는지 계산 예시로 정리한 영어 글. 급여 계산기로 연결(계산기는 아직 2026 상한 사용이라고 밝힘).",
+    "urls": {
+      "en": "https://kitwise.uk/en/blog/2027-401k-limit-social-security-wage-base-paycheck/"
+    },
+    "rejected": [],
+    "factCheck": {
+      "note": "401(k)·catch-up·IRA 한도는 IRS IR-2026-136, SS 상한·세율은 SSA 2027 COLA fact sheet, 401(k) 납입액의 FICA 과세는 IRS Topic 424와 대조(2026-12-20 재확인 일치). 급여별 금액은 직접 재계산 일치. 출처 확인 못 한 2026 60–63 catch-up 값과 두 직장 초과 납부 안내는 삭제."
+    },
+    "sources": [
+      "https://irs.gov/newsroom/401k-limit-increases-to-25500-for-2027-ira-limit-remains-7500",
+      "https://www.ssa.gov/news/en/cola/factsheets/2027.html",
+      "https://www.irs.gov/taxtopics/tc424"
+    ],
+    "status": "published",
+    "blockedReason": ""
   }
 ]
