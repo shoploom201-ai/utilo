@@ -140,5 +140,52 @@
     ],
     "status": "published",
     "blockedReason": ""
+  },
+  {
+    "date": "2026-12-19",
+    "team": "blog",
+    "kind": "post",
+    "id": "wifi-qr-guests",
+    "title": "손님이 올 때마다 와이파이 비밀번호 불러 주기 지겹다면 — QR코드 한 장으로 해결하는 법",
+    "summary": "이번 주 새로 생긴 QR코드 도구와 연결해, 와이파이 이름·비밀번호·보안 방식을 QR코드로 만들어 연말 손님에게 공유하는 법(WIFI: 문자열 구조, 특수문자 이스케이프, 게스트 네트워크·인쇄 요령)을 8개 언어로 썼다.",
+    "urls": {
+      "ko": "https://kitwise.uk/ko/blog/손님용-와이파이-qr코드-만드는-법/",
+      "en": "https://kitwise.uk/en/blog/wifi-qr-code-for-guests/",
+      "ja": "https://kitwise.uk/ja/blog/wifi-qrコード-来客用-作り方/",
+      "es": "https://kitwise.uk/es/blog/codigo-qr-wifi-para-invitados/",
+      "de": "https://kitwise.uk/de/blog/wlan-qr-code-fuer-gaeste/",
+      "fr": "https://kitwise.uk/fr/blog/qr-code-wifi-invites/",
+      "zh-hant": "https://kitwise.uk/zh-hant/blog/wifi-qr-code-訪客連線/",
+      "hi": "https://kitwise.uk/hi/blog/मेहमानों-के-लिए-वाई-फ़ाई-qr-कोड/"
+    },
+    "rejected": [
+      {
+        "idea": "QR코드 스캔 실패 원인·인쇄 크기",
+        "reason": "공식 수치 확인이 어렵고 도구 소개 글과 검색 의도가 겹침"
+      },
+      {
+        "idea": "연말 D-day·새해 카운트다운 계산",
+        "reason": "직전 글(count-days-between-dates)과 날짜 계산 도구 주제가 겹침"
+      },
+      {
+        "idea": "연말정산·세금 변경 글",
+        "reason": "tax-changes-2027 등 기존 글과 중복"
+      },
+      {
+        "idea": "이미지 형식 변환(JPG/PNG/WebP)",
+        "reason": "기존 이미지 압축·변환 도구 및 photo-size-kb 글과 검색 의도 중복"
+      }
+    ],
+    "factCheck": {
+      "claims": 9,
+      "verified": 9,
+      "removed": 4,
+      "note": "WIFI: 형식·T/S/P/H 필드·이스케이프 문자·'확인 후 설정' 문구는 ZXing 위키에서 직접 확인. 이스케이프 동작과 브라우저 내 처리는 저장소 코드(src/lib/qrcode.ts)로 확인. 애플·구글 공식 지원 페이지는 이 환경에서 열리지 않아 폰별 메뉴 경로·OS 버전 번호·'폰 카메라 지원' 단정 주장 4건은 삭제하고 '기기마다 다르며 공식 문서는 확인하지 못함'으로 명시."
+    },
+    "sources": [
+      "https://github.com/zxing/zxing/wiki/Barcode-Contents"
+    ],
+    "status": "published",
+    "blockedReason": ""
   }
 ]
