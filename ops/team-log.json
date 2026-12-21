@@ -229,5 +229,28 @@
     ],
     "status": "published",
     "blockedReason": ""
+  },
+  {
+    "date": "2026-12-21",
+    "team": "blog",
+    "kind": "post",
+    "id": "rent-tax-credit-2027",
+    "title": "월세 세액공제 한도 1,400만 원으로 — 2027년 월세부터, 내 월세로 얼마 돌려받나",
+    "summary": "2027년 1월 1일 이후 내는 월세부터 월세 세액공제 연간 한도 1,000만→1,400만 원(보도 기준), 공제율 15%·17%, 청년 17% 특례, 월세별 공제액 예시와 2028년 초 연말정산 반영 시기를 정리한 한국어 글.",
+    "urls": {
+      "ko": "https://kitwise.uk/ko/blog/2027-월세-세액공제-한도-1400만원-계산/"
+    },
+    "rejected": [],
+    "factCheck": {
+      "note": "현행 요건·한도 1,000만 원·공제율은 국세청 월세액 세액공제 안내와 대조(2026-12-21 재확인 일치). 정부안 1,200만 원·청년 17%는 정책브리핑·재정경제부 자료. 국회 수정 한도 1,400만 원·12/2 본회의·적용 시점은 정부 자료로 확인 못 해 글에 언론 보도 기준이라고 밝힘. 월세별 금액은 직접 재계산 일치. 출처 없는 결정세액 한도 주의·상담센터 번호는 삭제."
+    },
+    "sources": [
+      "https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?mi=40613&cntntsId=239025",
+      "https://www.korea.kr/news/policyNewsView.do?newsId=148969870",
+      "https://www.mofe.go.kr/2026/taxlaw.do",
+      "https://www.korea.kr/news/policyNewsView.do?newsId=148957247"
+    ],
+    "status": "published",
+    "blockedReason": ""
   }
 ]
