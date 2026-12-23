@@ -11,6 +11,7 @@ export const toolSeo: Record<Locale, Partial<ToolSeo>> = {
   hi: {
     'date-calculator': { slug: "तारीख-कैलकुलेटर", title: "तारीख कैलकुलेटर – दो तारीखों के बीच दिन गिनें, दिन जोड़ें-घटाएँ (मुफ़्त)" },
     'qr-code': { slug: "qr-कोड-जनरेटर", title: "QR कोड जनरेटर – लिंक, वाई-फ़ाई और संपर्क के लिए मुफ़्त QR कोड (PNG और SVG)" },
+    'password-generator': { slug: "पासवर्ड-जनरेटर", title: "पासवर्ड जनरेटर – मुफ़्त सुरक्षित रैंडम पासवर्ड बनाएँ (लंबाई और चिह्न चुनें)" },
     'spin-wheel': { slug: "स्पिन-व्हील", title: "स्पिन व्हील (Spin the Wheel) – मुफ़्त रैंडम नाम चुनने वाला पहिया" },
     'char-count': { slug: "शब्द-गिनती", title: "शब्द गिनती (Word Counter) – हिंदी शब्द और अक्षर मुफ़्त गिनें" },
     saju: { slug: "कोरियन-राशिफल-साजू", title: "कोरियन राशिफल 2027 मुफ़्त – जन्म तिथि और समय से साजू भविष्यफल" },
@@ -34,6 +35,7 @@ export const toolSeo: Record<Locale, Partial<ToolSeo>> = {
   'zh-hant': {
     'date-calculator': { slug: "日期計算機", title: "日期計算機｜兩個日期相差幾天、幾天後是幾月幾號（免費）" },
     'qr-code': { slug: "qr-code產生器", title: "QR Code 產生器｜免費製作網址、WiFi、聯絡人 QR Code（PNG・SVG 下載）" },
+    'password-generator': { slug: "密碼產生器", title: "密碼產生器｜免費產生安全的隨機密碼（可選長度與符號）" },
     'spin-wheel': { slug: "轉盤", title: "線上轉盤｜免費隨機抽籤輪盤（午餐吃什麼・懲罰・抽獎）" },
     'char-count': { slug: "字數計算", title: "字數計算｜線上中文字數統計（含／不含空白、標點）免費" },
     saju: { slug: "韓國四柱八字算命", title: "韓國四柱八字免費算命 2027｜韓國運勢系統・流年・每月運勢・幸運色方位" },
@@ -58,6 +60,7 @@ export const toolSeo: Record<Locale, Partial<ToolSeo>> = {
   fr: {
     'date-calculator': { slug: "calculateur-de-dates", title: "Calculateur de dates – Jours entre deux dates, ajouter ou retirer des jours (gratuit)" },
     'qr-code': { slug: "generateur-qr-code", title: "Générateur de QR code gratuit – QR pour liens, Wi-Fi et contacts (PNG et SVG)" },
+    'password-generator': { slug: "generateur-de-mot-de-passe", title: "Générateur de mot de passe – Créez des mots de passe aléatoires sûrs gratuitement (longueur et symboles)" },
     'spin-wheel': { slug: "roue-aleatoire", title: "Roue aléatoire en ligne gratuite – Faites tourner la roue des prénoms" },
     'char-count': { slug: "compteur-de-mots", title: "Compteur de mots et de caractères gratuit en ligne" },
     saju: { slug: "horoscope-coreen-saju", title: "Horoscope coréen 2027 gratuit – Saju par date et heure de naissance" },
@@ -84,6 +87,7 @@ export const toolSeo: Record<Locale, Partial<ToolSeo>> = {
   de: {
     'date-calculator': { slug: "datumsrechner", title: "Datumsrechner – Tage zwischen zwei Daten berechnen, Tage addieren (kostenlos)" },
     'qr-code': { slug: "qr-code-erstellen", title: "QR-Code erstellen – kostenloser QR-Code-Generator für Links, WLAN und Kontakte (PNG & SVG)" },
+    'password-generator': { slug: "passwort-generator", title: "Passwort-Generator – Sichere Zufallspasswörter kostenlos erstellen (Länge & Sonderzeichen)" },
     'spin-wheel': { slug: "gluecksrad", title: "Glücksrad online kostenlos – Zufallsrad für Namen & Entscheidungen" },
     'char-count': { slug: "zeichen-zaehlen", title: "Zeichen zählen & Wörter zählen – kostenloser Zeichenzähler" },
     saju: { slug: "koreanisches-horoskop-saju", title: "Koreanisches Horoskop 2027 kostenlos – Saju nach Geburtsdatum & Uhrzeit" },
@@ -110,6 +114,7 @@ export const toolSeo: Record<Locale, Partial<ToolSeo>> = {
   ko: {
     'date-calculator': { slug: "날짜-계산기", title: "날짜 계산기 – D-day·두 날짜 사이 일수·며칠 후 날짜 계산 (무료)" },
     'qr-code': { slug: "qr코드-만들기", title: "QR코드 만들기 – 링크·와이파이·연락처 QR 무료 생성 (PNG·SVG 저장)" },
+    'password-generator': { slug: "비밀번호-생성기", title: "비밀번호 생성기 – 안전한 무작위 비밀번호 무료 만들기 (길이·특수문자 선택)" },
     'spin-wheel': { slug: "돌림판", title: "돌림판 - 무료 룰렛 돌리기 (점심 메뉴·벌칙·추첨)" },
     'char-count': { slug: "글자수-세기", title: "글자수 세기 - 공백 포함·제외, 바이트, 자소서 글자수 세기" },
     saju: { slug: "무료-사주-운세", title: "무료 사주풀이 2027 - 한국 운세 시스템 (신년운세·월별운세·행운의 색·방향)" },
@@ -140,6 +145,7 @@ export const toolSeo: Record<Locale, Partial<ToolSeo>> = {
   ja: {
     'date-calculator': { slug: "日数計算", title: "日数計算｜2つの日付の間の日数・〇日後の日付を計算（無料）" },
     'qr-code': { slug: "qrコード作成", title: "QRコード作成｜URL・Wi-Fi・連絡先のQRコードを無料で作成（PNG・SVG保存）" },
+    'password-generator': { slug: "パスワード生成", title: "パスワード生成｜安全なランダムパスワードを無料で作成（長さ・記号を選択）" },
     'spin-wheel': { slug: "ルーレット", title: "ルーレット作成｜無料で回せる抽選ルーレット（ランチ・罰ゲーム・くじ引き）" },
     'char-count': { slug: "文字数カウント", title: "文字数カウント｜空白・改行を除く文字数、原稿用紙換算も無料" },
     saju: { slug: "韓国四柱推命-無料", title: "韓国の四柱推命（サジュ）無料占い2027｜韓国運勢システム・年運・月運・吉方位" },
@@ -170,6 +176,7 @@ export const toolSeo: Record<Locale, Partial<ToolSeo>> = {
   es: {
     'date-calculator': { slug: "calculadora-de-fechas", title: "Calculadora de fechas – Días entre dos fechas, sumar y restar días (gratis)" },
     'qr-code': { slug: "generador-de-codigos-qr", title: "Generador de códigos QR gratis – QR para enlaces, WiFi y contactos (PNG y SVG)" },
+    'password-generator': { slug: "generador-de-contrasenas", title: "Generador de contraseñas – Crea contraseñas aleatorias seguras gratis (longitud y símbolos)" },
     'spin-wheel': { slug: "ruleta-aleatoria", title: "Ruleta aleatoria online gratis – Gira la ruleta de nombres y opciones" },
     'char-count': { slug: "contador-de-palabras", title: "Contador de palabras y caracteres online gratis" },
     saju: { slug: "horoscopo-coreano-saju", title: "Horóscopo coreano 2027 gratis: Saju por fecha y hora de nacimiento" },
@@ -200,6 +207,7 @@ export const toolSeo: Record<Locale, Partial<ToolSeo>> = {
   en: {
     'date-calculator': { slug: "date-calculator", title: "Date Calculator – Days Between Dates, Add or Subtract Days (Free)" },
     'qr-code': { slug: "qr-code-generator", title: "QR Code Generator – Free QR Codes for Links, Wi-Fi and Contacts (PNG & SVG)" },
+    'password-generator': { slug: "password-generator", title: "Password Generator – Free Random Password Maker (Choose Length & Symbols)" },
     'spin-wheel': { slug: "spin-the-wheel", title: "Spin the Wheel – Free Random Picker Wheel for Names & Decisions" },
     'char-count': { slug: "word-counter", title: "Word Counter – Count Words, Characters & Reading Time Free" },
     saju: { slug: "korean-saju-fortune", title: "Korean Fortune System – Free Saju Reading 2027 (Four Pillars of Destiny)" },

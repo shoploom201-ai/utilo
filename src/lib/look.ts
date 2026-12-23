@@ -31,6 +31,7 @@ export const toolIcon: Record<ToolId, string> = {
   'personality-test': '🧠',
   saju: '🔮',
   'spin-wheel': '🎡',
+  'password-generator': '🔑',
 };
 
 /** 분야마다 하나의 색 (보라 계열은 쓰지 않음) */
