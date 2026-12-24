@@ -4,6 +4,11 @@ import type { ToolNotes } from './types';
 const en: ToolNotes = {
   labels: { how: 'How it works', example: 'Worked example', mistakes: 'Common mistakes' },
   notes: {
+    'time-zone-converter': {
+      how: ["Using the time zone data in your browser, the tool finds the UTC offset of the starting city on the date you enter and converts the time to UTC. It then applies each city’s own offset to get its local time.", "The difference between two cities is the difference of their UTC offsets. Offsets can change with the date, so it is recomputed for the date you chose."],
+      example: "9:00 a.m. in Seoul on 24 December 2026 is midnight the same day in London, 7:00 p.m. the day before (Wednesday 23 December) in New York, 5:30 a.m. in Kolkata and 11:00 a.m. in Sydney. The same 9:00 a.m. in Seoul on 1 July 2026 is 8:00 p.m. on 30 June in New York, a 13-hour gap instead of the winter 14 hours.",
+      mistakes: ["Memorizing a time difference as a fixed number. Where daylight saving applies, the gap can change by an hour with the season, so calculate it for the actual date.", "Ignoring the date. A time that looks fine may fall on the previous or next day in the other city.", "Checking only the other person’s working hours. Look for slots where both cities show the “Work hours” tag."],
+    },
     'date-calculator': {
       how: ["Every date is turned into a day number counted from a fixed starting point, so daylight saving time and time zones never shift the result. The days between two dates are the difference of the two numbers.","Years, months and days are found on the calendar: whole months are added to the start date as long as the result does not pass the end date, and the days left over are counted. Weekdays are counted by skipping every Saturday and Sunday."],
       example: "Start on 17 December 2026 (a Thursday) and add 100 days: the result is 27 March 2027, a Saturday. The gap is 14 weeks and 2 days, or 3 months and 10 days on the calendar, and it contains 72 weekdays because public holidays are not subtracted. From 17 to 24 December 2026 is 7 days, or 8 days if the end date is counted too.",

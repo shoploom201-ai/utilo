@@ -4,6 +4,11 @@ import type { ToolNotes } from './types';
 const fr: ToolNotes = {
   labels: { how: 'Comment ça marche', example: 'Exemple chiffré', mistakes: 'Erreurs fréquentes' },
   notes: {
+    'time-zone-converter': {
+      how: ["Avec les données de fuseaux horaires du navigateur, l’outil calcule le décalage UTC de la ville de départ à la date saisie et convertit l’heure en UTC. Il applique ensuite le décalage de chaque ville pour obtenir son heure locale.", "L’écart entre deux villes est la différence de leurs décalages UTC. Le décalage pouvant changer selon la date, il est recalculé pour la date choisie."],
+      example: "9 h à Séoul le 24 décembre 2026, c’est minuit le même jour à Londres, 19 h la veille (mercredi 23 décembre) à New York, 5 h 30 à Calcutta et 11 h à Sydney. Ces mêmes 9 h à Séoul le 1er juillet 2026 donnent 20 h le 30 juin à New York : 13 heures d’écart au lieu de 14 en hiver.",
+      mistakes: ["Retenir le décalage comme un nombre fixe. Là où l’heure d’été existe, il peut varier d’une heure selon la saison : calculez pour la date réelle.", "Oublier la date. Une heure qui semble convenir peut tomber la veille ou le lendemain dans l’autre ville.", "Ne regarder que les heures de bureau de l’autre personne. Cherchez les heures où les deux villes affichent « Heures de bureau »."],
+    },
     'date-calculator': {
       how: ["Chaque date est convertie en un numéro de jour compté depuis un point fixe : l’heure d’été et les fuseaux horaires ne changent donc pas le résultat. Les jours entre deux dates sont la différence des deux numéros.","Les années, mois et jours se calculent sur le calendrier : on ajoute des mois entiers à la date de début tant qu’on ne dépasse pas la date de fin, puis on compte les jours restants. Les jours ouvrés se comptent en sautant samedis et dimanches."],
       example: "En partant du 17 décembre 2026 (un jeudi) et en ajoutant 100 jours, on arrive au 27 mars 2027, un samedi. L’écart est de 14 semaines et 2 jours, soit 3 mois et 10 jours au calendrier, et il contient 72 jours ouvrés car les jours fériés ne sont pas retirés. Du 17 au 24 décembre 2026, il y a 7 jours, ou 8 en comptant aussi le jour de fin.",

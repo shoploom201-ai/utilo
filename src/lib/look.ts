@@ -28,6 +28,7 @@ export const toolIcon: Record<ToolId, string> = {
   'transit-cards': '🚇',
   trekking: '🥾',
   laundromat: '🧺',
+  'time-zone-converter': '🌍',
   'personality-test': '🧠',
   saju: '🔮',
   'spin-wheel': '🎡',

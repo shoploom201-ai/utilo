@@ -17,6 +17,14 @@ const en = {
     related: 'More free tools',
   },
   tools: {
+    'time-zone-converter': {
+      name: "Time Zone Converter",
+      short: "Enter a date and time in one city and see the local time, date and UTC offset in several others at once. Handy for planning calls and meetings across time zones.",
+      metaDescription: "Free time zone converter. Enter a date and time in one city and see the local time, date, UTC offset and hour difference in several other cities. Daylight saving is applied for that exact date, with working-hour and night markers. Runs in your browser, no sign-up.",
+      ui: {"sourceZone": "From city", "time": "Date and time", "now": "Use current time", "targets": "Convert to", "targetZone": "Choose a city", "add": "Add a city", "remove": "Remove", "work": "Work hours", "night": "Night", "sameTime": "Same time", "gap": "That date and time does not exist because the clocks skip ahead for daylight saving. Please change the time.", "ambiguous": "Clocks go back on this date, so this time happens twice. The earlier one (daylight saving time) is used.", "disclaimer": "Time zone rules come from the time zone data built into your browser. If a country changes its rules, an old browser may be wrong, so double-check important appointments. “Work hours” means 9:00–18:00 local time and “Night” 22:00–7:00, a rule set by this tool.", "defaultSource": "Europe/London", "defaultTargets": "America/New_York,America/Los_Angeles,Asia/Kolkata,Asia/Tokyo"},
+      howTo: ["Choose the “From city” and enter a date and time. The defaults are your device’s time zone and the current time.", "Read the local time, date, UTC offset and hour difference for each city below. Use “Add a city” to show up to six.", "Look for a time where cities show the green “Work hours” tag to pick a meeting slot. Cities where the date shifts a day forward or back show it on the date line."],
+      faq: [{"q": "Does it handle daylight saving time?", "a": "Yes. The UTC offset of every city is worked out for the date you enter, so the same two cities can show a different difference in summer and winter."}, {"q": "Why does it say the time does not exist?", "a": "On the day clocks jump forward for daylight saving, an hour is skipped and the times inside it never happen. For example, 2:30 a.m. on 8 March 2026 in New York. Change the time and it will convert."}, {"q": "My city is not in the list.", "a": "Pick a large nearby city that shares your time zone. If your device’s time zone is missing from the list, it is added at the top of the “From city” menu automatically."}, {"q": "Is my time sent anywhere?", "a": "No. Everything is calculated in your browser and nothing is stored or sent."}],
+    },
     'date-calculator': {
       name: "Date Calculator: Days Between Dates",
       short: "Count the days between two dates, add or subtract days, weeks, months, years or weekdays, and run a countdown to any date.",

@@ -31,6 +31,7 @@ export const tools = [
   { id: 'transit-cards', category: 'travel' },
   { id: 'trekking', category: 'travel' },
   { id: 'laundromat', category: 'travel' },
+  { id: 'time-zone-converter', category: 'travel' },
   { id: 'personality-test', category: 'fun' },
   { id: 'saju', category: 'fun' },
   { id: 'spin-wheel', category: 'fun' },

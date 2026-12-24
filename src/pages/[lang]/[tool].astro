@@ -10,6 +10,7 @@ import ImageToPdf from '../../widgets/ImageToPdf.astro';
 import QrCode from '../../widgets/QrCode.astro';
 import PasswordGenerator from '../../widgets/PasswordGenerator.astro';
 import DateCalculator from '../../widgets/DateCalculator.astro';
+import TimeZoneConverter from '../../widgets/TimeZoneConverter.astro';
 import RadioPlayer from '../../widgets/RadioPlayer.astro';
 import FocusTimer from '../../widgets/FocusTimer.astro';
 import TypingPractice from '../../widgets/TypingPractice.astro';
@@ -90,6 +91,7 @@ const widgets = {
   'qr-code': QrCode,
   'password-generator': PasswordGenerator,
   'date-calculator': DateCalculator,
+  'time-zone-converter': TimeZoneConverter,
 } satisfies Record<ToolId, unknown>;
 
 let title: string;

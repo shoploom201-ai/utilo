@@ -1,0 +1,174 @@
+---
+// 시간대 변환기. 계산: src/lib/timezone.ts (브라우저 내장 Intl 시간대 데이터 사용). 입력은 서버로 가지 않습니다.
+import ToolInfo from '../components/ToolInfo.astro';
+import { t, type Locale } from '../i18n';
+import { zones } from '../lib/timezone';
+
+const { lang } = Astro.props as { lang: Locale };
+const d = t(lang);
+const tool = d.tools['time-zone-converter']!;
+const ui = tool.ui;
+---
+
+<h1>{tool.name}</h1>
+<p class="lead">{tool.short}</p>
+
+<section class="tool card tzc" id="tzc" data-lang={lang} data-labels={JSON.stringify(ui)} data-zones={JSON.stringify(zones)}>
+  <div class="grid-2">
+    <label>
+      {ui.sourceZone}
+      <select id="tzc-src"></select>
+    </label>
+    <label>
+      {ui.time}
+      <input id="tzc-time" type="datetime-local" step="60" min="0100-01-01T00:00" max="9000-12-31T23:59" />
+    </label>
+  </div>
+  <p class="tzc-actions"><button type="button" class="btn ghost" id="tzc-now">{ui.now}</button></p>
+  <p class="tzc-msg note" id="tzc-msg" role="status"></p>
+
+  <h2 class="tzc-h">{ui.targets}</h2>
+  <ul class="tzc-list" id="tzc-list"></ul>
+  <p><button type="button" class="btn ghost" id="tzc-add">{ui.add}</button></p>
+  <p class="privacy-note">{d.common.privacyNote}</p>
+</section>
+
+<p class="note">{ui.disclaimer}</p>
+
+<ToolInfo lang={lang} howTo={tool.howTo} faq={tool.faq} />
+
+<style is:global>
+  #tzc .tzc-actions { margin: .25rem 0 .25rem; }
+  #tzc .tzc-msg { min-height: 0; margin: .25rem 0 0; }
+  #tzc .tzc-msg:empty { display: none; }
+  #tzc .tzc-h { font-size: 1.05rem; margin: 1rem 0 .5rem; }
+  #tzc .tzc-list { list-style: none; margin: 0 0 .75rem; padding: 0; display: grid; gap: .6rem; }
+  #tzc .tzc-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 15rem); gap: .5rem .75rem; align-items: center; padding: .7rem .8rem; border: 1px solid var(--line, #e3e6ee); border-radius: .75rem; }
+  #tzc .tzc-ctl { display: flex; gap: .4rem; align-items: center; min-width: 0; }
+  #tzc .tzc-ctl label { flex: 1; min-width: 0; }
+  #tzc .tzc-row select { min-width: 0; width: 100%; }
+  #tzc .tzc-big { font-size: 1.6rem; font-weight: 700; font-variant-numeric: tabular-nums; line-height: 1.1; }
+  #tzc .tzc-sub { font-size: .9rem; color: var(--muted, #555); overflow-wrap: anywhere; }
+  #tzc .tzc-tag { display: inline-block; margin-left: .5rem; padding: .05rem .5rem; border-radius: 999px; font-size: .78rem; font-weight: 600; background: #eef2ff; color: #1f3fbf; vertical-align: middle; }
+  #tzc .tzc-tag.night { background: #1f2937; color: #fff; }
+  #tzc .tzc-tag.work { background: #dcfce7; color: #14532d; }
+  #tzc .tzc-row .btn { white-space: nowrap; }
+  #tzc input[type='datetime-local'] { max-width: 100%; min-width: 0; }
+  @media (max-width: 560px) { #tzc .tzc-row { grid-template-columns: minmax(0, 1fr); } }
+</style>
+
+<script>
+  import { cityName, dayPart, offsetLabel, offsetMinutes, wallToUtc, zones as defaultZones } from '../lib/timezone';
+
+  const root = document.getElementById('tzc') as HTMLElement;
+  const lang = root.dataset.lang ?? 'en';
+  const ui = JSON.parse(root.dataset.labels ?? '{}') as Record<string, string>;
+  const $ = <T extends HTMLElement>(s: string) => root.querySelector<T>(s)!;
+  const src = $<HTMLSelectElement>('#tzc-src');
+  const timeIn = $<HTMLInputElement>('#tzc-time');
+  const list = $<HTMLUListElement>('#tzc-list');
+  const msg = $<HTMLElement>('#tzc-msg');
+  const MAX = 6;
+
+  const valid = (z: string) => { try { new Intl.DateTimeFormat('en', { timeZone: z }); return true; } catch { return false; } };
+  const browserZone = Intl.DateTimeFormat().resolvedOptions().timeZone;
+  const zoneList: string[] = [...defaultZones];
+  if (browserZone && valid(browserZone) && !zoneList.includes(browserZone)) zoneList.unshift(browserZone);
+
+  const nameCache = new Map<string, string>();
+  const longName = (z: string, ms: number) => {
+    const key = z + Math.floor(ms / 86_400_000);
+    if (!nameCache.has(key)) {
+      const p = new Intl.DateTimeFormat(lang, { timeZone: z, timeZoneName: 'long' }).formatToParts(new Date(ms)).find((x) => x.type === 'timeZoneName');
+      nameCache.set(key, p?.value ?? '');
+    }
+    return nameCache.get(key)!;
+  };
+
+  const dateF = (z: string) => new Intl.DateTimeFormat(lang, { timeZone: z, weekday: 'short', year: 'numeric', month: 'short', day: 'numeric' });
+  const timeF = (z: string) => new Intl.DateTimeFormat(lang, { timeZone: z, hour: 'numeric', minute: '2-digit' });
+  const hourF = new Intl.NumberFormat(lang, { style: 'unit', unit: 'hour', unitDisplay: 'short', signDisplay: 'exceptZero', maximumFractionDigits: 2 });
+  const hourOf = (z: string, ms: number) => +new Intl.DateTimeFormat('en-US', { timeZone: z, hourCycle: 'h23', hour: 'numeric' }).format(new Date(ms));
+
+  function fillSelect(sel: HTMLSelectElement, current: string) {
+    sel.innerHTML = '';
+    for (const z of zoneList) {
+      const o = document.createElement('option');
+      o.value = z;
+      o.textContent = z === 'UTC' ? 'UTC' : cityName(z);
+      sel.appendChild(o);
+    }
+    sel.value = zoneList.includes(current) ? current : zoneList[0];
+  }
+
+  // 기본 시간대: 보내는 쪽은 내 기기 시간대, 받는 쪽은 언어별 기본값
+  const defaultTargets = (ui.defaultTargets ?? '').split(',').map((s) => s.trim()).filter(valid);
+  const sourceDefault = valid(browserZone) ? browserZone : ui.defaultSource;
+  fillSelect(src, sourceDefault);
+
+  function addRow(z: string) {
+    if (list.children.length >= MAX) return;
+    const li = document.createElement('li');
+    li.className = 'tzc-row';
+    li.innerHTML = '<div class="tzc-main"><div class="tzc-big" data-r="time">—</div><div class="tzc-sub" data-r="date"></div><div class="tzc-sub" data-r="meta"></div></div><div class="tzc-ctl"><label><span class="sr-only"></span><select data-r="zone"></select></label> <button type="button" class="btn ghost" data-r="rm"></button></div>';
+    li.querySelector('.sr-only')!.textContent = ui.targetZone;
+    const rm = li.querySelector<HTMLButtonElement>('[data-r="rm"]')!;
+    rm.textContent = ui.remove;
+    rm.addEventListener('click', () => { li.remove(); update(); });
+    fillSelect(li.querySelector<HTMLSelectElement>('[data-r="zone"]')!, z);
+    list.appendChild(li);
+  }
+
+  function setNow() {
+    const n = new Date();
+    const f = new Intl.DateTimeFormat('en-US', { timeZone: src.value, hourCycle: 'h23', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' });
+    const p: Record<string, string> = {};
+    for (const x of f.formatToParts(n)) p[x.type] = x.value;
+    timeIn.value = `${p.year.padStart(4, '0')}-${p.month}-${p.day}T${p.hour}:${p.minute}`;
+  }
+
+  function update() {
+    msg.textContent = '';
+    const rows = [...list.children] as HTMLElement[];
+    const m = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})/.exec(timeIn.value);
+    const blank = (r: HTMLElement) => { r.querySelector('[data-r="time"]')!.textContent = '—'; r.querySelector('[data-r="date"]')!.textContent = ''; r.querySelector('[data-r="meta"]')!.textContent = ''; };
+    if (!m) { rows.forEach(blank); return; }
+    const w = { y: +m[1], m: +m[2], d: +m[3], h: +m[4], mi: +m[5] };
+    const res = wallToUtc(w, src.value);
+    if (!res) { msg.textContent = ui.gap; rows.forEach(blank); return; }
+    if (res.ambiguous) msg.textContent = ui.ambiguous;
+    const ms = res.ms;
+    const srcOff = offsetMinutes(ms, src.value);
+    for (const opt of [...src.options]) opt.textContent = (opt.value === 'UTC' ? 'UTC' : cityName(opt.value)) + ` (${offsetLabel(offsetMinutes(ms, opt.value))})`;
+    for (const r of rows) {
+      const sel = r.querySelector<HTMLSelectElement>('[data-r="zone"]')!;
+      for (const opt of [...sel.options]) opt.textContent = (opt.value === 'UTC' ? 'UTC' : cityName(opt.value)) + ` (${offsetLabel(offsetMinutes(ms, opt.value))})`;
+      const z = sel.value;
+      const off = offsetMinutes(ms, z);
+      const date = new Date(ms);
+      const part = dayPart(hourOf(z, ms));
+      const tag = part === 'other' ? '' : `<span class="tzc-tag ${part}"></span>`;
+      r.querySelector('[data-r="time"]')!.innerHTML = '<span></span>' + tag;
+      r.querySelector('[data-r="time"] span')!.textContent = timeF(z).format(date);
+      if (tag) r.querySelector('.tzc-tag')!.textContent = part === 'work' ? ui.work : ui.night;
+      r.querySelector('[data-r="date"]')!.textContent = dateF(z).format(date);
+      const diff = (off - srcOff) / 60;
+      const nm = longName(z, ms);
+      r.querySelector('[data-r="meta"]')!.textContent = [offsetLabel(off), nm, diff === 0 ? ui.sameTime : hourF.format(diff)].filter(Boolean).join(' · ');
+    }
+  }
+
+  $('#tzc-now').addEventListener('click', () => { setNow(); update(); });
+  $('#tzc-add').addEventListener('click', () => {
+    const used = new Set([...list.querySelectorAll<HTMLSelectElement>('[data-r="zone"]')].map((s) => s.value));
+    used.add(src.value);
+    addRow(zoneList.find((z) => !used.has(z)) ?? zoneList[0]);
+    update();
+  });
+  root.addEventListener('input', update);
+  root.addEventListener('change', update);
+
+  (defaultTargets.filter((z) => z !== src.value).slice(0, 4)).forEach(addRow);
+  setNow();
+  update();
+</script>

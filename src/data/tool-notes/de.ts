@@ -4,6 +4,11 @@ import type { ToolNotes } from './types';
 const de: ToolNotes = {
   labels: { how: 'So funktioniert es', example: 'Rechenbeispiel', mistakes: 'Häufige Fehler' },
   notes: {
+    'time-zone-converter': {
+      how: ["Mit den Zeitzonendaten Ihres Browsers ermittelt das Tool den UTC-Versatz der Ausgangsstadt zum eingegebenen Datum und rechnet die Zeit in UTC um. Danach wird der jeweilige Versatz jeder Stadt angewendet.", "Der Unterschied zwischen zwei Städten ist die Differenz ihrer UTC-Versätze. Da sich der Versatz mit dem Datum ändern kann, wird er für das gewählte Datum neu berechnet."],
+      example: "9:00 Uhr in Seoul am 24. Dezember 2026 sind in London 0:00 Uhr am selben Tag, in New York 19:00 Uhr am Vortag (Mittwoch, 23. Dezember), in Kolkata 5:30 Uhr und in Sydney 11:00 Uhr. Dieselben 9:00 Uhr in Seoul am 1. Juli 2026 sind in New York 20:00 Uhr am 30. Juni – 13 statt der 14 Stunden im Winter.",
+      mistakes: ["Die Zeitverschiebung als feste Zahl im Kopf behalten. Wo Sommerzeit gilt, kann sie sich je nach Jahreszeit um eine Stunde ändern – rechnen Sie für das echte Datum.", "Das Datum übersehen. Eine passende Uhrzeit kann in der anderen Stadt auf den Vor- oder Folgetag fallen.", "Nur die Arbeitszeit der anderen Person beachten. Suchen Sie Zeiten, bei denen beide Städte „Arbeitszeit“ anzeigen."],
+    },
     'date-calculator': {
       how: ["Jedes Datum wird in eine fortlaufende Tagesnummer ab einem festen Startpunkt umgewandelt, daher verschieben Sommerzeit und Zeitzonen das Ergebnis nicht. Die Tage zwischen zwei Daten sind die Differenz der Nummern.","Jahre, Monate und Tage werden im Kalender bestimmt: Zum Startdatum werden ganze Monate addiert, solange das Enddatum nicht überschritten wird, die übrigen Tage werden gezählt. Arbeitstage zählen ohne Samstage und Sonntage."],
       example: "Startet man am 17. Dezember 2026 (Donnerstag) und addiert 100 Tage, ergibt das den 27. März 2027, einen Samstag. Der Abstand beträgt 14 Wochen und 2 Tage, im Kalender 3 Monate und 10 Tage, und enthält 72 Arbeitstage, weil Feiertage nicht abgezogen werden. Vom 17. bis 24. Dezember 2026 sind es 7 Tage, mit Endtag 8.",

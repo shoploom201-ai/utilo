@@ -9,6 +9,7 @@ type ToolSeo = Record<ToolId, { slug: string; title: string }>;
 
 export const toolSeo: Record<Locale, Partial<ToolSeo>> = {
   hi: {
+    'time-zone-converter': { slug: "टाइम-ज़ोन-कन्वर्टर", title: "टाइम ज़ोन कन्वर्टर – दुनिया के शहरों का समय और समय अंतर (डेलाइट सेविंग सहित, मुफ़्त)" },
     'date-calculator': { slug: "तारीख-कैलकुलेटर", title: "तारीख कैलकुलेटर – दो तारीखों के बीच दिन गिनें, दिन जोड़ें-घटाएँ (मुफ़्त)" },
     'qr-code': { slug: "qr-कोड-जनरेटर", title: "QR कोड जनरेटर – लिंक, वाई-फ़ाई और संपर्क के लिए मुफ़्त QR कोड (PNG और SVG)" },
     'password-generator': { slug: "पासवर्ड-जनरेटर", title: "पासवर्ड जनरेटर – मुफ़्त सुरक्षित रैंडम पासवर्ड बनाएँ (लंबाई और चिह्न चुनें)" },
@@ -33,6 +34,7 @@ export const toolSeo: Record<Locale, Partial<ToolSeo>> = {
     tuner: { slug: 'गिटार-ट्यूनर', title: 'गिटार ट्यूनर ऑनलाइन – माइक से गिटार, उकुलेले, वायलिन ट्यून करें' },
   },
   'zh-hant': {
+    'time-zone-converter': { slug: "時差計算機", title: "時差計算機｜世界時間轉換、各城市當地時間一次看（含夏令時間、免費）" },
     'date-calculator': { slug: "日期計算機", title: "日期計算機｜兩個日期相差幾天、幾天後是幾月幾號（免費）" },
     'qr-code': { slug: "qr-code產生器", title: "QR Code 產生器｜免費製作網址、WiFi、聯絡人 QR Code（PNG・SVG 下載）" },
     'password-generator': { slug: "密碼產生器", title: "密碼產生器｜免費產生安全的隨機密碼（可選長度與符號）" },
@@ -58,6 +60,7 @@ export const toolSeo: Record<Locale, Partial<ToolSeo>> = {
     tuner: { slug: '吉他調音器', title: '吉他調音器線上｜用麥克風為吉他・烏克麗麗調音' },
   },
   fr: {
+    'time-zone-converter': { slug: "convertisseur-de-fuseaux-horaires", title: "Convertisseur de fuseaux horaires – Décalage horaire entre villes (heure d’été incluse, gratuit)" },
     'date-calculator': { slug: "calculateur-de-dates", title: "Calculateur de dates – Jours entre deux dates, ajouter ou retirer des jours (gratuit)" },
     'qr-code': { slug: "generateur-qr-code", title: "Générateur de QR code gratuit – QR pour liens, Wi-Fi et contacts (PNG et SVG)" },
     'password-generator': { slug: "generateur-de-mot-de-passe", title: "Générateur de mot de passe – Créez des mots de passe aléatoires sûrs gratuitement (longueur et symboles)" },
@@ -85,6 +88,7 @@ export const toolSeo: Record<Locale, Partial<ToolSeo>> = {
     'saas-cost': { slug: 'calculateur-cout-saas', title: 'Calculateur de coûts SaaS – Abonnements logiciels et IA' },
   },
   de: {
+    'time-zone-converter': { slug: "zeitzonenrechner", title: "Zeitzonenrechner – Zeitumrechnung & Zeitverschiebung zwischen Städten (mit Sommerzeit, kostenlos)" },
     'date-calculator': { slug: "datumsrechner", title: "Datumsrechner – Tage zwischen zwei Daten berechnen, Tage addieren (kostenlos)" },
     'qr-code': { slug: "qr-code-erstellen", title: "QR-Code erstellen – kostenloser QR-Code-Generator für Links, WLAN und Kontakte (PNG & SVG)" },
     'password-generator': { slug: "passwort-generator", title: "Passwort-Generator – Sichere Zufallspasswörter kostenlos erstellen (Länge & Sonderzeichen)" },
@@ -112,6 +116,7 @@ export const toolSeo: Record<Locale, Partial<ToolSeo>> = {
     'saas-cost': { slug: 'saas-kostenrechner', title: 'SaaS-Kostenrechner – Software- & KI-Abos berechnen und sparen' },
   },
   ko: {
+    'time-zone-converter': { slug: "시차-계산기", title: "시차 계산기 – 세계 시간 변환·시간대 변환기 (서머타임 자동 반영, 무료)" },
     'date-calculator': { slug: "날짜-계산기", title: "날짜 계산기 – D-day·두 날짜 사이 일수·며칠 후 날짜 계산 (무료)" },
     'qr-code': { slug: "qr코드-만들기", title: "QR코드 만들기 – 링크·와이파이·연락처 QR 무료 생성 (PNG·SVG 저장)" },
     'password-generator': { slug: "비밀번호-생성기", title: "비밀번호 생성기 – 안전한 무작위 비밀번호 무료 만들기 (길이·특수문자 선택)" },
@@ -143,6 +148,7 @@ export const toolSeo: Record<Locale, Partial<ToolSeo>> = {
     'image-to-pdf': { slug: '이미지-pdf-변환', title: '이미지 PDF 변환 - JPG·PNG 사진을 PDF로 합치기 무료' },
   },
   ja: {
+    'time-zone-converter': { slug: "時差計算", title: "時差計算・世界時間変換｜都市ごとの現地時刻を一度に確認（サマータイム対応・無料）" },
     'date-calculator': { slug: "日数計算", title: "日数計算｜2つの日付の間の日数・〇日後の日付を計算（無料）" },
     'qr-code': { slug: "qrコード作成", title: "QRコード作成｜URL・Wi-Fi・連絡先のQRコードを無料で作成（PNG・SVG保存）" },
     'password-generator': { slug: "パスワード生成", title: "パスワード生成｜安全なランダムパスワードを無料で作成（長さ・記号を選択）" },
@@ -174,6 +180,7 @@ export const toolSeo: Record<Locale, Partial<ToolSeo>> = {
     'image-to-pdf': { slug: '画像pdf変換', title: '画像をPDFに変換｜JPG・PNGを1つのPDFにまとめる（無料）' },
   },
   es: {
+    'time-zone-converter': { slug: "conversor-de-zonas-horarias", title: "Conversor de zonas horarias – Diferencia horaria entre ciudades (con horario de verano, gratis)" },
     'date-calculator': { slug: "calculadora-de-fechas", title: "Calculadora de fechas – Días entre dos fechas, sumar y restar días (gratis)" },
     'qr-code': { slug: "generador-de-codigos-qr", title: "Generador de códigos QR gratis – QR para enlaces, WiFi y contactos (PNG y SVG)" },
     'password-generator': { slug: "generador-de-contrasenas", title: "Generador de contraseñas – Crea contraseñas aleatorias seguras gratis (longitud y símbolos)" },
@@ -205,6 +212,7 @@ export const toolSeo: Record<Locale, Partial<ToolSeo>> = {
     'image-to-pdf': { slug: 'convertir-imagenes-a-pdf', title: 'Convertir imágenes a PDF gratis: JPG y PNG a PDF' },
   },
   en: {
+    'time-zone-converter': { slug: "time-zone-converter", title: "Time Zone Converter – World Clock & Meeting Time Planner (DST-aware, Free)" },
     'date-calculator': { slug: "date-calculator", title: "Date Calculator – Days Between Dates, Add or Subtract Days (Free)" },
     'qr-code': { slug: "qr-code-generator", title: "QR Code Generator – Free QR Codes for Links, Wi-Fi and Contacts (PNG & SVG)" },
     'password-generator': { slug: "password-generator", title: "Password Generator – Free Random Password Maker (Choose Length & Symbols)" },

@@ -297,5 +297,53 @@
     "sources": [],
     "status": "published",
     "blockedReason": ""
+  },
+  {
+    "date": "2026-12-24",
+    "team": "util",
+    "kind": "tool",
+    "id": "time-zone-converter",
+    "title": "시차 계산기 (세계 시간 변환)",
+    "summary": "한 도시의 날짜·시각을 넣으면 최대 6개 도시의 현지 시각·날짜·UTC 오프셋·시차를 한 번에 보여 주고, 그날 기준 서머타임을 반영하며 업무 시간대·밤을 표시하는 도구. 브라우저 내장 Intl 시간대 데이터만 사용.",
+    "urls": {
+      "ko": "https://kitwise.uk/ko/시차-계산기/",
+      "en": "https://kitwise.uk/en/time-zone-converter/",
+      "ja": "https://kitwise.uk/ja/時差計算/",
+      "es": "https://kitwise.uk/es/conversor-de-zonas-horarias/",
+      "de": "https://kitwise.uk/de/zeitzonenrechner/",
+      "fr": "https://kitwise.uk/fr/convertisseur-de-fuseaux-horaires/",
+      "zh-hant": "https://kitwise.uk/zh-hant/時差計算機/",
+      "hi": "https://kitwise.uk/hi/टाइम-ज़ोन-कन्वर्टर/"
+    },
+    "rejected": [
+      {
+        "idea": "단위 변환기",
+        "reason": "이전 회차에서 보류한 이유(나라별 단위 기본값 차이)가 그대로라 제외"
+      },
+      {
+        "idea": "퍼센트 계산기",
+        "reason": "기존 부가세·대출·복리 계산기와 쓰임이 겹침"
+      },
+      {
+        "idea": "팁·더치페이 계산기",
+        "reason": "나라별 팁 관습이 사실 주장이라 이번 환경에서 공식 출처를 열 수 없어 보류"
+      },
+      {
+        "idea": "나이·만 나이 계산기",
+        "reason": "기존 날짜 계산기(date-calculator)와 검색 의도가 거의 같음"
+      }
+    ],
+    "factCheck": {
+      "claims": 14,
+      "verified": 14,
+      "removed": 0,
+      "note": "외부 사이트(MDN·IANA)는 네트워크 제한으로 못 열어, 세금·법 같은 외부 사실 주장은 넣지 않고 도구 동작과 Node Intl 실행값만 근거로 삼음. 검증: 서울 2026-12-24 09:00 → 런던 00:00·뉴욕 전날 19:00·콜카타 05:30·시드니 11:00, 서울 2026-07-01 09:00 → 뉴욕 6/30 20:00(13시간 차), 타이베이 12/24 09:00 → 서울 10:00·런던 01:00·뉴욕 전날 20:00, 7/1 → 뉴욕 6/30 21:00, 뉴욕 2026-03-08 02:30은 없는 시각(null), 2026-11-01 01:30은 중복(이른 쪽=05:30Z 선택). 헤드리스 브라우저에서 입력→결과, 없는 시각 안내, 도시 6개 제한, 360px 가로 넘침 없음 확인. 업무(9~18시)·밤(22~7시) 기준은 도구 자체 정의라고 문구에 명시.",
+      "sources": []
+    },
+    "sources": [
+      "Node 22 Intl(IANA 시간대 데이터) 실행 결과로 직접 대조 (외부 URL은 접속 불가)"
+    ],
+    "status": "published",
+    "blockedReason": ""
   }
 ]

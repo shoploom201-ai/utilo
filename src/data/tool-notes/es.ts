@@ -4,6 +4,11 @@ import type { ToolNotes } from './types';
 const es: ToolNotes = {
   labels: { how: 'Cómo funciona', example: 'Ejemplo práctico', mistakes: 'Errores frecuentes' },
   notes: {
+    'time-zone-converter': {
+      how: ["Con los datos de zonas horarias del navegador, la herramienta calcula el desfase UTC de la ciudad de origen en la fecha indicada y pasa la hora a UTC. Después aplica el desfase de cada ciudad para obtener su hora local.", "La diferencia entre dos ciudades es la resta de sus desfases UTC. Como el desfase puede cambiar según la fecha, se recalcula para la fecha elegida."],
+      example: "Las 9:00 en Seúl el 24 de diciembre de 2026 son las 0:00 de ese día en Londres, las 19:00 del día anterior (miércoles 23 de diciembre) en Nueva York, las 5:30 en Calcuta y las 11:00 en Sídney. Esas mismas 9:00 en Seúl el 1 de julio de 2026 son las 20:00 del 30 de junio en Nueva York: 13 horas de diferencia en lugar de las 14 del invierno.",
+      mistakes: ["Memorizar la diferencia horaria como un número fijo. Donde hay horario de verano, puede variar una hora según la estación; calcula para la fecha real.", "No mirar la fecha. Una hora que parece buena puede caer el día anterior o siguiente en la otra ciudad.", "Mirar solo el horario laboral de la otra persona. Busca horas en las que ambas ciudades muestren «Horario laboral»."],
+    },
     'date-calculator': {
       how: ["Cada fecha se convierte en un número de día contado desde un punto fijo, así que el horario de verano y las zonas horarias no cambian el resultado. Los días entre dos fechas son la diferencia de esos números.","Los años, meses y días se calculan en el calendario: se suman meses enteros a la fecha inicial mientras no pasen de la final y se cuentan los días sobrantes. Los días laborables se cuentan saltando sábados y domingos."],
       example: "Si empiezas el 17 de diciembre de 2026 (jueves) y sumas 100 días, llegas al 27 de marzo de 2027, sábado. La diferencia es de 14 semanas y 2 días, o 3 meses y 10 días de calendario, y contiene 72 días laborables porque no se restan los festivos. Del 17 al 24 de diciembre de 2026 hay 7 días, u 8 si se cuenta también el día final.",
