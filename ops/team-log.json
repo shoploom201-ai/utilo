@@ -345,5 +345,53 @@
     ],
     "status": "published",
     "blockedReason": ""
+  },
+  {
+    "date": "2026-12-25",
+    "team": "blog",
+    "kind": "post",
+    "id": "password-length-guide",
+    "title": "비밀번호는 몇 글자가 적당할까? — 특수문자보다 길이가 중요한 이유",
+    "summary": "NIST SP 800-63B-4 기준(15자·8자·64자·구성규칙·주기 변경 금지)과 길이 vs 문자 종류 강도 계산표를 담은 글. 이번 주 새 도구 비밀번호 생성기로 연결. 막대그래프 표지는 직접 제작.",
+    "urls": {
+      "ko": "https://kitwise.uk/ko/blog/비밀번호-몇-글자-길이-특수문자/",
+      "en": "https://kitwise.uk/en/blog/how-long-should-a-password-be/",
+      "ja": "https://kitwise.uk/ja/blog/パスワード-何文字-長さ-記号/",
+      "es": "https://kitwise.uk/es/blog/cuantos-caracteres-contrasena-segura/",
+      "de": "https://kitwise.uk/de/blog/passwort-laenge-wie-lang/",
+      "fr": "https://kitwise.uk/fr/blog/longueur-mot-de-passe-combien-de-caracteres/",
+      "zh-hant": "https://kitwise.uk/zh-hant/blog/密碼要幾個字元-長度比符號重要/",
+      "hi": "https://kitwise.uk/hi/blog/पासवर्ड-कितने-अक्षर-का-होना-चाहिए/"
+    },
+    "rejected": [
+      {
+        "idea": "QR코드 스캔 실패 원인",
+        "reason": "wifi-qr-guests 글 및 QR 도구와 검색 의도 중복(지난 일지에서도 탈락)"
+      },
+      {
+        "idea": "연말 D-day 카운트다운",
+        "reason": "count-days-between-dates 글과 중복"
+      },
+      {
+        "idea": "해외 회의 시차·서머타임 글",
+        "reason": "유효하나 시차 도구 설명과 겹치는 부분이 커서 다음 후보로 보류"
+      },
+      {
+        "idea": "소득세·연말정산 변경 글",
+        "reason": "tax-changes-2027 등 기존 글과 중복"
+      }
+    ],
+    "factCheck": {
+      "claims": 9,
+      "verified": 9,
+      "removed": 0,
+      "note": "NIST 공식 사이트는 이 세션에서 직접 접속이 막혀 검색 결과(pages.nist.gov 발췌)로 15자/8자/64자/구성규칙 금지/주기 변경 금지/차단 목록 문구를 대조. 강도표는 python log2로 직접 계산(37.6/70.5/71.5/95.3/103.1), 도구 안내 문구와 일치. 8개 언어 숫자 동일 확인. 글에 직접 접속 못 했다는 점 명시."
+    },
+    "sources": [
+      "https://pages.nist.gov/800-63-4/sp800-63b/authenticators/",
+      "https://pages.nist.gov/800-63-4/sp800-63b.html"
+    ],
+    "status": "published",
+    "blockedReason": ""
   }
 ]
