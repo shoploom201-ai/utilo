@@ -2,7 +2,7 @@
 import type { ToolNotes } from './types';
 
 const fr: ToolNotes = {
-  labels: { how: 'Comment ça marche', example: 'Exemple chiffré', mistakes: 'Erreurs fréquentes' },
+  labels: { how: 'Comment ça marche', example: 'Exemple chiffré', mistakes: 'Erreurs fréquentes', checked: 'Vérifié le', sources: 'Sources' },
   notes: {
     'time-zone-converter': {
       how: ["Avec les données de fuseaux horaires du navigateur, l’outil calcule le décalage UTC de la ville de départ à la date saisie et convertit l’heure en UTC. Il applique ensuite le décalage de chaque ville pour obtenir son heure locale.", "L’écart entre deux villes est la différence de leurs décalages UTC. Le décalage pouvant changer selon la date, il est recalculé pour la date choisie."],

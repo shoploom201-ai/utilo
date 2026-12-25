@@ -2,7 +2,7 @@
 import type { ToolNotes } from './types';
 
 const zhHant: ToolNotes = {
-  labels: { how: '計算原理', example: '實際例子', mistakes: '常見錯誤' },
+  labels: { how: '計算原理', example: '實際例子', mistakes: '常見錯誤', checked: '費率確認日', sources: '來源' },
   notes: {
     'time-zone-converter': {
       how: ["工具使用瀏覽器內建的時區資料，求出起始城市在你輸入的日期時的 UTC 偏移，把時間換成世界協調時間（UTC），再加上各城市自己的偏移，得出當地時間。", "兩個城市的時差就是它們 UTC 偏移的差。偏移可能隨日期改變，所以每次都依你選的日期重新計算。"],

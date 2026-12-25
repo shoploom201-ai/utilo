@@ -431,6 +431,16 @@ tr.cancelled td:nth-child(2) input, #s-rank tr.cancelled td:first-child { text-d
 .faq p { padding-bottom: .6rem; }
 .faq p { margin: .5rem 0 0; color: var(--muted); }
 .prose p { max-width: 68ch; }
+/* 도구 해설 안의 다음 해 변경 안내 상자 · 출처 줄 */
+.tool-notes .callout { margin: 1.6rem 0 0; padding: 1rem 1.25rem; border-left: 4px solid var(--accent); background: var(--surface); border-radius: 0 var(--radius) var(--radius) 0; }
+.tool-notes .callout h2 { margin-top: 0; }
+.tool-notes .callout p { margin: .4rem 0 0; }
+.tool-notes .tool-sources { margin-top: 1rem; }
+.tool-notes .tool-sources a { color: var(--accent); text-decoration: underline; text-underline-offset: 2px; overflow-wrap: anywhere; }
+/* 도구 페이지의 관련 블로그 가이드 */
+.tool-guides { margin-top: 1.6rem; }
+.tool-guides ul { margin: .5rem 0 0; padding-left: 1.1rem; display: grid; gap: .35rem; }
+.tool-guides a { color: var(--accent); text-decoration: underline; text-underline-offset: 2px; }
 
 @media (max-width: 480px) {
   .file-item { grid-template-columns: 48px 1fr; }
