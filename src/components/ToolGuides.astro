@@ -1,0 +1,71 @@
+---
+// 도구 페이지에서 같은 언어로 읽을 수 있는 관련 블로그 글로 이어 주는 내부 링크.
+// 글이 없는 언어에서는 아무것도 그리지 않습니다.
+import { getCollection } from 'astro:content';
+import type { Locale } from '../i18n';
+import type { ToolId } from '../tools';
+import { langOf, postPath, topicOf, type Post } from '../lib/blog';
+
+interface Props {
+  lang: Locale;
+  id: ToolId;
+}
+const { lang, id } = Astro.props;
+
+// 도구 → 블로그 주제 키 (앞에 있는 글을 먼저 보여 줌). 주제 키는 src/content/blog/<폴더> 이름
+const GUIDES: Partial<Record<ToolId, string[]>> = {
+  'us-paycheck': ['paycheck-2027-401k-ss-cap', 'first-paycheck', 'no-tax-on-overtime-paycheck', 'tax-changes-2027'],
+  'self-employed-tax': ['tax-changes-2027'],
+  mortgage: ['loan-repayment-methods', 'loan-refinance-fee', 'snowball-vs-avalanche'],
+  'debt-payoff': ['snowball-vs-avalanche'],
+  'loan-calculator': ['loan-repayment-methods', 'loan-refinance-fee', 'emi-formula', 'snowball-vs-avalanche'],
+  'compound-interest-calculator': ['compound-50-monthly'],
+  'vat-calculator': ['latam-vat-rates', 'eu-3-euro-zoll'],
+  'saas-cost': ['subscription-audit'],
+  'import-cost': ['direct-purchase-customs', 'chile-online-imports', 'taiwan-import-2000', 'eu-3-euro-zoll', 'japan-tax-refund-korea-customs'],
+  'jp-takehome': ['japan-take-home-pay', 'japan-pension-refund', 'japan-leaving-resident-tax', 'national-pension-rate-2027'],
+  'date-calculator': ['count-days-between-dates'],
+  'personality-test': ['mbti-personality-test'],
+  metronome: ['metronome-4-week-plan'],
+  'focus-timer': ['pomodoro-study'],
+  sudoku: ['sudoku-stuck-tips'],
+  tuner: ['guitar-tuning'],
+  'image-to-pdf': ['photo-to-pdf'],
+  'image-compressor': ['photo-size-kb'],
+  'qr-code': ['wifi-qr-guests'],
+  laundromat: ['japan-coin-laundry', 'korea-coin-laundry'],
+  'transit-cards': ['taiwan-easycard-ipass', 'korea-tmoney'],
+  trekking: ['trek-permits-nepal-patagonia', 'camino-days-by-pace', 'gr20-duree-reservation'],
+  phrasebook: ['japan-travel-phrases', 'rental-car-english-phrases'],
+  'car-diagnosis': ['rental-car-warning-lights'],
+};
+
+const LABELS: Partial<Record<Locale, string>> = {
+  en: 'Related guides',
+  ko: '함께 읽으면 좋은 가이드',
+  ja: 'あわせて読みたいガイド',
+  es: 'Guías relacionadas',
+};
+
+const topics = GUIDES[id] ?? [];
+const posts: Post[] = topics.length
+  ? (await getCollection('blog', (p) => !p.data.draft && langOf(p) === lang && topics.includes(topicOf(p)))).sort(
+      (a, b) => topics.indexOf(topicOf(a)) - topics.indexOf(topicOf(b)),
+    )
+  : [];
+---
+
+{
+  posts.length > 0 && (
+    <section class="tool-guides">
+      <h2>{LABELS[lang] ?? LABELS.en}</h2>
+      <ul>
+        {posts.map((post) => (
+          <li>
+            <a href={postPath(post)}>{post.data.title}</a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )
+}

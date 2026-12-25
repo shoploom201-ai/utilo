@@ -49,6 +49,7 @@ const ogImage = new URL(image?.src ?? '/og.png', site).href;
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     {noindex && <meta name="robots" content="noindex, follow" />}
+    {SITE.verification.google && <meta name="google-site-verification" content={SITE.verification.google} />}
     <link rel="canonical" href={urlFor(lang)} />
     {available.map((l) => <link rel="alternate" hreflang={l} href={urlFor(l)} />)}
     <link rel="alternate" hreflang="x-default" href={xDefaultPath ? new URL(xDefaultPath, site).href : urlFor(xDefault)} />

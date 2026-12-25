@@ -10,6 +10,13 @@ export const SITE = {
   author: { name: '아두' },
 
   /**
+   * Google Search Console 소유 확인(메타 태그 방식). GSC 에서 URL 접두사 방식으로 추가하면 주는
+   * content 값만 여기에 넣으면 <meta name="google-site-verification"> 가 자동으로 들어갑니다.
+   * DNS(Cloudflare) 방식으로 확인하면 비워 두어도 됩니다.
+   */
+  verification: { google: '' },
+
+  /**
    * Google AdSense — 승인 후에만 채우세요. 비어 있으면 광고 스크립트도 빈칸도 나오지 않습니다.
    * client: 게시자 ID (예: 'ca-pub-1234567890123456') — AdSense > 계정 > 계정 정보
    * slots : 광고 단위 ID (숫자). AdSense > 광고 > 광고 단위 기준 > "디스플레이 광고"를 3개 만들어 각각의 data-ad-slot 값을 넣으세요.
