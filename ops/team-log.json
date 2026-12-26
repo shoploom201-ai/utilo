@@ -393,5 +393,54 @@
     ],
     "status": "published",
     "blockedReason": ""
+  },
+  {
+    "date": "2026-12-26",
+    "team": "blog",
+    "kind": "post",
+    "id": "dst-gap-meeting-weeks",
+    "title": "미국·유럽과 정기 회의, 3월에 2주 동안 한 시간씩 어긋나는 이유 (2027년 날짜)",
+    "summary": "미국(3월 둘째 일요일~11월 첫째 일요일)과 EU(3월·10월 마지막 일요일) 서머타임 날짜 차이로 2027년 3/14~27, 10/31~11/6에 뉴욕–베를린 시차가 5시간이 되는 점과 회의 실수 줄이는 법. 시차 계산기로 연결.",
+    "urls": {
+      "ko": "https://kitwise.uk/ko/blog/미국-유럽-서머타임-시차-회의-시간/",
+      "en": "https://kitwise.uk/en/blog/dst-time-difference-us-europe-meetings/",
+      "ja": "https://kitwise.uk/ja/blog/米国-欧州-サマータイム-時差-会議/",
+      "es": "https://kitwise.uk/es/blog/cambio-de-hora-eeuu-europa-reuniones-diferencia-horaria/",
+      "de": "https://kitwise.uk/de/blog/zeitumstellung-usa-europa-zeitverschiebung-meeting/",
+      "fr": "https://kitwise.uk/fr/blog/changement-heure-usa-europe-decalage-reunion/",
+      "zh-hant": "https://kitwise.uk/zh-hant/blog/美國-歐洲-夏令時間-時差-開會/",
+      "hi": "https://kitwise.uk/hi/blog/अमेरिका-यूरोप-डेलाइट-सेविंग-टाइम-अंतर-मीटिंग/"
+    },
+    "rejected": [
+      {
+        "idea": "비밀번호 길이 가이드 후속편",
+        "reason": "어제 올린 password-length-guide 와 검색 의도 중복"
+      },
+      {
+        "idea": "D-day·날짜 계산 활용법",
+        "reason": "date-calculator 도구·count-days-between-dates 글과 중복"
+      },
+      {
+        "idea": "해외 직구 연말 관세 면세 한도",
+        "reason": "direct-purchase-customs 등 기존 관세 글과 중복"
+      },
+      {
+        "idea": "세계 각국 서머타임 종류 총정리",
+        "reason": "범위가 넓어 숫자 검증 부담이 크고 질문형이 아님 — 미국·EU 비교로 좁힘"
+      }
+    ],
+    "factCheck": {
+      "claims": 30,
+      "verified": 30,
+      "removed": 0,
+      "note": "미국 규칙(NIST)·EU 2027/2028 날짜(EUR-Lex C/2026/1660)는 nist.gov·eur-lex 직접 접속이 막혀 검색 결과에 인용된 내용으로 확인(직접 열람 아님). 시차 표 전 구간은 IANA tz 데이터베이스(zoneinfo)로 계산, 2027·2028 미국 날짜는 규칙을 달력에 적용해 요일까지 확인. 8개 언어 숫자 일치 확인."
+    },
+    "sources": [
+      "https://www.nist.gov/pml/time-and-frequency-division/popular-links/daylight-saving-time-dst",
+      "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=OJ%3AC_202601660",
+      "IANA tz database (python zoneinfo)"
+    ],
+    "status": "published",
+    "blockedReason": ""
   }
 ]
