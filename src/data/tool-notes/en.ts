@@ -2,7 +2,7 @@
 import type { ToolNotes } from './types';
 
 const en: ToolNotes = {
-  labels: { how: 'How it works', example: 'Worked example', mistakes: 'Common mistakes' },
+  labels: { how: 'How it works', example: 'Worked example', mistakes: 'Common mistakes', checked: 'Rates checked', sources: 'Sources' },
   notes: {
     'time-zone-converter': {
       how: ["Using the time zone data in your browser, the tool finds the UTC offset of the starting city on the date you enter and converts the time to UTC. It then applies each city’s own offset to get its local time.", "The difference between two cities is the difference of their UTC offsets. Offsets can change with the date, so it is recomputed for the date you chose."],
@@ -132,15 +132,33 @@ const en: ToolNotes = {
     },
     'us-paycheck': {
       how: [
-        'Federal income tax is calculated on your yearly pay minus pre-tax 401(k) contributions and the standard deduction, using the brackets for your filing status. Social Security (6.2% up to the yearly wage limit) and Medicare (1.45%) are taken from gross pay, and state tax comes from your state’s table.',
-        'The yearly total is divided by the number of paychecks, so the result is an average paycheck.',
+        'Federal income tax is worked out on your yearly pay minus pre-tax 401(k) contributions (capped at $24,500 for 2026) and the standard deduction for your filing status ($16,100 single, $24,150 head of household, $32,200 married filing jointly). The rest is taxed bracket by bracket, not at one flat rate: for 2026 the single brackets are 10% up to $12,400, 12% up to $50,400, 22% up to $105,700, 24% up to $201,775, 32% up to $256,225, 35% up to $640,600 and 37% above that.',
+        'Social Security (6.2%) applies to gross wages up to $184,500 in 2026, so the most an employee pays is $11,439. Medicare (1.45%) applies to all wages, and the 0.9% Additional Medicare Tax applies to wages over $200,000 for single and head of household filers or over $250,000 for married couples filing jointly. 401(k) contributions lower income tax but not these FICA taxes.',
+        "State income tax uses each state's own brackets, standard deduction and personal exemption or credit, with the changes made for 2026 included (for example Georgia 4.99%, Utah 4.45%, West Virginia's 5% rate cut, South Carolina's new two-bracket schedule, Arkansas 3.7% and California's 2026 inflation-adjusted schedules). Nine states have no tax on wages: Alaska, Florida, Nevada, New Hampshire, South Dakota, Tennessee, Texas, Washington and Wyoming.",
+        'The yearly total is divided by the number of paychecks (52 weekly, 26 biweekly, 24 semimonthly, 12 monthly) to give an average paycheck. Local city or county taxes and itemised deductions are not included.',
       ],
-      example: 'Single, $60,000 a year in Texas, paid every two weeks: federal tax about $5,020, Social Security $3,720, Medicare $870 and no state income tax. Take-home pay is about $50,390 a year, or about $1,938 per paycheck. The same salary in California adds about $1,649 of state tax.',
+      example:
+        'Single, $60,000 a year in Texas, paid every two weeks: taxable income is $60,000 − $16,100 = $43,900, so federal tax is about $5,020 (10% on the first $12,400 and 12% on the next $31,500). Social Security is $3,720, Medicare $870 and state income tax is zero. Take-home pay is about $50,390 a year, or $1,938 per paycheck — an effective tax rate of 16%, with a 12% top bracket.\n\nThe same salary in California adds about $1,573 of state income tax on the 2026 schedule, bringing take-home pay to about $48,817. At $75,000 in California, federal tax is about $7,670 and state tax about $2,665, leaving about $58,927, or $2,266 every two weeks.',
       mistakes: [
         'Comparing with a pay stub that includes health insurance or other benefit deductions, which this estimate leaves out.',
         'Expecting a 401(k) to lower Social Security and Medicare. It lowers income tax only.',
+        'Entering a 401(k) percentage above the $24,500 limit. The calculator caps pre-tax deferrals at the limit, and the age 50+ catch-up is not added.',
         'Treating a bonus check as normal pay. Bonuses are often withheld at a flat 22%, so they look more heavily taxed.',
+        'Reading the state figure as final. State tables are simplified to brackets, standard deduction and exemption; credits, phase-outs and local taxes are not included.',
       ],
+      checked: '2026-12-25',
+      sources: [
+        { name: 'IRS Rev. Proc. 2025-32 (2026 brackets and standard deduction)', url: 'https://www.irs.gov/pub/irs-drop/rp-25-32.pdf' },
+        { name: 'SSA contribution and benefit base', url: 'https://www.ssa.gov/oact/cola/cbb.html' },
+        { name: 'IRS 401(k) limits (2026 and 2027)', url: 'https://www.irs.gov/newsroom/401k-limit-increases-to-25500-for-2027-ira-limit-remains-7500' },
+        { name: 'Tax Foundation state rate tables', url: 'https://taxfoundation.org/data/all/state/state-income-tax-rates/' },
+      ],
+      next: {
+        title: 'What changes in 2027',
+        body:
+          'From January 2027 the IRS standard deduction rises to $16,600 (single), $24,925 (head of household) and $33,200 (married filing jointly), the Social Security wage base rises to $192,300 and the 401(k) limit to $25,500 (IRS Rev. Proc. 2026-35, SSA, IR-2026-136). This calculator still computes the 2026 tax year; 2027 state schedules will be added as states publish them.',
+        link: { label: 'Read: 2027 401(k) limit and Social Security wage cap →', href: '/en/blog/2027-401k-limit-social-security-wage-base-paycheck/' },
+      },
     },
     'loan-calculator': {
       how: [
@@ -168,15 +186,33 @@ const en: ToolNotes = {
     },
     mortgage: {
       how: [
-        'Principal and interest use the standard amortization formula: payment = loan × r / (1 − (1 + r)^−n), where r is the yearly rate divided by 12 and n is the number of months. Early payments are mostly interest; the share going to principal grows every month.',
-        'Property tax is the yearly rate times the home price, divided by 12. Insurance is the yearly premium divided by 12. PMI is added only when the down payment is under 20%, and it stops in the month the balance falls to 78% of the price, the point where US lenders must cancel it automatically.',
+        'Principal and interest use the standard amortization formula: payment = loan × r / (1 − (1 + r)^−n), where r is the yearly rate divided by 12 and n is the number of months. Each month the interest is the remaining balance × r, and the rest of the payment reduces the balance. Early payments are mostly interest; the share going to principal grows every month.',
+        'Property tax is the yearly rate you enter × home price ÷ 12, and home insurance is the yearly premium ÷ 12. PMI is added only when the down payment is under 20% of the price: at the rate you enter on the loan it is charged each month until the balance reaches 78% of the original price, the point where US lenders must cancel it automatically under the Homeowners Protection Act. You may ask the lender to cancel it at 80%. HOA fees are added as entered.',
+        'The comparison table recalculates the loan at down payments from 3.5% to 25% with the same rate and costs, so you can see how a larger down payment changes the monthly payment, total interest and PMI.',
+        'The yearly schedule adds up the principal and interest paid in each year of the loan. It assumes a fixed rate, no extra payments and no refinancing.',
       ],
-      example: 'A $400,000 home with 20% down ($80,000) at 6.5% for 30 years: principal and interest come to $2,022.62 a month, plus $366.67 property tax (1.1%) and $150 insurance, for $2,539.28 in total. Over 30 years you pay about $408,142 in interest. With 10% down the same home costs $2,972.11 a month at first, including $180 of PMI that lasts about 9 years and adds roughly $19,620 in all.',
+      example:
+        'A $400,000 home with 20% down ($80,000) at 6.5% for 30 years: principal and interest come to $2,022.62 a month, plus $366.67 property tax (1.1%) and $150 insurance, for $2,539.28 in total. The first payment contains $1,733.33 of interest and only $289.29 of principal; over 30 years you pay about $408,142 of interest.\n\nWith 10% down the same home costs $2,972.11 a month at first, including $180 of PMI that lasts about 9 years and adds roughly $19,620 in all. A 15-year loan on the $320,000 costs $2,787.54 a month in principal and interest but only about $181,758 in interest, less than half the 30-year total.',
       mistakes: [
         'Comparing loans by the rate alone. A 15-year loan on the same $320,000 costs $2,787.54 a month but only about $181,758 in interest, less than half the 30-year total.',
         'Leaving out property tax and insurance. In the example they add over $500 a month, about 20% of the payment.',
         'Assuming PMI lasts for the whole loan. It ends automatically at 78% of the original price, and you can usually ask the lender to cancel it at 80%.',
+        "Applying the 78% rule outside the United States. Other countries have different mortgage insurance rules — set the PMI rate to 0% and use your lender's terms.",
+        'Forgetting points and closing costs (typically 2–6% of the price), which are not included.',
       ],
+      checked: '2026-12-25',
+      sources: [
+        { name: 'CFPB: when can I remove PMI from my loan?', url: 'https://www.consumerfinance.gov/ask-cfpb/when-can-i-remove-private-mortgage-insurance-pmi-from-my-loan-en-202/' },
+        { name: 'Homeowners Protection Act, 12 U.S.C. ch. 49', url: 'https://uscode.house.gov/us/usc/t12/chapter49.html' },
+        { name: 'FHFA 2026 conforming loan limits', url: 'https://www.fhfa.gov/news/news-release/fhfa-announces-conforming-loan-limit-values-for-2026' },
+        { name: 'FHFA 2027 conforming loan limit', url: 'https://www.fhfa.gov/news/news-release/fhfa-announces-conforming-loan-limit-for-2027' },
+      ],
+      next: {
+        title: 'What changes in 2027',
+        body:
+          'The 2027 conforming loan limit for one-unit homes rises to $855,400 in most of the US (2026: $832,750), with a high-cost ceiling of $1,283,100 (FHFA, November 2026). Loans above the limit are jumbo loans. PMI cancellation rules do not change.',
+        link: { label: 'Compare repayment plans in the loan calculator →', href: '/en/loan-calculator/' },
+      },
     },
     'debt-payoff': {
       how: [
@@ -201,6 +237,36 @@ const en: ToolNotes = {
         'Switching to annual billing for a tool you are still trialling. The discount only pays off if you keep it for the full year.',
         'Forgetting free tiers that turned paid, and tools on personal cards that are expensed later.',
       ],
+    },
+    'self-employed-tax': {
+      how: [
+        'Self-employment tax is Social Security and Medicare for people who work for themselves. The IRS multiplies net profit by 92.35%, then charges 12.4% for Social Security (up to the $184,500 wage base in 2026) and 2.9% for Medicare with no limit, plus the 0.9% Additional Medicare Tax on earnings over $200,000 single or $250,000 joint. Half of this tax is deductible from income. If net profit is under $400, no self-employment tax is due.',
+        'Federal income tax is then worked out on profit minus half of the self-employment tax, the standard deduction ($16,100 single, $24,150 head of household, $32,200 married filing jointly) and the qualified business income (QBI) deduction. QBI is 20% of profit after half the self-employment tax, capped at 20% of taxable income before the deduction, with a minimum deduction of $400 when active QBI is at least $1,000. Above $201,750 single or $403,500 married filing jointly the deduction phases out (to $276,750 / $553,500).',
+        'If you also have a W-2 job, enter those wages: the Social Security wage base is shared with them, so the calculator counts only the room left for freelance income, and it shows only the extra tax caused by the freelance profit. Tax on the W-2 wages is assumed to be withheld by the employer.',
+        'State income tax is applied to your adjusted gross income using the same state tables as the paycheck calculator. The yearly result is split into four equal quarterly payments due April 15, June 15, September 15 and January 15 of the following year.',
+      ],
+      example:
+        'Single in California, $100,000 of 1099 income and $20,000 of expenses: net profit is $80,000. Self-employment tax is $11,304 (15.3% on $73,880), half of it ($5,652) is deductible, the QBI deduction is $11,650, federal income tax comes to about $5,344 and California tax about $2,613. Total tax is about $19,260 — set aside 19% of every payment and pay about $4,815 each quarter; take-home profit is about $60,740.',
+      mistakes: [
+        'Setting nothing aside and paying everything in April. Quarterly estimates avoid an underpayment penalty.',
+        'Entering gross revenue as income and forgetting to subtract business expenses.',
+        'Thinking a 1099 is what makes income taxable. All self-employment income is reported on Schedule C, with or without a 1099.',
+        'Forgetting that health insurance premiums and retirement contributions reduce taxable income — this calculator does not include them.',
+        'Claiming a full QBI deduction above the threshold without the wage limit. A business with no employees loses the deduction at $276,750 single / $553,500 joint.',
+      ],
+      checked: '2026-12-25',
+      sources: [
+        { name: 'IRS Rev. Proc. 2025-32 (2026 brackets, standard deduction, QBI thresholds)', url: 'https://www.irs.gov/pub/irs-drop/rp-25-32.pdf' },
+        { name: 'IRS Topic No. 554 Self-Employment Tax', url: 'https://www.irs.gov/taxtopics/tc554' },
+        { name: 'SSA contribution and benefit base', url: 'https://www.ssa.gov/oact/cola/cbb.html' },
+        { name: 'IRS Form 1040-ES (estimated tax)', url: 'https://www.irs.gov/pub/irs-pdf/f1040es.pdf' },
+      ],
+      next: {
+        title: 'What changes in 2027',
+        body:
+          'For 2027 the Social Security wage base rises to $192,300 and the QBI threshold to $208,300 single / $416,600 married filing jointly, with the deduction fully phased out at $283,300 / $566,600 for a business with no employees. The minimum QBI deduction is $415 and the standard deduction is $16,600 / $33,200. This calculator still computes the 2026 tax year.',
+        link: { label: 'Read: US tax changes for 2027 →', href: '/en/blog/2027-tax-changes-us/' },
+      },
     },
   },
 };

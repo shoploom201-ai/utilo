@@ -2,7 +2,7 @@
 // 미국 급여 실수령액 계산기 (2026). 계산은 src/lib/paycheck.ts, 세율은 src/data/us-tax-2026.ts
 import ToolInfo from '../components/ToolInfo.astro';
 import { t, type Locale } from '../i18n';
-import { STATES, US_TAX_YEAR } from '../data/us-tax-2026';
+import { STATES, US_TAX_YEAR, K401 } from '../data/us-tax-2026';
 
 const { lang } = Astro.props as { lang: Locale };
 const d = t(lang);
@@ -17,7 +17,7 @@ const meta = Object.fromEntries(Object.entries(STATES).map(([c, s]) => [c, { non
 <h1>{tool.name}</h1>
 <p class="lead">{tool.short}</p>
 
-<section class="card paycheck" id="pay" data-lang={lang} data-labels={JSON.stringify(ui)} data-meta={JSON.stringify(meta)}>
+<section class="card paycheck" id="pay" data-lang={lang} data-labels={JSON.stringify(ui)} data-meta={JSON.stringify(meta)} data-k401-limit={K401.limit}>
   <fieldset>
     <legend>{ui.payType}</legend>
     <div class="radio-row">
@@ -74,6 +74,7 @@ const meta = Object.fromEntries(Object.entries(STATES).map(([c, s]) => [c, { non
   </div>
 
   <p class="note" id="p-state-note"></p>
+  <p class="note" id="p-k401-note"></p>
   <p class="note">{ui.disclaimer} {ui.sourceNote.replace('{year}', String(US_TAX_YEAR))}</p>
 </section>
 
@@ -179,6 +180,9 @@ const meta = Object.fromEntries(Object.entries(STATES).map(([c, s]) => [c, { non
 
     const m = META[els.state.value];
     $<HTMLElement>('#p-state-note').textContent = m?.none ? L.noStateTax : m?.local ? L.localNote : '';
+    $<HTMLElement>('#p-k401-note').textContent = r.k401Capped
+      ? (L.k401CapNote ?? '').replace('{limit}', money.format(Number(root.dataset.k401Limit) || 0))
+      : '';
 
     try {
       localStorage.setItem(KEY, JSON.stringify({ type: payType(), ...Object.fromEntries(Object.entries(els).map(([k, el]) => [k, el.value])) }));

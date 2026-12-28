@@ -2,7 +2,7 @@
 import type { ToolNotes } from './types';
 
 const es: ToolNotes = {
-  labels: { how: 'Cómo funciona', example: 'Ejemplo práctico', mistakes: 'Errores frecuentes' },
+  labels: { how: 'Cómo funciona', example: 'Ejemplo práctico', mistakes: 'Errores frecuentes', checked: 'Tipos revisados', sources: 'Fuentes' },
   notes: {
     'time-zone-converter': {
       how: ["Con los datos de zonas horarias del navegador, la herramienta calcula el desfase UTC de la ciudad de origen en la fecha indicada y pasa la hora a UTC. Después aplica el desfase de cada ciudad para obtener su hora local.", "La diferencia entre dos ciudades es la resta de sus desfases UTC. Como el desfase puede cambiar según la fecha, se recalcula para la fecha elegida."],
@@ -132,15 +132,32 @@ const es: ToolNotes = {
     },
     'us-paycheck': {
       how: [
-        'El impuesto federal se calcula sobre el salario anual menos las aportaciones al 401(k) antes de impuestos y la deducción estándar, con los tramos de tu estado civil fiscal. La Seguridad Social (6,2 % hasta el tope anual) y Medicare (1,45 %) se descuentan del bruto, y el impuesto estatal sale de la tabla de cada estado.',
-        'El total anual se divide entre el número de pagos, así que el resultado es un pago medio.',
+        'El impuesto federal se calcula sobre el salario anual menos las aportaciones al 401(k) antes de impuestos (tope de 24.500 $ en 2026) y la deducción estándar de tu estado civil fiscal (16.100 $ soltero, 24.150 $ cabeza de familia, 32.200 $ casados en declaración conjunta). El resto tributa por tramos, no a un tipo único: en 2026, para un soltero, 10 % hasta 12.400 $, 12 % hasta 50.400 $, 22 % hasta 105.700 $, 24 % hasta 201.775 $, 32 % hasta 256.225 $, 35 % hasta 640.600 $ y 37 % por encima.',
+        'La Seguridad Social (6,2 %) se aplica a los salarios brutos hasta 184.500 $ en 2026, así que el máximo que paga un empleado es 11.439 $. Medicare (1,45 %) se aplica a todo el salario, y el 0,9 % de Medicare adicional a los salarios superiores a 200.000 $ (soltero o cabeza de familia) o 250.000 $ (conjunta). Las aportaciones al 401(k) bajan el impuesto sobre la renta, pero no estos impuestos FICA.',
+        'El impuesto estatal usa los tramos, la deducción estándar y la exención o crédito personal de cada estado, con los cambios de 2026 incluidos (por ejemplo Georgia 4,99 %, Utah 4,45 %, la bajada del 5 % de Virginia Occidental, el nuevo esquema de dos tramos de Carolina del Sur, Arkansas 3,7 % y las tablas de California ajustadas por inflación para 2026). Nueve estados no gravan los salarios: Alaska, Florida, Nevada, Nuevo Hampshire, Dakota del Sur, Tennessee, Texas, Washington y Wyoming.',
+        'El total anual se divide entre el número de nóminas (52 semanales, 26 quincenales, 24 dos veces al mes, 12 mensuales) para dar una nómina media. No se incluyen los impuestos locales de ciudad o condado ni las deducciones detalladas.',
       ],
-      example: 'Soltero, 60.000 $ al año en Texas, cobro cada dos semanas: impuesto federal de unos 5.020 $, Seguridad Social 3.720 $, Medicare 870 $ y sin impuesto estatal. Neto de unos 50.390 $ al año, unos 1.938 $ por pago. El mismo sueldo en California suma unos 1.649 $ de impuesto estatal.',
+      example:
+        'Soltero, 60.000 $ al año en Texas, cobro cada dos semanas: la base imponible es 60.000 − 16.100 = 43.900 $, así que el impuesto federal es de unos 5.020 $ (10 % de los primeros 12.400 $ y 12 % de los 31.500 $ siguientes). Seguridad Social 3.720 $, Medicare 870 $ y sin impuesto estatal. Neto de unos 50.390 $ al año, unos 1.938 $ por nómina — tipo efectivo del 16 % y tramo máximo del 12 %.\n\nEl mismo sueldo en California suma unos 1.573 $ de impuesto estatal con la tabla de 2026 y deja unos 48.817 $. Con 75.000 $ en California, el impuesto federal es de unos 7.670 $ y el estatal de unos 2.665 $, con un neto de unos 58.927 $, unos 2.266 $ cada dos semanas.',
       mistakes: [
         'Comparar con una nómina que incluye seguro médico u otras deducciones de beneficios, que este cálculo no incluye.',
         'Pensar que el 401(k) reduce la Seguridad Social y Medicare. Solo reduce el impuesto sobre la renta.',
+        'Poner un porcentaje de 401(k) por encima del límite de 24.500 $. La calculadora limita la aportación antes de impuestos al tope y no suma la aportación adicional desde los 50 años.',
         'Tomar un bono como un pago normal. A los bonos se les suele retener un 22 % fijo, por eso parecen más gravados.',
+        'Leer la cifra estatal como definitiva. Las tablas estatales se simplifican a tramos, deducción estándar y exención; no incluyen créditos, reducciones ni impuestos locales.',
       ],
+      checked: '2026-12-25',
+      sources: [
+        { name: 'IRS Rev. Proc. 2025-32 (tramos y deducción estándar de 2026)', url: 'https://www.irs.gov/pub/irs-drop/rp-25-32.pdf' },
+        { name: 'SSA: base de contribución y prestaciones', url: 'https://www.ssa.gov/oact/cola/cbb.html' },
+        { name: 'IRS: límites del 401(k) (2026 y 2027)', url: 'https://www.irs.gov/newsroom/401k-limit-increases-to-25500-for-2027-ira-limit-remains-7500' },
+        { name: 'Tax Foundation: tablas estatales', url: 'https://taxfoundation.org/data/all/state/state-income-tax-rates/' },
+      ],
+      next: {
+        title: 'Qué cambia en 2027',
+        body:
+          'Desde enero de 2027 la deducción estándar del IRS sube a 16.600 $ (soltero), 24.925 $ (cabeza de familia) y 33.200 $ (conjunta); la base de la Seguridad Social sube a 192.300 $ y el límite del 401(k) a 25.500 $ (IRS Rev. Proc. 2026-35, SSA, IR-2026-136). Esta calculadora todavía calcula el año fiscal 2026; las tablas estatales de 2027 se añadirán cuando cada estado las publique.',
+      },
     },
     'loan-calculator': {
       how: [
@@ -165,6 +182,65 @@ const es: ToolNotes = {
         'Saltarte descansos cuando todo va bien. Suele pasarte factura más tarde.',
         'Empezar con una tarea vaga. Decide antes de pulsar Iniciar qué terminarás en esa sesión.',
       ],
+    },
+    'self-employed-tax': {
+      how: [
+        'El impuesto de autoempleo es la Seguridad Social y Medicare de quien trabaja por su cuenta. El IRS multiplica el beneficio neto por el 92,35 % y aplica el 12,4 % de Seguridad Social (hasta la base de 184.500 $ en 2026) y el 2,9 % de Medicare sin límite, más el 0,9 % de Medicare adicional por encima de 200.000 $ (soltero) o 250.000 $ (conjunta). La mitad del impuesto se deduce de los ingresos. Si el beneficio neto es menor de 400 $, no hay impuesto de autoempleo.',
+        'Después se calcula el impuesto federal sobre el beneficio menos la mitad del impuesto de autoempleo, la deducción estándar (16.100 / 24.150 / 32.200 $) y la deducción QBI (ingresos de negocio calificados). La QBI es el 20 % del beneficio después de la mitad del impuesto de autoempleo, con tope del 20 % de la base imponible antes de la deducción, y una deducción mínima de 400 $ cuando la QBI activa es de al menos 1.000 $. Por encima de 201.750 $ (soltero) o 403.500 $ (conjunta) la deducción se reduce (hasta 276.750 / 553.500 $).',
+        'Si también tienes un empleo con W-2, pon tus salarios: la base de la Seguridad Social se comparte con ellos, así que la calculadora solo cuenta el margen que queda para el ingreso de autónomo y muestra solo el impuesto extra que causa el beneficio freelance. Se supone que la empresa ya retiene el impuesto del W-2.',
+        'El impuesto estatal se aplica a tu renta bruta ajustada con las mismas tablas estatales que la calculadora de nómina. El resultado anual se reparte en cuatro pagos trimestrales iguales que vencen el 15 de abril, 15 de junio, 15 de septiembre y 15 de enero del año siguiente.',
+      ],
+      example:
+        'Soltero en California, 100.000 $ de ingresos 1099 y 20.000 $ de gastos: beneficio neto de 80.000 $. El impuesto de autoempleo es 11.304 $ (15,3 % de 73.880 $), su mitad (5.652 $) es deducible, la deducción QBI es 11.650 $, el impuesto federal unos 5.344 $ y el de California unos 2.613 $. El total es unos 19.260 $: aparta el 19 % de cada cobro y paga unos 4.815 $ cada trimestre; el beneficio neto es de unos 60.740 $.',
+      mistakes: [
+        'No apartar nada y pagarlo todo en abril. Los pagos trimestrales evitan la penalización por pago insuficiente.',
+        'Poner los ingresos brutos como ingreso y olvidarse de restar los gastos del negocio.',
+        'Pensar que hace falta un 1099 para tributar. Todo ingreso de autoempleo se declara en el Schedule C, con o sin 1099.',
+        'Olvidar que el seguro médico y las aportaciones a la jubilación reducen la base imponible: esta calculadora no los incluye.',
+        'Aplicar la deducción QBI completa por encima del umbral sin el límite salarial. Un negocio sin empleados pierde la deducción en 276.750 $ (soltero) / 553.500 $ (conjunta).',
+      ],
+      checked: '2026-12-25',
+      sources: [
+        { name: 'IRS Rev. Proc. 2025-32 (tramos, deducción estándar y QBI de 2026)', url: 'https://www.irs.gov/pub/irs-drop/rp-25-32.pdf' },
+        { name: 'IRS Topic No. 554: impuesto de autoempleo', url: 'https://www.irs.gov/taxtopics/tc554' },
+        { name: 'SSA: base de contribución y prestaciones', url: 'https://www.ssa.gov/oact/cola/cbb.html' },
+        { name: 'IRS Form 1040-ES (pagos estimados)', url: 'https://www.irs.gov/pub/irs-pdf/f1040es.pdf' },
+      ],
+      next: {
+        title: 'Qué cambia en 2027',
+        body:
+          'En 2027 la base salarial de la Seguridad Social sube a 192.300 $ y el umbral de la QBI a 208.300 $ (soltero) / 416.600 $ (conjunta), con eliminación en 283.300 $ / 566.600 $ para un negocio sin empleados. La deducción mínima QBI es 415 $ y la deducción estándar 16.600 $ / 33.200 $. Esta calculadora todavía calcula el año fiscal 2026.',
+      },
+    },
+    mortgage: {
+      how: [
+        'El capital y los intereses usan la fórmula estándar de amortización: cuota = préstamo × r / (1 − (1 + r)^−n), donde r es el tipo anual dividido entre 12 y n el número de meses. Cada mes el interés es el saldo pendiente × r y el resto de la cuota reduce el saldo. Al principio la mayor parte de la cuota son intereses; la parte de capital crece cada mes.',
+        'El impuesto de propiedad es el tipo anual que pones × precio de la vivienda ÷ 12, y el seguro de hogar es la prima anual ÷ 12. El PMI solo se añade cuando la entrada es inferior al 20 % del precio: se calcula con el tipo anual sobre el préstamo y se cobra cada mes hasta que el saldo llega al 78 % del precio original, el punto en que los prestamistas de EE. UU. deben cancelarlo automáticamente según la Homeowners Protection Act. Puedes pedir la cancelación al 80 %. Las cuotas de HOA van como las escribas.',
+        'La tabla de comparación recalcula el préstamo con entradas del 3,5 % al 25 % con el mismo tipo y costes, para ver cómo cambia la cuota mensual, los intereses totales y el PMI.',
+        'El calendario anual suma el capital y los intereses pagados en cada año del préstamo. Supone tipo fijo, sin pagos extra y sin refinanciación.',
+      ],
+      example:
+        'Vivienda de 400.000 $ con 20 % de entrada (80.000 $) al 6,5 % a 30 años: capital e intereses 2.022,62 $ al mes, más 366,67 $ de impuesto de propiedad (1,1 %) y 150 $ de seguro, en total 2.539,28 $. La primera cuota tiene 1.733,33 $ de intereses y solo 289,29 $ de capital; en 30 años pagas unos 408.142 $ de intereses.\n\nCon un 10 % de entrada la misma vivienda cuesta 2.972,11 $ al mes al principio, con 180 $ de PMI durante unos 9 años que suman unos 19.620 $. Un préstamo a 15 años de esos 320.000 $ cuesta 2.787,54 $ al mes de capital e intereses, pero solo unos 181.758 $ de intereses, menos de la mitad del total a 30 años.',
+      mistakes: [
+        'Comparar préstamos solo por el tipo. Un préstamo a 15 años de 320.000 $ cuesta 2.787,54 $ al mes pero solo unos 181.758 $ de intereses, menos de la mitad del total a 30 años.',
+        'Dejar fuera el impuesto de propiedad y el seguro. En el ejemplo suman más de 500 $ al mes, cerca del 20 % de la cuota.',
+        'Suponer que el PMI dura todo el préstamo. Termina automáticamente al 78 % del precio original y normalmente puedes pedir que se cancele al 80 %.',
+        'Aplicar la regla del 78 % fuera de EE. UU. Otros países tienen otras reglas del seguro hipotecario: pon el PMI en 0 % y usa las condiciones de tu banco.',
+        'Olvidar los puntos y los gastos de cierre (normalmente el 2–6 % del precio), que no están incluidos.',
+      ],
+      checked: '2026-12-25',
+      sources: [
+        { name: 'CFPB: cuándo se puede quitar el PMI', url: 'https://www.consumerfinance.gov/ask-cfpb/when-can-i-remove-private-mortgage-insurance-pmi-from-my-loan-en-202/' },
+        { name: 'Homeowners Protection Act (12 U.S.C. ch. 49)', url: 'https://uscode.house.gov/us/usc/t12/chapter49.html' },
+        { name: 'FHFA: límites conforming de 2026', url: 'https://www.fhfa.gov/news/news-release/fhfa-announces-conforming-loan-limit-values-for-2026' },
+        { name: 'FHFA: límite conforming de 2027', url: 'https://www.fhfa.gov/news/news-release/fhfa-announces-conforming-loan-limit-for-2027' },
+      ],
+      next: {
+        title: 'Qué cambia en 2027',
+        body:
+          'En 2027 el límite de préstamo conforming para una vivienda sube a 855.400 $ en la mayor parte de EE. UU. (832.750 $ en 2026), con un techo de 1.283.100 $ en zonas de alto coste (FHFA, noviembre de 2026). Por encima son préstamos jumbo. Las reglas de cancelación del PMI no cambian.',
+        link: { label: 'Comparar planes de pago en la calculadora de préstamos →', href: '/es/calculadora-prestamos/' },
+      },
     },
   },
 };

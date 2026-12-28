@@ -2,7 +2,7 @@
 import type { ToolNotes } from './types';
 
 const de: ToolNotes = {
-  labels: { how: 'So funktioniert es', example: 'Rechenbeispiel', mistakes: 'Häufige Fehler' },
+  labels: { how: 'So funktioniert es', example: 'Rechenbeispiel', mistakes: 'Häufige Fehler', checked: 'Geprüft am', sources: 'Quellen' },
   notes: {
     'time-zone-converter': {
       how: ["Mit den Zeitzonendaten Ihres Browsers ermittelt das Tool den UTC-Versatz der Ausgangsstadt zum eingegebenen Datum und rechnet die Zeit in UTC um. Danach wird der jeweilige Versatz jeder Stadt angewendet.", "Der Unterschied zwischen zwei Städten ist die Differenz ihrer UTC-Versätze. Da sich der Versatz mit dem Datum ändern kann, wird er für das gewählte Datum neu berechnet."],

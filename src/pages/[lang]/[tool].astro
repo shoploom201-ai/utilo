@@ -40,6 +40,7 @@ import { tools, toolsFor, toolPath, toolPaths, type ToolId } from '../../tools';
 import { SITE } from '../../site';
 import AdSlot from '../../components/AdSlot.astro';
 import ToolNotes from '../../components/ToolNotes.astro';
+import ToolGuides from '../../components/ToolGuides.astro';
 import ToolCard from '../../components/ToolCard.astro';
 import { toolIcon, categoryTone } from '../../lib/look';
 
@@ -154,6 +155,22 @@ const jsonLd = [
   },
 ];
 
+// 도구 페이지의 자주 묻는 질문(FAQ)을 FAQPage 구조화 데이터로 함께 넣습니다. 화면의 FAQ 와 같은 문답입니다.
+if (page.kind === 'tool') {
+  const faq = d.tools[page.id]?.faq ?? [];
+  if (faq.length) {
+    jsonLd.push({
+      '@context': 'https://schema.org',
+      '@type': 'FAQPage',
+      mainEntity: faq.map((item) => ({
+        '@type': 'Question',
+        name: item.q,
+        acceptedAnswer: { '@type': 'Answer', text: item.a },
+      })),
+    });
+  }
+}
+
 // 같은 분야 도구를 먼저 보여 주는 내부 링크 (검색엔진이 다른 페이지를 찾고 방문자가 더 머물게 함)
 const currentCategory = page.kind === 'tool' ? tools.find((tool) => tool.id === page.id)!.category : '';
 const related = toolsFor(lang)
@@ -165,6 +182,7 @@ const Widget = page.kind === 'tool' ? widgets[page.id] : null;
 <Base lang={lang} title={title} description={description} paths={paths} jsonLd={jsonLd} tone={page.kind === 'tool' ? categoryTone[currentCategory as keyof typeof categoryTone] : categoryTone.radio}>
   {page.kind === 'radio' ? <RadioPlayer lang={lang} target={page.target} /> : Widget && <Widget lang={lang} />}
   {page.kind === 'tool' && <ToolNotes lang={lang} id={page.id} />}
+  {page.kind === 'tool' && <ToolGuides lang={lang} id={page.id} />}
   <!-- ③ "다른 도구" 목록 위 -->
   <AdSlot lang={lang} position="beforeRelated" />
   <section>

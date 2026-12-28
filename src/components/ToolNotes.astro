@@ -20,9 +20,32 @@ const note = data?.notes[id];
       <h2>{data.labels.how}</h2>
       {note.how.map((p) => <p>{p}</p>)}
       <h2>{data.labels.example}</h2>
-      <p>{note.example}</p>
+      {note.example.split('\n\n').map((p) => <p>{p}</p>)}
       <h2>{data.labels.mistakes}</h2>
       <ul>{note.mistakes.map((m) => <li>{m}</li>)}</ul>
+      {note.next && (
+        <aside class="callout">
+          <h2>{note.next.title}</h2>
+          {note.next.body.split('\n\n').map((p) => <p>{p}</p>)}
+          {note.next.link && (
+            <p>
+              <a href={note.next.link.href}>{note.next.link.label}</a>
+            </p>
+          )}
+        </aside>
+      )}
+      {note.sources && note.sources.length > 0 && (
+        <p class="note tool-sources">
+          {note.checked && `${data.labels.checked}: ${note.checked} · `}
+          {data.labels.sources}:{' '}
+          {note.sources.map((s, i) => (
+            <>
+              {i > 0 && ' · '}
+              <a href={s.url} rel="noopener noreferrer">{s.name}</a>
+            </>
+          ))}
+        </p>
+      )}
     </section>
   )
 }

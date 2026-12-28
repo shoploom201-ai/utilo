@@ -45,5 +45,14 @@ Astro 정적 사이트. 언어: en / ko / ja / es. 모든 도구는 브라우저
 3. AdSense 자동 광고에서 **앵커 광고(모바일 하단)** 만 켜기 — 나머지 자동 배치는 끄기 (도구 버튼 옆 광고 방지)
 4. AdSense > 개인정보 보호 및 메시지에서 **EU·영국용 동의(GDPR) 메시지** 켜기 (스페인 방문자 때문에 필요)
 - `/ads.txt` 는 게시자 ID로 자동 생성됩니다
+
+## Google Search Console (검색 등록)
+- Cloudflare Pages 도메인(kitwise.uk)에서 **DNS 확인**을 쓰면 코드 수정 없이 등록됩니다.
+- URL 접두사 방식으로 등록하면 GSC 가 주는 `content` 값을 `src/site.ts` 의 `verification.google` 에 넣으면 `<meta name="google-site-verification">` 가 모든 페이지에 자동으로 들어갑니다.
+- `robots.txt` 와 `sitemap-index.xml` 은 빌드 때 자동 생성됩니다. 도구마다 FAQPage 구조화 데이터(화면의 FAQ 와 같은 문답)가 들어가고, 같은 언어의 관련 블로그 글은 `src/components/ToolGuides.astro` 의 `GUIDES` 목록으로 연결됩니다.
+
+## 세율 자료
+- 미국 급여·자영업 세금: `src/data/us-tax-2026.ts` (연방 구간·표준공제·FICA·QBI·주별 세율). 바뀐 주는 주 세무당국 공식 자료로 확인해 고치고 주석에 출처를 남깁니다.
+- 각 도구의 계산 원리·예시·출처·다음 해 변경 안내: `src/data/tool-notes/<언어>.ts`
 - 광고는 도구 화면 안·버튼 옆, 개인정보·문의·404 페이지에는 넣지 않습니다 (실수 클릭 = 계정 정지 위험)
 - 광고 컴포넌트 속성 이름은 `position` (※ `slot` 은 Astro 예약어라 쓰면 광고가 사라짐)
