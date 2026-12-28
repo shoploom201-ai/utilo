@@ -442,5 +442,29 @@
     ],
     "status": "published",
     "blockedReason": ""
+  },
+  {
+    "date": "2026-12-28",
+    "team": "blog",
+    "kind": "post",
+    "id": "minimum-wage-2027-monthly",
+    "title": "2027년 최저임금 시급 10,700원 — 월급 223만 6,300원은 어떻게 나오고, 주 20시간이면 얼마일까",
+    "summary": "2027년 최저임금 시급 10,700원(380원·3.7% 인상), 주 40시간 월 환산액 2,236,300원의 209시간 계산식, 주 15~30시간 주휴수당·월 환산 예시, 수습 10% 감액 조건(1년 이상 계약·3개월 이내·단순노무 제외)을 정리한 한국어 글.",
+    "urls": {
+      "ko": "https://kitwise.uk/ko/blog/2027-최저임금-10700원-월급-주휴수당-계산/"
+    },
+    "rejected": [],
+    "factCheck": {
+      "note": "시급·인상률·월 환산액은 고용노동부 보도자료(2026-08-05), 2026년 시급·월 환산액은 정책브리핑(2025-12-19), 209시간 식·주휴수당 식은 고용노동부 1차 해석, 주 15시간 미만·수습 감액 조건은 근로기준법 제18조·최저임금법 제5조·정책브리핑(2021-09-23)과 대조(2026-12-28 재확인 일치). 하루치·주당 시간별 금액·수습 시급은 직접 재계산 일치. 공식 자료로 확인 못 한 '일한 기간 기준' FAQ는 삭제."
+    },
+    "sources": [
+      "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156773394",
+      "https://www.korea.kr/news/policyNewsView.do?newsId=148956812",
+      "https://www.law.go.kr/LSW/cgmExpcInfoP.do?mode=18&cgmExpcDatSeq=2287725&ofiClsCd=350101",
+      "https://law.go.kr/LSW/lsLawLinkInfo.do?chrClsCd=010202&lsJoLnkSeq=1010523521",
+      "https://korea.kr/news/actuallyView.do?newsId=148893419"
+    ],
+    "status": "published",
+    "blockedReason": ""
   }
 ]
