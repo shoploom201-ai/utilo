@@ -466,5 +466,53 @@
     ],
     "status": "published",
     "blockedReason": ""
+  },
+  {
+    "date": "2026-12-30",
+    "team": "util",
+    "kind": "tool",
+    "id": "fuel-economy",
+    "title": "연비 계산기 (km/L·L/100km·mpg 변환, 주유비)",
+    "summary": "km/L, L/100km, 미국·영국 mpg를 서로 변환하고, 거리와 연료 가격으로 필요한 연료량·연료비를 계산하며, 주행 거리와 주유량으로 실제 연비도 구하는 도구. 브라우저 안에서만 동작.",
+    "urls": {
+      "ko": "https://kitwise.uk/ko/연비-계산기/",
+      "en": "https://kitwise.uk/en/fuel-economy-converter/",
+      "ja": "https://kitwise.uk/ja/燃費計算/",
+      "es": "https://kitwise.uk/es/calculadora-consumo-combustible/",
+      "de": "https://kitwise.uk/de/spritverbrauch-rechner/",
+      "fr": "https://kitwise.uk/fr/calculateur-consommation-carburant/",
+      "zh-hant": "https://kitwise.uk/zh-hant/油耗計算機/",
+      "hi": "https://kitwise.uk/hi/माइलेज-कैलकुलेटर/"
+    },
+    "rejected": [
+      {
+        "idea": "단위 변환기(길이·무게 등)",
+        "reason": "나라별 단위 기본값이 달라 한 번에 8개 언어 완성도를 내기 어렵고 검색 의도가 너무 넓어 보류(지난 기록과 동일)"
+      },
+      {
+        "idea": "퍼센트 계산기",
+        "reason": "부가세·대출·복리 계산기와 쓰임이 겹치고 검색 의도가 얕음"
+      },
+      {
+        "idea": "BMI 계산기",
+        "reason": "기존 카테고리에 맞지 않고 건강 기준(나라별 분류) 확인 부담이 커 보류"
+      },
+      {
+        "idea": "글자 대소문자 변환기",
+        "reason": "char-count와 쓰임이 가깝고 검색 수요가 작아 보류"
+      }
+    ],
+    "factCheck": {
+      "claims": 14,
+      "verified": 14,
+      "removed": 0,
+      "note": "손계산 대조: 8 L/100km=12.5 km/L·29.40 US mpg·35.31 UK mpg, 30 US mpg=7.84 L/100km, 35 UK mpg=8.07, 500km×7L/100km×1.5=52.5, 100mi 25mpg 4/gal=16, 500km/40L=8, 500km/35L=7. 231in³×25.4³=3.785411784L 직접 계산, UK 갤런이 US보다 약 20% 큼(1.2009배) 계산. 마일·영국 갤런 상수는 검색 결과로만 확인(NIST·Wikipedia 원문은 네트워크 차단으로 열지 못함)해 문구를 '이 도구가 쓰는 환산값'으로 표현. 헤드리스 브라우저 360px에서 입력→결과·모드 전환 확인, 가로 넘침 없음."
+    },
+    "sources": [
+      "https://freemotchecker.uk/fuel-cost-calculator/ (검색 결과 요약)",
+      "https://www.calcdragon.com/learn/fuel-consumption-converter-explained (검색 결과 요약)"
+    ],
+    "status": "published",
+    "blockedReason": ""
   }
 ]

@@ -4,6 +4,11 @@ import type { ToolNotes } from './types';
 const es: ToolNotes = {
   labels: { how: 'Cómo funciona', example: 'Ejemplo práctico', mistakes: 'Errores frecuentes' },
   notes: {
+    'fuel-economy': {
+      how: ["El consumo se pasa primero a litros cada 100 km y luego a la unidad elegida: km/L = 100 ÷ (L/100 km), mpg de EE. UU. = 235,2146 ÷ (L/100 km), mpg del Reino Unido = 282,4809 ÷ (L/100 km).","Combustible = distancia en km × L/100 km ÷ 100. Coste = combustible ÷ (litros de la unidad de precio) × precio. Las millas se convierten a 1,609344 km."],
+      example: "8 L/100 km equivalen a 12,5 km/L, unos 29,4 mpg de EE. UU. y 35,3 mpg del Reino Unido. Un viaje de 500 km necesita 500 × 8 ÷ 100 = 40 L; a 1,50 por litro cuesta 60. Si recorriste 500 km y repostaste 35 L al llenar, el consumo es 35 ÷ 500 × 100 = 7 L/100 km.",
+      mistakes: ["Comparar mpg de EE. UU. con mpg del Reino Unido: el mismo coche difiere un 20 % aproximadamente.","Leer L/100 km y km/L igual: en uno es mejor lo bajo y en el otro lo alto.","Elegir mal la unidad del precio (por litro o por galón). Revisa “El precio es”."],
+    },
     'time-zone-converter': {
       how: ["Con los datos de zonas horarias del navegador, la herramienta calcula el desfase UTC de la ciudad de origen en la fecha indicada y pasa la hora a UTC. Después aplica el desfase de cada ciudad para obtener su hora local.", "La diferencia entre dos ciudades es la resta de sus desfases UTC. Como el desfase puede cambiar según la fecha, se recalcula para la fecha elegida."],
       example: "Las 9:00 en Seúl el 24 de diciembre de 2026 son las 0:00 de ese día en Londres, las 19:00 del día anterior (miércoles 23 de diciembre) en Nueva York, las 5:30 en Calcuta y las 11:00 en Sídney. Esas mismas 9:00 en Seúl el 1 de julio de 2026 son las 20:00 del 30 de junio en Nueva York: 13 horas de diferencia en lugar de las 14 del invierno.",

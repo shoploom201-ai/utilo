@@ -24,6 +24,7 @@ export const toolIcon: Record<ToolId, string> = {
   'image-to-pdf': '📄',
   'qr-code': '🔳',
   'car-diagnosis': '🚗',
+  'fuel-economy': '⛽',
   phrasebook: '💬',
   'transit-cards': '🚇',
   trekking: '🥾',

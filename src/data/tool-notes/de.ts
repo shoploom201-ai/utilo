@@ -4,6 +4,11 @@ import type { ToolNotes } from './types';
 const de: ToolNotes = {
   labels: { how: 'So funktioniert es', example: 'Rechenbeispiel', mistakes: 'Häufige Fehler' },
   notes: {
+    'fuel-economy': {
+      how: ["Der Verbrauch wird zuerst in Liter pro 100 km umgerechnet und dann in die gewünschte Einheit: km/l = 100 ÷ (l/100 km), US-mpg = 235,2146 ÷ (l/100 km), UK-mpg = 282,4809 ÷ (l/100 km).","Kraftstoff = Strecke in km × l/100 km ÷ 100. Kosten = Kraftstoff ÷ (Liter der Preiseinheit) × Preis. Meilen werden mit 1,609344 km umgerechnet."],
+      example: "8 l/100 km entsprechen 12,5 km/l, rund 29,4 US-mpg und 35,3 UK-mpg. Eine Fahrt von 500 km braucht 500 × 8 ÷ 100 = 40 l; bei 1,50 pro Liter kostet sie 60. Wer 500 km gefahren ist und 35 l nachgetankt hat, liegt bei 35 ÷ 500 × 100 = 7 l/100 km.",
+      mistakes: ["US-mpg und UK-mpg miteinander vergleichen: Dasselbe Auto weicht um etwa 20 % ab.","l/100 km und km/l gleich lesen: Bei der einen Angabe ist niedrig gut, bei der anderen hoch.","Die Preiseinheit falsch wählen (pro Liter oder pro Gallone). Prüfe „Der Preis gilt“."],
+    },
     'time-zone-converter': {
       how: ["Mit den Zeitzonendaten Ihres Browsers ermittelt das Tool den UTC-Versatz der Ausgangsstadt zum eingegebenen Datum und rechnet die Zeit in UTC um. Danach wird der jeweilige Versatz jeder Stadt angewendet.", "Der Unterschied zwischen zwei Städten ist die Differenz ihrer UTC-Versätze. Da sich der Versatz mit dem Datum ändern kann, wird er für das gewählte Datum neu berechnet."],
       example: "9:00 Uhr in Seoul am 24. Dezember 2026 sind in London 0:00 Uhr am selben Tag, in New York 19:00 Uhr am Vortag (Mittwoch, 23. Dezember), in Kolkata 5:30 Uhr und in Sydney 11:00 Uhr. Dieselben 9:00 Uhr in Seoul am 1. Juli 2026 sind in New York 20:00 Uhr am 30. Juni – 13 statt der 14 Stunden im Winter.",

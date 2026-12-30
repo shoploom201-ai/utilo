@@ -1,0 +1,204 @@
+---
+import ToolInfo from '../components/ToolInfo.astro';
+import { t, type Locale } from '../i18n';
+
+const { lang } = Astro.props as { lang: Locale };
+const d = t(lang);
+const tool = d.tools['fuel-economy']!;
+const ui = tool.ui;
+---
+
+  <h1>{tool.name}</h1>
+  <p class="lead">{tool.short}</p>
+
+  <section class="tool card" id="fuel" data-lang={lang} data-def-eff={ui.defEff} data-def-eff-unit={ui.defEffUnit} data-def-dist={ui.defDist} data-def-dist-unit={ui.defDistUnit} data-def-price-unit={ui.defPriceUnit} data-need={ui.needValues} data-liters={ui.litersWord} data-f-us={ui.fUsGal} data-f-uk={ui.fUkGal}>
+    <fieldset>
+      <legend class="sr-only">{ui.modeConvert} / {ui.modeFill}</legend>
+      <div class="radio-row">
+        <label><input type="radio" name="fe-mode" value="convert" checked /> {ui.modeConvert}</label>
+        <label><input type="radio" name="fe-mode" value="fill" /> {ui.modeFill}</label>
+      </div>
+    </fieldset>
+
+    <div id="fe-convert">
+      <div class="grid-2">
+        <label>
+          {ui.eff}
+          <input id="fe-eff" type="number" inputmode="decimal" min="0" step="any" />
+        </label>
+        <label>
+          {ui.effUnit}
+          <select id="fe-eff-unit">
+            <option value="l100">{ui.uL100}</option>
+            <option value="kml">{ui.uKml}</option>
+            <option value="mpgus">{ui.uMpgUs}</option>
+            <option value="mpguk">{ui.uMpgUk}</option>
+          </select>
+        </label>
+      </div>
+      <dl class="results" aria-live="polite">
+        <div><dt>{ui.rL100}</dt><dd id="fe-r-l100">—</dd></div>
+        <div><dt>{ui.rKml}</dt><dd id="fe-r-kml">—</dd></div>
+        <div><dt>{ui.rMpgUs}</dt><dd id="fe-r-mpgus">—</dd></div>
+        <div><dt>{ui.rMpgUk}</dt><dd id="fe-r-mpguk">—</dd></div>
+      </dl>
+
+      <h2 class="fe-sub">{ui.tripTitle}</h2>
+      <div class="grid-2">
+        <label>
+          {ui.distance}
+          <input id="fe-dist" type="number" inputmode="decimal" min="0" step="any" />
+        </label>
+        <label>
+          {ui.distUnit}
+          <select id="fe-dist-unit">
+            <option value="km">{ui.uKm}</option>
+            <option value="mi">{ui.uMi}</option>
+          </select>
+        </label>
+        <label>
+          {ui.price}
+          <input id="fe-price" type="number" inputmode="decimal" min="0" step="any" />
+        </label>
+        <label>
+          {ui.priceUnit}
+          <select id="fe-price-unit">
+            <option value="l">{ui.pL}</option>
+            <option value="usgal">{ui.pUsGal}</option>
+            <option value="ukgal">{ui.pUkGal}</option>
+          </select>
+        </label>
+      </div>
+      <dl class="results" aria-live="polite">
+        <div class="total"><dt>{ui.fuelNeeded}</dt><dd id="fe-fuel">—</dd></div>
+        <div><dt>{ui.totalCost}</dt><dd id="fe-cost">—</dd></div>
+        <div><dt>{ui.costPerDist}</dt><dd id="fe-cpd">—</dd></div>
+      </dl>
+    </div>
+
+    <div id="fe-fill" hidden>
+      <div class="grid-2">
+        <label>
+          {ui.fillDist}
+          <input id="fe-fdist" type="number" inputmode="decimal" min="0" step="any" />
+        </label>
+        <label>
+          {ui.distUnit}
+          <select id="fe-fdist-unit">
+            <option value="km">{ui.uKm}</option>
+            <option value="mi">{ui.uMi}</option>
+          </select>
+        </label>
+        <label>
+          {ui.fuelUsed}
+          <input id="fe-fuel-in" type="number" inputmode="decimal" min="0" step="any" />
+        </label>
+        <label>
+          {ui.fuelUnit}
+          <select id="fe-fuel-unit">
+            <option value="l">{ui.fL}</option>
+            <option value="usgal">{ui.fUsGal}</option>
+            <option value="ukgal">{ui.fUkGal}</option>
+          </select>
+        </label>
+      </div>
+      <p class="fe-msg" id="fe-msg" role="status"></p>
+      <h2 class="fe-sub">{ui.resultEff}</h2>
+      <dl class="results" aria-live="polite">
+        <div><dt>{ui.rL100}</dt><dd id="fe-f-l100">—</dd></div>
+        <div><dt>{ui.rKml}</dt><dd id="fe-f-kml">—</dd></div>
+        <div><dt>{ui.rMpgUs}</dt><dd id="fe-f-mpgus">—</dd></div>
+        <div><dt>{ui.rMpgUk}</dt><dd id="fe-f-mpguk">—</dd></div>
+      </dl>
+    </div>
+
+    <p class="privacy-note">{d.common.privacyNote}</p>
+  </section>
+
+  <p class="note">{ui.disclaimer}</p>
+
+  <ToolInfo lang={lang} howTo={tool.howTo} faq={tool.faq} />
+
+<style>
+  .fe-sub { font-size: 1.05rem; margin: 1.25rem 0 .5rem; }
+  .fe-msg { margin: .5rem 0 0; color: var(--muted, #555); font-size: .9rem; }
+  .fe-msg:empty { display: none; }
+  #fuel input, #fuel select { max-width: 100%; min-width: 0; }
+</style>
+
+<script>
+  import { efficiencyFromTrip, fromL100, litersPerPriceUnit, toL100, trip, type DistUnit, type EffUnit, type PriceUnit } from '../lib/fuel-economy';
+
+  const root = document.getElementById('fuel') as HTMLElement;
+  const lang = root.dataset.lang ?? 'en';
+  const $ = <T extends HTMLElement>(id: string) => root.querySelector<T>(id)!;
+  const num = (id: string) => {
+    const v = $<HTMLInputElement>(id).value.trim();
+    return v === '' ? NaN : Number(v);
+  };
+  const dash = '—';
+  const f2 = new Intl.NumberFormat(lang, { maximumFractionDigits: 2, minimumFractionDigits: 2 });
+  const f1 = new Intl.NumberFormat(lang, { maximumFractionDigits: 1, minimumFractionDigits: 1 });
+  const f3 = new Intl.NumberFormat(lang, { maximumFractionDigits: 3 });
+  const liters = root.dataset.liters ?? 'L';
+  const gallonLabel = { l: '', usgal: root.dataset.fUs ?? '', ukgal: root.dataset.fUk ?? '' };
+
+  const show = (prefix: string, l100: number | null) => {
+    const units: EffUnit[] = ['l100', 'kml', 'mpgus', 'mpguk'];
+    for (const u of units) {
+      $('#' + prefix + u).textContent = l100 === null ? dash : f2.format(fromL100(l100, u));
+    }
+  };
+
+  function convert() {
+    const unit = $<HTMLSelectElement>('#fe-eff-unit').value as EffUnit;
+    const l100 = toL100(num('#fe-eff'), unit);
+    show('fe-r-', l100);
+    const fuel = $('#fe-fuel'), cost = $('#fe-cost'), cpd = $('#fe-cpd');
+    fuel.textContent = cost.textContent = cpd.textContent = dash;
+    const dist = num('#fe-dist');
+    if (l100 === null || !(dist >= 0)) return;
+    const priceRaw = num('#fe-price');
+    const pu = $<HTMLSelectElement>('#fe-price-unit').value as PriceUnit;
+    const du = $<HTMLSelectElement>('#fe-dist-unit').value as DistUnit;
+    const r = trip(dist, du, l100, Number.isFinite(priceRaw) ? priceRaw : null, pu);
+    if (!r) return;
+    let text = `${f1.format(r.liters)} ${liters}`;
+    if (pu !== 'l') text += ` (${f2.format(r.liters / litersPerPriceUnit(pu))} ${gallonLabel[pu]})`;
+    fuel.textContent = text;
+    if (r.cost !== null) {
+      cost.textContent = f2.format(r.cost);
+      if (r.costPerKm !== null) cpd.textContent = f3.format(du === 'mi' ? r.costPerKm * 1.609344 : r.costPerKm);
+    }
+  }
+
+  function fill() {
+    const l100 = efficiencyFromTrip(num('#fe-fdist'), $<HTMLSelectElement>('#fe-fdist-unit').value as DistUnit, num('#fe-fuel-in'), $<HTMLSelectElement>('#fe-fuel-unit').value as PriceUnit);
+    show('fe-f-', l100);
+    const empty = $<HTMLInputElement>('#fe-fdist').value === '' || $<HTMLInputElement>('#fe-fuel-in').value === '';
+    $('#fe-msg').textContent = l100 === null && !empty ? (root.dataset.need ?? '') : '';
+  }
+
+  function mode() {
+    const m = root.querySelector<HTMLInputElement>('input[name="fe-mode"]:checked')?.value ?? 'convert';
+    $('#fe-convert').hidden = m !== 'convert';
+    $('#fe-fill').hidden = m !== 'fill';
+  }
+
+  $<HTMLInputElement>('#fe-eff').value = root.dataset.defEff ?? '';
+  $<HTMLSelectElement>('#fe-eff-unit').value = root.dataset.defEffUnit ?? 'l100';
+  $<HTMLInputElement>('#fe-dist').value = root.dataset.defDist ?? '';
+  $<HTMLSelectElement>('#fe-dist-unit').value = root.dataset.defDistUnit ?? 'km';
+  $<HTMLSelectElement>('#fe-price-unit').value = root.dataset.defPriceUnit ?? 'l';
+  $<HTMLSelectElement>('#fe-fdist-unit').value = root.dataset.defDistUnit ?? 'km';
+  $<HTMLSelectElement>('#fe-fuel-unit').value = root.dataset.defPriceUnit ?? 'l';
+
+  const update = () => {
+    mode();
+    convert();
+    fill();
+  };
+  root.addEventListener('input', update);
+  root.addEventListener('change', update);
+  update();
+</script>

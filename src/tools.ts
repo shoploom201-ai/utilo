@@ -27,6 +27,7 @@ export const tools = [
   { id: 'image-to-pdf', category: 'image' },
   { id: 'qr-code', category: 'image' },
   { id: 'car-diagnosis', category: 'car' },
+  { id: 'fuel-economy', category: 'car' },
   { id: 'phrasebook', category: 'travel' },
   { id: 'transit-cards', category: 'travel' },
   { id: 'trekking', category: 'travel' },

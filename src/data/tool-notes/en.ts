@@ -4,6 +4,11 @@ import type { ToolNotes } from './types';
 const en: ToolNotes = {
   labels: { how: 'How it works', example: 'Worked example', mistakes: 'Common mistakes' },
   notes: {
+    'fuel-economy': {
+      how: ["Economy is first turned into litres per 100 km, then into the unit you want: km/L = 100 ÷ (L/100km), US mpg = 235.2146 ÷ (L/100km), UK mpg = 282.4809 ÷ (L/100km).","Fuel = distance in km × L/100km ÷ 100. Cost = fuel ÷ (litres in the price unit) × price. Miles are converted at 1.609344 km."],
+      example: "8 L/100km equals 12.5 km/L, about 29.4 US mpg and 35.3 UK mpg. A 500 km trip needs 500 × 8 ÷ 100 = 40 L, which at 1.50 per litre costs 60. If you drove 500 km and added 35 L at a full refill, that is 35 ÷ 500 × 100 = 7 L/100km.",
+      mistakes: ["Comparing US mpg with UK mpg. The same car differs by about 20%.","Reading L/100km and km/L the same way. For one lower is better, for the other higher is better.","Choosing the wrong price unit (per litre vs per gallon). Check the “Price is” setting."],
+    },
     'time-zone-converter': {
       how: ["Using the time zone data in your browser, the tool finds the UTC offset of the starting city on the date you enter and converts the time to UTC. It then applies each city’s own offset to get its local time.", "The difference between two cities is the difference of their UTC offsets. Offsets can change with the date, so it is recomputed for the date you chose."],
       example: "9:00 a.m. in Seoul on 24 December 2026 is midnight the same day in London, 7:00 p.m. the day before (Wednesday 23 December) in New York, 5:30 a.m. in Kolkata and 11:00 a.m. in Sydney. The same 9:00 a.m. in Seoul on 1 July 2026 is 8:00 p.m. on 30 June in New York, a 13-hour gap instead of the winter 14 hours.",

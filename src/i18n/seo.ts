@@ -9,6 +9,7 @@ type ToolSeo = Record<ToolId, { slug: string; title: string }>;
 
 export const toolSeo: Record<Locale, Partial<ToolSeo>> = {
   hi: {
+    'fuel-economy': { slug: "माइलेज-कैलकुलेटर", title: "माइलेज कैलकुलेटर – km/L, L/100km, mpg कन्वर्टर और पेट्रोल खर्च (मुफ़्त)" },
     'time-zone-converter': { slug: "टाइम-ज़ोन-कन्वर्टर", title: "टाइम ज़ोन कन्वर्टर – दुनिया के शहरों का समय और समय अंतर (डेलाइट सेविंग सहित, मुफ़्त)" },
     'date-calculator': { slug: "तारीख-कैलकुलेटर", title: "तारीख कैलकुलेटर – दो तारीखों के बीच दिन गिनें, दिन जोड़ें-घटाएँ (मुफ़्त)" },
     'qr-code': { slug: "qr-कोड-जनरेटर", title: "QR कोड जनरेटर – लिंक, वाई-फ़ाई और संपर्क के लिए मुफ़्त QR कोड (PNG और SVG)" },
@@ -34,6 +35,7 @@ export const toolSeo: Record<Locale, Partial<ToolSeo>> = {
     tuner: { slug: 'गिटार-ट्यूनर', title: 'गिटार ट्यूनर ऑनलाइन – माइक से गिटार, उकुलेले, वायलिन ट्यून करें' },
   },
   'zh-hant': {
+    'fuel-economy': { slug: "油耗計算機", title: "油耗計算機｜km/L、L/100km、mpg 換算與油錢計算（免費）" },
     'time-zone-converter': { slug: "時差計算機", title: "時差計算機｜世界時間轉換、各城市當地時間一次看（含夏令時間、免費）" },
     'date-calculator': { slug: "日期計算機", title: "日期計算機｜兩個日期相差幾天、幾天後是幾月幾號（免費）" },
     'qr-code': { slug: "qr-code產生器", title: "QR Code 產生器｜免費製作網址、WiFi、聯絡人 QR Code（PNG・SVG 下載）" },
@@ -60,6 +62,7 @@ export const toolSeo: Record<Locale, Partial<ToolSeo>> = {
     tuner: { slug: '吉他調音器', title: '吉他調音器線上｜用麥克風為吉他・烏克麗麗調音' },
   },
   fr: {
+    'fuel-economy': { slug: "calculateur-consommation-carburant", title: "Calculateur de consommation – L/100 km, mpg, km/L et coût du trajet (gratuit)" },
     'time-zone-converter': { slug: "convertisseur-de-fuseaux-horaires", title: "Convertisseur de fuseaux horaires – Décalage horaire entre villes (heure d’été incluse, gratuit)" },
     'date-calculator': { slug: "calculateur-de-dates", title: "Calculateur de dates – Jours entre deux dates, ajouter ou retirer des jours (gratuit)" },
     'qr-code': { slug: "generateur-qr-code", title: "Générateur de QR code gratuit – QR pour liens, Wi-Fi et contacts (PNG et SVG)" },
@@ -88,6 +91,7 @@ export const toolSeo: Record<Locale, Partial<ToolSeo>> = {
     'saas-cost': { slug: 'calculateur-cout-saas', title: 'Calculateur de coûts SaaS – Abonnements logiciels et IA' },
   },
   de: {
+    'fuel-economy': { slug: "spritverbrauch-rechner", title: "Spritverbrauch-Rechner – l/100 km, mpg, km/l umrechnen & Fahrtkosten (kostenlos)" },
     'time-zone-converter': { slug: "zeitzonenrechner", title: "Zeitzonenrechner – Zeitumrechnung & Zeitverschiebung zwischen Städten (mit Sommerzeit, kostenlos)" },
     'date-calculator': { slug: "datumsrechner", title: "Datumsrechner – Tage zwischen zwei Daten berechnen, Tage addieren (kostenlos)" },
     'qr-code': { slug: "qr-code-erstellen", title: "QR-Code erstellen – kostenloser QR-Code-Generator für Links, WLAN und Kontakte (PNG & SVG)" },
@@ -116,6 +120,7 @@ export const toolSeo: Record<Locale, Partial<ToolSeo>> = {
     'saas-cost': { slug: 'saas-kostenrechner', title: 'SaaS-Kostenrechner – Software- & KI-Abos berechnen und sparen' },
   },
   ko: {
+    'fuel-economy': { slug: "연비-계산기", title: "연비 계산기 – km/L·L/100km·mpg 변환, 주유비 계산 (무료)" },
     'time-zone-converter': { slug: "시차-계산기", title: "시차 계산기 – 세계 시간 변환·시간대 변환기 (서머타임 자동 반영, 무료)" },
     'date-calculator': { slug: "날짜-계산기", title: "날짜 계산기 – D-day·두 날짜 사이 일수·며칠 후 날짜 계산 (무료)" },
     'qr-code': { slug: "qr코드-만들기", title: "QR코드 만들기 – 링크·와이파이·연락처 QR 무료 생성 (PNG·SVG 저장)" },
@@ -148,6 +153,7 @@ export const toolSeo: Record<Locale, Partial<ToolSeo>> = {
     'image-to-pdf': { slug: '이미지-pdf-변환', title: '이미지 PDF 변환 - JPG·PNG 사진을 PDF로 합치기 무료' },
   },
   ja: {
+    'fuel-economy': { slug: "燃費計算", title: "燃費計算｜km/L・L/100km・mpg変換とガソリン代の計算（無料）" },
     'time-zone-converter': { slug: "時差計算", title: "時差計算・世界時間変換｜都市ごとの現地時刻を一度に確認（サマータイム対応・無料）" },
     'date-calculator': { slug: "日数計算", title: "日数計算｜2つの日付の間の日数・〇日後の日付を計算（無料）" },
     'qr-code': { slug: "qrコード作成", title: "QRコード作成｜URL・Wi-Fi・連絡先のQRコードを無料で作成（PNG・SVG保存）" },
@@ -180,6 +186,7 @@ export const toolSeo: Record<Locale, Partial<ToolSeo>> = {
     'image-to-pdf': { slug: '画像pdf変換', title: '画像をPDFに変換｜JPG・PNGを1つのPDFにまとめる（無料）' },
   },
   es: {
+    'fuel-economy': { slug: "calculadora-consumo-combustible", title: "Calculadora de consumo de combustible – L/100 km, mpg, km/L y coste del viaje (gratis)" },
     'time-zone-converter': { slug: "conversor-de-zonas-horarias", title: "Conversor de zonas horarias – Diferencia horaria entre ciudades (con horario de verano, gratis)" },
     'date-calculator': { slug: "calculadora-de-fechas", title: "Calculadora de fechas – Días entre dos fechas, sumar y restar días (gratis)" },
     'qr-code': { slug: "generador-de-codigos-qr", title: "Generador de códigos QR gratis – QR para enlaces, WiFi y contactos (PNG y SVG)" },
@@ -212,6 +219,7 @@ export const toolSeo: Record<Locale, Partial<ToolSeo>> = {
     'image-to-pdf': { slug: 'convertir-imagenes-a-pdf', title: 'Convertir imágenes a PDF gratis: JPG y PNG a PDF' },
   },
   en: {
+    'fuel-economy': { slug: "fuel-economy-converter", title: "Fuel Economy Converter – mpg to L/100km, km/L & Trip Fuel Cost (Free)" },
     'time-zone-converter': { slug: "time-zone-converter", title: "Time Zone Converter – World Clock & Meeting Time Planner (DST-aware, Free)" },
     'date-calculator': { slug: "date-calculator", title: "Date Calculator – Days Between Dates, Add or Subtract Days (Free)" },
     'qr-code': { slug: "qr-code-generator", title: "QR Code Generator – Free QR Codes for Links, Wi-Fi and Contacts (PNG & SVG)" },
