@@ -4,6 +4,11 @@ import type { ToolNotes } from './types';
 const en: ToolNotes = {
   labels: { how: 'How it works', example: 'Worked example', mistakes: 'Common mistakes' },
   notes: {
+    'text-compare': {
+      how: ["The text is split into pieces: lines, words or single visible characters (an emoji or a letter with an accent counts as one). Line breaks from Windows (CRLF) and Mac/Linux are treated as the same.", "A table of the longest common run is filled in, then followed from the start to give one list of unchanged, removed and added pieces. Pieces that are the same at the very beginning and end are skipped first to save work."],
+      example: "Original lines “red”, “green”, “blue” and changed lines “red”, “yellow”, “blue”: the result keeps 2 lines, removes “green” and adds “yellow”. Comparing “I like cats” with “I love cats” by words removes “like” and adds “love”.",
+      mistakes: ["Comparing by characters for long documents, which makes the result hard to read. Use lines or words first.", "Forgetting trailing spaces or different line endings. Turn on “Ignore extra spaces” if only spacing changed.", "Reading the result as the only possible one. If a paragraph was rewritten, another tool may mark it a little differently."],
+    },
     'fuel-economy': {
       how: ["Economy is first turned into litres per 100 km, then into the unit you want: km/L = 100 ÷ (L/100km), US mpg = 235.2146 ÷ (L/100km), UK mpg = 282.4809 ÷ (L/100km).","Fuel = distance in km × L/100km ÷ 100. Cost = fuel ÷ (litres in the price unit) × price. Miles are converted at 1.609344 km."],
       example: "8 L/100km equals 12.5 km/L, about 29.4 US mpg and 35.3 UK mpg. A 500 km trip needs 500 × 8 ÷ 100 = 40 L, which at 1.50 per litre costs 60. If you drove 500 km and added 35 L at a full refill, that is 35 ÷ 500 × 100 = 7 L/100km.",

@@ -4,6 +4,7 @@ import type { Category, ToolId } from '../tools';
 
 export const toolIcon: Record<ToolId, string> = {
   'char-count': '✍️',
+  'text-compare': '🆚',
   metronome: '🥁',
   tuner: '🎸',
   sudoku: '🧩',

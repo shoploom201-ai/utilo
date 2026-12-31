@@ -4,6 +4,11 @@ import type { ToolNotes } from './types';
 const fr: ToolNotes = {
   labels: { how: 'Comment ça marche', example: 'Exemple chiffré', mistakes: 'Erreurs fréquentes' },
   notes: {
+    'text-compare': {
+      how: ["Le texte est découpé en éléments : lignes, mots ou caractères visibles (un emoji ou une lettre accentuée compte pour un). Les sauts de ligne Windows (CRLF) et Mac/Linux sont traités de la même façon.", "Un tableau de la plus longue suite commune est rempli puis parcouru depuis le début pour obtenir une liste d’éléments inchangés, supprimés et ajoutés. Les parties identiques au tout début et à la toute fin sont écartées d’abord pour gagner du temps."],
+      example: "Avec les lignes d’origine « rouge », « vert », « bleu » et les lignes modifiées « rouge », « jaune », « bleu », le résultat garde 2 lignes, supprime « vert » et ajoute « jaune ». En comparant par mots « J’aime les chats » et « J’adore les chats », « J’aime » est supprimé et « J’adore » est ajouté.",
+      mistakes: ["Comparer de longs documents caractère par caractère : le résultat devient illisible. Commencez par les lignes ou les mots.", "Oublier les espaces en fin de ligne ou des fins de ligne différentes. Activez « Ignorer les espaces en trop » si seul l’espacement a changé.", "Croire que le résultat est la seule présentation possible. Si un paragraphe a été réécrit, un autre outil peut le marquer un peu autrement."],
+    },
     'fuel-economy': {
       how: ["La consommation est d'abord convertie en litres aux 100 km, puis dans l'unité voulue : km/L = 100 ÷ (L/100 km), mpg US = 235,2146 ÷ (L/100 km), mpg UK = 282,4809 ÷ (L/100 km).","Carburant = distance en km × L/100 km ÷ 100. Coût = carburant ÷ (litres de l'unité de prix) × prix. Les miles sont convertis à 1,609344 km."],
       example: "8 L/100 km valent 12,5 km/L, environ 29,4 mpg US et 35,3 mpg UK. Un trajet de 500 km demande 500 × 8 ÷ 100 = 40 L ; à 1,50 le litre, il coûte 60. Si vous avez roulé 500 km et ajouté 35 L au plein, la consommation est 35 ÷ 500 × 100 = 7 L/100 km.",

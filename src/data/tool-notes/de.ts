@@ -4,6 +4,11 @@ import type { ToolNotes } from './types';
 const de: ToolNotes = {
   labels: { how: 'So funktioniert es', example: 'Rechenbeispiel', mistakes: 'Häufige Fehler' },
   notes: {
+    'text-compare': {
+      how: ["Der Text wird in Stücke zerlegt: Zeilen, Wörter oder einzelne sichtbare Zeichen (ein Emoji oder ein Buchstabe mit Akzent zählt als eins). Windows-Zeilenumbrüche (CRLF) und Mac-/Linux-Umbrüche gelten als gleich.", "Eine Tabelle der längsten gemeinsamen Folge wird gefüllt und vom Anfang an abgelaufen, daraus entsteht eine Liste aus unveränderten, entfernten und hinzugefügten Stücken. Identische Teile ganz am Anfang und Ende werden vorher übersprungen, um Arbeit zu sparen."],
+      example: "Originalzeilen „rot“, „grün“, „blau“ und geänderte Zeilen „rot“, „gelb“, „blau“: Das Ergebnis behält 2 Zeilen, entfernt „grün“ und fügt „gelb“ hinzu. Vergleichst du „Ich mag Katzen“ mit „Ich liebe Katzen“ nach Wörtern, wird „mag“ entfernt und „liebe“ hinzugefügt.",
+      mistakes: ["Lange Dokumente zeichenweise vergleichen: Das Ergebnis ist schwer lesbar. Beginne mit Zeilen oder Wörtern.", "Leerzeichen am Zeilenende oder andere Zeilenumbrüche übersehen. Schalte „Überzählige Leerzeichen ignorieren“ ein, wenn sich nur der Abstand geändert hat.", "Das Ergebnis für die einzig mögliche Darstellung halten. Bei einem umgeschriebenen Absatz markiert ein anderes Tool eventuell etwas anders."],
+    },
     'fuel-economy': {
       how: ["Der Verbrauch wird zuerst in Liter pro 100 km umgerechnet und dann in die gewünschte Einheit: km/l = 100 ÷ (l/100 km), US-mpg = 235,2146 ÷ (l/100 km), UK-mpg = 282,4809 ÷ (l/100 km).","Kraftstoff = Strecke in km × l/100 km ÷ 100. Kosten = Kraftstoff ÷ (Liter der Preiseinheit) × Preis. Meilen werden mit 1,609344 km umgerechnet."],
       example: "8 l/100 km entsprechen 12,5 km/l, rund 29,4 US-mpg und 35,3 UK-mpg. Eine Fahrt von 500 km braucht 500 × 8 ÷ 100 = 40 l; bei 1,50 pro Liter kostet sie 60. Wer 500 km gefahren ist und 35 l nachgetankt hat, liegt bei 35 ÷ 500 × 100 = 7 l/100 km.",

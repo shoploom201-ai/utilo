@@ -1,0 +1,216 @@
+---
+// 텍스트 비교(diff). 계산: src/lib/textdiff.ts. 글은 서버로 보내지 않고 저장하지도 않습니다.
+import ToolInfo from '../components/ToolInfo.astro';
+import { t, type Locale } from '../i18n';
+
+const { lang } = Astro.props as { lang: Locale };
+const d = t(lang);
+const tool = d.tools['text-compare']!;
+const ui = tool.ui;
+const data = JSON.stringify(ui).replaceAll('<', '\\u003c');
+---
+
+<h1>{tool.name}</h1>
+<p class="lead">{tool.short}</p>
+
+<section class="card td" id="td" data-lang={lang}>
+  <script type="application/json" id="td-ui" set:html={data} />
+  <div class="td-inputs">
+    <label>
+      {ui.original}
+      <textarea id="td-a" rows="10" placeholder={ui.phA} spellcheck="false"></textarea>
+    </label>
+    <label>
+      {ui.changed}
+      <textarea id="td-b" rows="10" placeholder={ui.phB} spellcheck="false"></textarea>
+    </label>
+  </div>
+
+  <div class="td-opts">
+    <fieldset>
+      <legend>{ui.mode}</legend>
+      <div class="radio-row">
+        <label><input type="radio" name="td-mode" value="line" checked /> {ui.mLine}</label>
+        <label><input type="radio" name="td-mode" value="word" /> {ui.mWord}</label>
+        <label><input type="radio" name="td-mode" value="char" /> {ui.mChar}</label>
+      </div>
+    </fieldset>
+    <div class="radio-row">
+      <label><input type="checkbox" id="td-case" /> {ui.ignoreCase}</label>
+      <label><input type="checkbox" id="td-space" /> {ui.ignoreSpace}</label>
+    </div>
+  </div>
+
+  <div class="actions">
+    <button type="button" class="btn ghost" id="td-sample">{ui.sample}</button>
+    <button type="button" class="btn ghost" id="td-swap">{ui.swap}</button>
+    <button type="button" class="btn ghost" id="td-clear">{ui.clear}</button>
+  </div>
+
+  <div class="td-result" aria-live="polite">
+    <h2 class="td-h">{ui.result}</h2>
+    <dl class="td-stats" id="td-stats" hidden>
+      <div class="rm"><dt>{ui.removed}</dt><dd id="td-n-del">0</dd></div>
+      <div class="ad"><dt>{ui.added}</dt><dd id="td-n-ins">0</dd></div>
+      <div class="sm"><dt>{ui.same}</dt><dd id="td-n-eq">0</dd></div>
+    </dl>
+    <p class="td-msg" id="td-msg">{ui.needBoth}</p>
+    <div class="td-out" id="td-out" hidden></div>
+    <p class="note td-legend">{ui.legend}</p>
+  </div>
+  <p class="note">{ui.disclaimer}</p>
+  <p class="privacy-note">{d.common.privacyNote}</p>
+</section>
+
+<ToolInfo lang={lang} howTo={tool.howTo} faq={tool.faq} />
+
+<style>
+  .td { display: grid; gap: 1.1rem; }
+  .td-inputs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+  .td-inputs label { min-width: 0; }
+  .td-inputs textarea { width: 100%; min-height: 220px; resize: vertical; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .95rem; line-height: 1.6; padding: .8rem .9rem; }
+  .td-opts { display: grid; gap: .6rem; }
+  .td-opts fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
+  .td-opts legend { padding: 0; font-weight: 650; }
+  .td-opts label { display: flex; gap: .45rem; align-items: center; }
+  .td-h { margin: 0; font-size: 1.15rem; }
+  .td-result { display: grid; gap: .75rem; }
+  .td-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .6rem; margin: 0; }
+  .td-stats[hidden], .td-out[hidden] { display: none; }
+  .td-stats div { padding: .6rem .8rem; border-radius: var(--radius-sm); background: var(--surface-2); min-width: 0; }
+  .td-stats dt { color: var(--muted); font-size: .82rem; font-weight: 600; overflow-wrap: anywhere; }
+  .td-stats dd { margin: 0; font-size: 1.5rem; font-weight: 800; font-variant-numeric: tabular-nums; }
+  .td-msg { margin: 0; color: var(--muted); }
+  .td-out { border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--surface); padding: .6rem 0; overflow-x: auto; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .92rem; line-height: 1.6; }
+  .td-out.inline { padding: .8rem 1rem; white-space: pre-wrap; overflow-wrap: anywhere; }
+  .td-row { display: grid; grid-template-columns: 1.6rem minmax(0, 1fr); min-height: 1.6em; }
+  .td-row .mk { text-align: center; color: var(--muted); user-select: none; }
+  .td-row .tx { white-space: pre-wrap; overflow-wrap: anywhere; padding-right: .8rem; }
+  .td-row.del { background: color-mix(in srgb, var(--bad) 12%, transparent); }
+  .td-row.ins { background: color-mix(in srgb, var(--good) 14%, transparent); }
+  .td-row.del .mk { color: var(--bad); font-weight: 800; }
+  .td-row.ins .mk { color: var(--good); font-weight: 800; }
+  .td-out del { text-decoration: line-through; background: color-mix(in srgb, var(--bad) 22%, transparent); color: inherit; border-radius: 3px; }
+  .td-out ins { text-decoration: underline; text-underline-offset: 2px; background: color-mix(in srgb, var(--good) 24%, transparent); color: inherit; border-radius: 3px; }
+  .td-out.inline del::before, .td-out.inline ins::before { font-size: .7em; font-weight: 800; vertical-align: super; text-decoration: none; display: inline-block; }
+  .td-out.inline del::before { content: '−'; color: var(--bad); }
+  .td-out.inline ins::before { content: '+'; color: var(--good); }
+  .td-legend { margin: 0; }
+  @media (max-width: 700px) {
+    .td-inputs { grid-template-columns: 1fr; }
+    .td-inputs textarea { min-height: 160px; }
+    .actions .btn { flex: 1; }
+  }
+</style>
+
+<script>
+  import { compare, refine, summarize, tokenize, type Mode, type Options, type Piece } from '../lib/textdiff';
+
+  type Ui = Record<string, string>;
+  const root = document.getElementById('td')!;
+  const ui = JSON.parse(document.getElementById('td-ui')!.textContent!) as Ui;
+  const lang = root.dataset.lang ?? 'en';
+  const aEl = document.getElementById('td-a') as HTMLTextAreaElement;
+  const bEl = document.getElementById('td-b') as HTMLTextAreaElement;
+  const caseEl = document.getElementById('td-case') as HTMLInputElement;
+  const spaceEl = document.getElementById('td-space') as HTMLInputElement;
+  const statsEl = document.getElementById('td-stats')!;
+  const msgEl = document.getElementById('td-msg')!;
+  const outEl = document.getElementById('td-out')!;
+  const nf = new Intl.NumberFormat(lang);
+  const mode = (): Mode => (root.querySelector<HTMLInputElement>('input[name="td-mode"]:checked')?.value as Mode) ?? 'line';
+
+  function mark(tag: 'del' | 'ins', text: string) {
+    const el = document.createElement(tag);
+    el.textContent = text;
+    return el;
+  }
+  function row(kind: 'eq' | 'del' | 'ins', parts: Node[]) {
+    const r = document.createElement('div');
+    r.className = 'td-row ' + kind;
+    const mk = document.createElement('span');
+    mk.className = 'mk';
+    mk.setAttribute('aria-hidden', 'true');
+    mk.textContent = kind === 'del' ? '−' : kind === 'ins' ? '+' : '';
+    const tx = document.createElement('span');
+    tx.className = 'tx';
+    tx.append(...parts);
+    r.append(mk, tx);
+    return r;
+  }
+  const stripNl = (s: string) => s.replace(/\n$/u, '');
+  const lines = (s: string) => tokenize(s, 'line').map(stripNl);
+
+  function renderLines(pieces: Piece[], o: Options) {
+    const rows: HTMLElement[] = [];
+    for (let i = 0; i < pieces.length; i++) {
+      const p = pieces[i];
+      if (p.op === 'eq') { for (const l of lines(p.text)) rows.push(row('eq', [document.createTextNode(l)])); continue; }
+      const next = pieces[i + 1];
+      if (p.op === 'del' && next?.op === 'ins') {
+        const dl = lines(p.text), il = lines(next.text);
+        const n = Math.min(dl.length, il.length);
+        const delRows: HTMLElement[] = [], insRows: HTMLElement[] = [];
+        for (let k = 0; k < dl.length; k++) {
+          const r = k < n ? refine(dl[k], il[k], o) : null;
+          if (r) delRows.push(row('del', r.filter((x) => x.op !== 'ins').map((x) => (x.op === 'del' ? mark('del', x.text) : document.createTextNode(x.text)))));
+          else delRows.push(row('del', [document.createTextNode(dl[k])]));
+        }
+        for (let k = 0; k < il.length; k++) {
+          const r = k < n ? refine(dl[k], il[k], o) : null;
+          if (r) insRows.push(row('ins', r.filter((x) => x.op !== 'del').map((x) => (x.op === 'ins' ? mark('ins', x.text) : document.createTextNode(x.text)))));
+          else insRows.push(row('ins', [document.createTextNode(il[k])]));
+        }
+        rows.push(...delRows, ...insRows);
+        i++;
+        continue;
+      }
+      for (const l of lines(p.text)) rows.push(row(p.op, [document.createTextNode(l)]));
+    }
+    outEl.classList.remove('inline');
+    outEl.replaceChildren(...rows);
+  }
+
+  function renderInline(pieces: Piece[]) {
+    outEl.classList.add('inline');
+    outEl.replaceChildren(...pieces.map((p) => (p.op === 'eq' ? document.createTextNode(p.text) : mark(p.op, p.text))));
+  }
+
+  function show(msg: string | null) {
+    msgEl.textContent = msg ?? '';
+    msgEl.hidden = msg === null;
+  }
+
+  function render() {
+    const a = aEl.value, b = bEl.value;
+    const m = mode();
+    const o: Options = { mode: m, ignoreCase: caseEl.checked, ignoreSpace: spaceEl.checked };
+    statsEl.hidden = true;
+    outEl.hidden = true;
+    if (!a && !b) return show(ui.needBoth);
+    const pieces = compare(a, b, o);
+    if (!pieces) return show(ui.tooBig);
+    const s = summarize(pieces, m);
+    document.getElementById('td-n-del')!.textContent = nf.format(s.removed);
+    document.getElementById('td-n-ins')!.textContent = nf.format(s.added);
+    document.getElementById('td-n-eq')!.textContent = nf.format(s.same);
+    statsEl.hidden = false;
+    if (s.added === 0 && s.removed === 0) return show(ui.identical);
+    show(null);
+    if (m === 'line') renderLines(pieces, o); else renderInline(pieces);
+    outEl.hidden = false;
+  }
+
+  let timer = 0;
+  const later = () => { clearTimeout(timer); timer = window.setTimeout(render, 150); };
+  root.addEventListener('input', later);
+  root.addEventListener('change', render);
+  document.getElementById('td-swap')!.addEventListener('click', () => { [aEl.value, bEl.value] = [bEl.value, aEl.value]; render(); });
+  document.getElementById('td-clear')!.addEventListener('click', () => { aEl.value = bEl.value = ''; render(); aEl.focus(); });
+  document.getElementById('td-sample')!.addEventListener('click', () => {
+    aEl.value = ui.sampleA; bEl.value = ui.sampleB;
+    root.querySelector<HTMLInputElement>('input[name="td-mode"][value="line"]')!.checked = true;
+    render();
+  });
+  render();
+</script>

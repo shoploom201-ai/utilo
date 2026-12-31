@@ -538,5 +538,56 @@
     ],
     "status": "published",
     "blockedReason": ""
+  },
+  {
+    "date": "2026-12-31",
+    "team": "util",
+    "kind": "tool",
+    "id": "text-compare",
+    "title": "텍스트 비교 (두 글의 차이점 찾기)",
+    "summary": "원본과 수정본을 붙여 넣으면 줄·단어·글자 단위로 삭제·추가된 부분을 표시하는 diff 도구. 대소문자·공백 무시 옵션, 줄 단위에서는 바뀐 줄 안의 단어까지 강조. 브라우저 안에서만 동작.",
+    "urls": {
+      "ko": "https://kitwise.uk/ko/텍스트-비교/",
+      "en": "https://kitwise.uk/en/text-compare/",
+      "ja": "https://kitwise.uk/ja/テキスト比較/",
+      "es": "https://kitwise.uk/es/comparar-textos/",
+      "de": "https://kitwise.uk/de/textvergleich/",
+      "fr": "https://kitwise.uk/fr/comparer-deux-textes/",
+      "zh-hant": "https://kitwise.uk/zh-hant/文字比對/",
+      "hi": "https://kitwise.uk/hi/टेक्स्ट-तुलना/"
+    },
+    "rejected": [
+      {
+        "idea": "단위 변환기",
+        "reason": "나라별 기본 단위가 달라 한 번에 8개 언어 완성도를 내기 어렵고 앞서 보류된 후보"
+      },
+      {
+        "idea": "퍼센트 계산기",
+        "reason": "기존 부가세·대출·복리 계산기와 검색 의도가 겹치고 앞서 탈락한 후보"
+      },
+      {
+        "idea": "나이·생일 계산기",
+        "reason": "기존 날짜 계산기(date-calculator)가 두 날짜 사이 기간을 이미 계산 — 검색 의도 거의 동일"
+      },
+      {
+        "idea": "팁·더치페이 계산기",
+        "reason": "나라별 팁 관습이 사실 주장이 되어 이번 실행에서 8개국 공식 출처로 확인하기 어려움 (다음 후보)"
+      },
+      {
+        "idea": "영문 대소문자 변환기",
+        "reason": "한·일·중·힌디에는 쓰임이 거의 없어 8개 언어 가치가 낮음"
+      }
+    ],
+    "factCheck": {
+      "claims": 10,
+      "verified": 10,
+      "removed": 0,
+      "note": "외부 사실(세율·기준 등) 주장 없음. 동작 설명은 코드와 대조: CRLF=LF 동일 처리, 이모지 👍🏽 한 글자 처리, 앞뒤 동일 부분 선처리, 너무 길면 안내. 손계산 예시 검증: 줄 a/b/c→a/c/d(삭제1·추가1·유지2), 단어 'the quick brown fox'→'the slow brown fox'(유지 6조각), red/green/blue→red/yellow/blue, 8개 언어 설명 예시의 단어 분리 결과를 node로 재현. 헤드리스 브라우저 360px에서 8개 언어 예시 입력→삭제/추가 표시·가로 넘침 없음·대소문자 무시 동작 확인."
+    },
+    "sources": [
+      "자체 구현(최장 공통 부분열 방식), 외부 출처 없음"
+    ],
+    "status": "published",
+    "blockedReason": ""
   }
 ]

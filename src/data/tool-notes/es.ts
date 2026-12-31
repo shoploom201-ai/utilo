@@ -4,6 +4,11 @@ import type { ToolNotes } from './types';
 const es: ToolNotes = {
   labels: { how: 'Cómo funciona', example: 'Ejemplo práctico', mistakes: 'Errores frecuentes' },
   notes: {
+    'text-compare': {
+      how: ["El texto se divide en piezas: líneas, palabras o caracteres visibles (un emoji o una letra con tilde cuenta como uno). Los saltos de línea de Windows (CRLF) y de Mac/Linux se tratan igual.", "Se rellena una tabla con la secuencia común más larga y se recorre desde el principio para obtener una lista de piezas sin cambios, eliminadas y añadidas. Antes se descartan las partes idénticas del principio y del final para ahorrar trabajo."],
+      example: "Con líneas originales “rojo”, “verde”, “azul” y modificadas “rojo”, “amarillo”, “azul”, el resultado deja 2 líneas, elimina “verde” y añade “amarillo”. Al comparar por palabras “Me gustan los gatos” con “Me encantan los gatos”, se elimina “gustan” y se añade “encantan”.",
+      mistakes: ["Comparar por caracteres documentos largos: el resultado es difícil de leer. Empieza por líneas o palabras.", "Pasar por alto espacios al final o distintos saltos de línea. Activa “Ignorar espacios de más” si solo cambió el espaciado.", "Tomar el resultado como la única posibilidad. Si se reescribió un párrafo, otra herramienta puede marcarlo algo distinto."],
+    },
     'fuel-economy': {
       how: ["El consumo se pasa primero a litros cada 100 km y luego a la unidad elegida: km/L = 100 ÷ (L/100 km), mpg de EE. UU. = 235,2146 ÷ (L/100 km), mpg del Reino Unido = 282,4809 ÷ (L/100 km).","Combustible = distancia en km × L/100 km ÷ 100. Coste = combustible ÷ (litros de la unidad de precio) × precio. Las millas se convierten a 1,609344 km."],
       example: "8 L/100 km equivalen a 12,5 km/L, unos 29,4 mpg de EE. UU. y 35,3 mpg del Reino Unido. Un viaje de 500 km necesita 500 × 8 ÷ 100 = 40 L; a 1,50 por litro cuesta 60. Si recorriste 500 km y repostaste 35 L al llenar, el consumo es 35 ÷ 500 × 100 = 7 L/100 km.",

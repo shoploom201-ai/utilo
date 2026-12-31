@@ -6,6 +6,7 @@ export type Category = 'writing' | 'study' | 'puzzle' | 'music' | 'business' | '
 
 export const tools = [
   { id: 'char-count', category: 'writing' },
+  { id: 'text-compare', category: 'writing' },
   { id: 'metronome', category: 'music' },
   { id: 'tuner', category: 'music' },
   { id: 'sudoku', category: 'puzzle' },
