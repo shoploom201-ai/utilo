@@ -712,7 +712,7 @@ const en = {
         "washFrom": "Wash {price}",
         "cityH1": "Self-service laundromats in {city}",
         "cityLead": "Typical prices, opening hours and payment at laundromats in {city}, plus a map of laundromats nearby.",
-        "cityTitle": "{city} Laundromats 2026 – Prices, Hours & How to Pay",
+        "cityTitle": "{city} Laundromats – Prices, Hours & How to Pay",
         "cityMeta": "Self-service laundromats in {city}: a wash costs about {wash}. Payment: {pay}. {hours}. Map of nearby laundromats and local tips.",
         "summary": "At a glance",
         "wash": "Wash (one load)",

@@ -556,7 +556,7 @@ const zhHant = {
         "washFrom": "洗衣 {price}",
         "cityH1": "{city}自助洗衣店",
         "cityLead": "整理{city}自助洗衣店的一般價格、營業時間、付款方式，以及附近洗衣店地圖。",
-        "cityTitle": "{city}自助洗衣店 2026｜價格・營業時間・付款方式",
+        "cityTitle": "{city}自助洗衣店｜價格・營業時間・付款方式",
         "cityMeta": "{city}自助洗衣店：洗一次約 {wash}。付款：{pay}。{hours}。附近洗衣店地圖與在地小提醒。",
         "summary": "重點整理",
         "wash": "洗衣（一次）",

@@ -607,7 +607,7 @@ const de = {
         "washFrom": "Waschen {price}",
         "cityH1": "Waschsalons in {city}",
         "cityLead": "Typische Preise, Öffnungszeiten und Bezahlung in Waschsalons in {city} – dazu eine Karte mit Waschsalons in der Nähe.",
-        "cityTitle": "Waschsalon {city} 2026 – Preise, Öffnungszeiten & Bezahlung",
+        "cityTitle": "Waschsalon {city} – Preise, Öffnungszeiten & Bezahlung",
         "cityMeta": "Waschsalons in {city}: Eine Wäsche kostet etwa {wash}. Bezahlung: {pay}. {hours}. Karte mit Waschsalons in der Nähe und Tipps.",
         "summary": "Auf einen Blick",
         "wash": "Waschen (eine Ladung)",

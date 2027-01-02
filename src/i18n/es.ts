@@ -714,7 +714,7 @@ const es: Dict = {
         "washFrom": "Lavado {price}",
         "cityH1": "Lavanderías de autoservicio en {city}",
         "cityLead": "Precios típicos, horarios y formas de pago en las lavanderías de {city}, con un mapa de lavanderías cercanas.",
-        "cityTitle": "Lavanderías en {city} 2026: precios, horarios y cómo pagar",
+        "cityTitle": "Lavanderías en {city}: precios, horarios y cómo pagar",
         "cityMeta": "Lavanderías de autoservicio en {city}: un lavado cuesta unos {wash}. Pago: {pay}. {hours}. Mapa de lavanderías cercanas y consejos locales.",
         "summary": "De un vistazo",
         "wash": "Lavado (una carga)",

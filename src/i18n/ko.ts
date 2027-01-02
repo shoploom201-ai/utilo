@@ -713,7 +713,7 @@ const ko: Dict = {
         "washFrom": "세탁 {price}",
         "cityH1": "{city} 셀프 빨래방",
         "cityLead": "{city} 빨래방의 보통 가격, 영업시간, 결제 방법과 근처 빨래방 지도를 정리했습니다.",
-        "cityTitle": "{city} 빨래방 2026 - 코인빨래방 가격·영업시간·결제 방법",
+        "cityTitle": "{city} 빨래방 - 코인빨래방 가격·영업시간·결제 방법",
         "cityMeta": "{city} 셀프 빨래방: 세탁 1회 약 {wash}. 결제: {pay}. {hours}. 근처 빨래방 지도와 현지 이용 팁.",
         "summary": "한눈에 보기",
         "wash": "세탁 (1회)",

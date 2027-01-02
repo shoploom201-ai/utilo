@@ -44,6 +44,9 @@ import AdSlot from '../../components/AdSlot.astro';
 import ToolNotes from '../../components/ToolNotes.astro';
 import ToolCard from '../../components/ToolCard.astro';
 import { toolIcon, categoryTone } from '../../lib/look';
+import { Image } from 'astro:assets';
+import { postsFor, postPath, topicOf, blogUi } from '../../lib/blog';
+import { relatedTopics } from '../../lib/related-posts';
 
 type PageProps = { kind: 'tool'; id: ToolId } | { kind: 'radio'; target: Locale };
 
@@ -164,11 +167,39 @@ const related = toolsFor(lang)
   .filter((tool) => page.kind !== 'tool' || tool.id !== page.id)
   .sort((a, b) => Number(b.category === currentCategory) - Number(a.category === currentCategory));
 const Widget = page.kind === 'tool' ? widgets[page.id] : null;
+
+// 이 도구와 관련된 블로그 글 (그 언어로 쓴 글만, 최대 3편)
+const topics = relatedTopics[page.kind === 'tool' ? page.id : 'radio'] ?? [];
+const langPosts = await postsFor(lang);
+const guides = topics
+  .map((topic) => langPosts.find((p) => topicOf(p) === topic))
+  .filter((p): p is NonNullable<typeof p> => Boolean(p))
+  .slice(0, 3);
 ---
 
 <Base lang={lang} title={title} description={description} paths={paths} jsonLd={jsonLd} tone={page.kind === 'tool' ? categoryTone[currentCategory as keyof typeof categoryTone] : categoryTone.radio}>
   {page.kind === 'radio' ? <RadioPlayer lang={lang} target={page.target} /> : Widget && <Widget lang={lang} />}
   {page.kind === 'tool' && <ToolNotes lang={lang} id={page.id} />}
+  {
+    guides.length > 0 && (
+      <section class="home-section">
+        <h2>{blogUi[lang].guides}</h2>
+        <ul class="post-grid">
+          {guides.map((p) => (
+            <li>
+              <a class="post-card" href={postPath(p)}>
+                <Image src={p.data.cover} alt={p.data.coverAlt} widths={[400, 640]} sizes="(max-width: 600px) 100vw, 360px" />
+                <div class="post-card__body">
+                  <h3>{p.data.title}</h3>
+                  <p>{p.data.description}</p>
+                </div>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )
+  }
   <!-- ③ "다른 도구" 목록 위 -->
   <AdSlot lang={lang} position="beforeRelated" />
   <section>

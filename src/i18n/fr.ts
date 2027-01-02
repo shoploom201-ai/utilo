@@ -607,7 +607,7 @@ const fr = {
         "washFrom": "Lavage {price}",
         "cityH1": "Laveries libre-service à {city}",
         "cityLead": "Prix habituels, horaires et paiement dans les laveries de {city}, avec une carte des laveries à proximité.",
-        "cityTitle": "Laverie à {city} 2026 – Prix, horaires et paiement",
+        "cityTitle": "Laverie à {city} – Prix, horaires et paiement",
         "cityMeta": "Laveries libre-service à {city} : un lavage coûte environ {wash}. Paiement : {pay}. {hours}. Carte des laveries proches et conseils locaux.",
         "summary": "En un coup d’œil",
         "wash": "Lavage (une machine)",
