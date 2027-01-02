@@ -1,5 +1,6 @@
 ---
 // 도구 페이지와 외국어 라디오 페이지를 언어별 주소로 만듭니다.
+// 라디오 페이지는 2027-01-02 브로 결정으로 검색 제외(noindex): 방송사 스트림 모음이라 얇은 페이지로 보일 수 있음. 사이트맵 제외는 astro.config.mjs.
 // 예: /ko/부가세-계산기/, /ja/消費税計算/, /ja/韓国語-ラジオ/, /es/radio-coreana/
 import Base from '../../layouts/Base.astro';
 import VatCalculator from '../../widgets/VatCalculator.astro';
@@ -179,7 +180,7 @@ const guides = topics
   .slice(0, 3);
 ---
 
-<Base lang={lang} title={title} description={description} paths={paths} jsonLd={jsonLd} tone={page.kind === 'tool' ? categoryTone[currentCategory as keyof typeof categoryTone] : categoryTone.radio}>
+<Base lang={lang} title={title} description={description} paths={paths} jsonLd={jsonLd} noindex={page.kind === 'radio'} tone={page.kind === 'tool' ? categoryTone[currentCategory as keyof typeof categoryTone] : categoryTone.radio}>
   {page.kind === 'radio' ? <RadioPlayer lang={lang} target={page.target} /> : Widget && <Widget lang={lang} />}
   {page.kind === 'tool' && <ToolNotes lang={lang} id={page.id} />}
   {
