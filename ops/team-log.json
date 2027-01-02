@@ -682,5 +682,29 @@
     ],
     "status": "published",
     "blockedReason": ""
+  },
+  {
+    "date": "2027-01-03",
+    "team": "blog",
+    "kind": "post",
+    "id": "solo-sauna-seoul-2027",
+    "title": "서울·근교 1인 사우나 5곳 — 가격·운영 시간·예약 방법 (2027년 1월 확인)",
+    "summary": "시수하우스·TOVA·솔로사우나 레포·명동 호텔 프라이빗 스파·청계산장 뇨끼 사우나의 주소·운영 시간·가격·예약 방법을 매거진 기사와 방문 후기 기준으로 정리했다. 매체끼리 다른 운영 시간은 함께 적었다.",
+    "urls": {
+      "ko": "https://kitwise.uk/ko/blog/서울-1인-사우나-가격-예약-2027/"
+    },
+    "status": "published"
+  },
+  {
+    "date": "2027-01-03",
+    "team": "blog",
+    "kind": "post",
+    "id": "free-knitting-patterns-winter",
+    "title": "해외 무료 뜨개 도안 5개 — 초보도 이번 겨울에 끝내는 모자·목도리 (2027년 1월 확인)",
+    "summary": "각 도안 페이지에서 무료인지 확인한 Ysolda Teague·Tin Can Knits·Purl Soho·DROPS 도안 5개를 준비물·사이즈와 함께 소개하고, 영어 도안 용어와 저작권 주의점을 정리했다. 도안 내용은 옮기지 않고 원본 링크로 안내했다.",
+    "urls": {
+      "ko": "https://kitwise.uk/ko/blog/해외-무료-뜨개-도안-모자-목도리-초보/"
+    },
+    "status": "published"
   }
 ]
