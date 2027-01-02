@@ -1,7 +1,7 @@
 ---
 import 'pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css';
 import '../styles/global.css';
-import { locales, defaultLocale, t, type Locale } from '../i18n';
+import { locales, defaultLocale, t, isIndexed, type Locale } from '../i18n';
 import { ogLocale } from '../i18n/seo';
 import { SITE } from '../site';
 import { blogUi } from '../lib/blog';
@@ -27,11 +27,15 @@ interface Props {
   tone?: string;
 }
 
-const { lang, title, description, paths, jsonLd = [], isHome = false, xDefaultPath, noindex = false, image, ogType = 'website', tone } = Astro.props;
+const { lang, title, description, paths, jsonLd = [], isHome = false, xDefaultPath, noindex: noindexProp = false, image, ogType = 'website', tone } = Astro.props;
+// 색인 대상이 아닌 언어(ko·en 외) 페이지는 사이트에 남기되 검색에서 뺍니다 (src/i18n/index.ts 의 indexedLocales)
+const noindex = noindexProp || !isIndexed(lang);
 const d = t(lang);
 const site = Astro.site ?? new URL('https://example.com');
 // 이 페이지가 있는 언어만 (예: 일본어 화면에는 "일본어 라디오" 페이지가 없음)
 const available = locales.filter((l) => paths[l]);
+// hreflang 은 검색 대상 페이지끼리만 연결 (noindex 페이지에는 hreflang 을 달지 않음)
+const hreflangLocales = noindex ? [] : available.filter(isIndexed);
 const urlFor = (l: Locale) => new URL(paths[l] ?? `/${l}/`, site).href;
 const xDefault = paths[defaultLocale] ? defaultLocale : lang;
 // 검색 결과 제목은 약 600px(영문 60자·한중일 30자)에서 잘림 → 길면 사이트 이름 꼬리를 떼서 핵심 검색어가 다 보이게
@@ -50,8 +54,8 @@ const ogImage = new URL(image?.src ?? '/og.png', site).href;
     <meta name="description" content={description} />
     {noindex && <meta name="robots" content="noindex, follow" />}
     <link rel="canonical" href={urlFor(lang)} />
-    {available.map((l) => <link rel="alternate" hreflang={l} href={urlFor(l)} />)}
-    <link rel="alternate" hreflang="x-default" href={xDefaultPath ? new URL(xDefaultPath, site).href : urlFor(xDefault)} />
+    {hreflangLocales.map((l) => <link rel="alternate" hreflang={l} href={urlFor(l)} />)}
+    {hreflangLocales.length > 0 && <link rel="alternate" hreflang="x-default" href={xDefaultPath ? new URL(xDefaultPath, site).href : urlFor(isIndexed(xDefault) ? xDefault : lang)} />}
     <meta property="og:type" content={ogType} />
     <meta property="og:site_name" content={SITE.name} />
     <meta property="og:locale" content={ogLocale[lang]} />

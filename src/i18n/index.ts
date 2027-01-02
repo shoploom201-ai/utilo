@@ -21,6 +21,14 @@ export type Locale = keyof typeof dictionaries;
 export const locales = Object.keys(dictionaries) as Locale[];
 export const defaultLocale: Locale = 'en';
 
+/**
+ * 검색엔진 색인 대상 언어. 2027-01-02 운영 결정: 한국어·영어만 검색에 내보냅니다.
+ * 나머지 언어 페이지는 그대로 두되 noindex, hreflang·사이트맵에서 제외합니다 (Base.astro, astro.config.mjs).
+ * 다시 색인하려면 여기에 언어를 추가하고 astro.config.mjs 의 INDEXED 도 같이 바꾸세요.
+ */
+export const indexedLocales: readonly Locale[] = ['ko', 'en'];
+export const isIndexed = (lang: Locale) => indexedLocales.includes(lang);
+
 export const t = (lang: Locale): LiteDict => dictionaries[lang];
 export const localeStaticPaths = () => locales.map((lang) => ({ params: { lang } }));
 

@@ -2,7 +2,7 @@
 // 루트(/) 페이지: 사이트 소개 + 언어 선택 (x-default). 검색엔진이 각 언어 페이지를 찾도록 자동 이동은 하지 않습니다.
 import 'pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css';
 import '../styles/global.css';
-import { locales, defaultLocale, t } from '../i18n';
+import { locales, defaultLocale, t, isIndexed } from '../i18n';
 import { SITE } from '../site';
 import { Image } from 'astro:assets';
 import { toolPath, type ToolId } from '../tools';
@@ -29,7 +29,7 @@ const latest = (await postsFor(defaultLocale)).slice(0, 3);
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={new URL('/', site).href} />
-    {locales.map((l) => <link rel="alternate" hreflang={l} href={new URL(`/${l}/`, site).href} />)}
+    {locales.filter(isIndexed).map((l) => <link rel="alternate" hreflang={l} href={new URL(`/${l}/`, site).href} />)}
     <link rel="alternate" hreflang="x-default" href={new URL('/', site).href} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <meta name="theme-color" content="#faf8f4" />

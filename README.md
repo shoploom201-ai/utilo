@@ -13,6 +13,7 @@ Astro 정적 사이트. 언어: en / ko / ja / es. 모든 도구는 브라우저
 - 검색 결과 제목도 언어마다 따로: `src/i18n/seo.ts` 의 `title`
 - 모든 페이지에 hreflang(언어별 같은 페이지 연결), canonical, og:locale, 구조화 데이터(JSON-LD) 자동 포함
 - 루트(`/`)는 언어 선택 페이지(x-default). 자동 언어 이동은 하지 않음(검색엔진 권장 사항)
+- 2027-01-02부터 검색 색인은 한국어·영어만: 다른 언어 페이지는 남아 있지만 noindex, hreflang·사이트맵에서 빠짐. 바꾸려면 `src/i18n/index.ts` 의 `indexedLocales` 와 `astro.config.mjs` 의 `INDEXED` 를 같이 고칩니다. 새 도구·글은 ko·en 으로만 만듭니다.
 - **색인된 주소(slug)는 바꾸지 말 것.** 꼭 바꿔야 하면 `public/_redirects` 에 301 이동 규칙 추가
 
 ## 새 도구 추가 순서 (자동화도 이 순서를 따르게 할 것)

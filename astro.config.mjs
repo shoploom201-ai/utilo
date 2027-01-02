@@ -10,11 +10,15 @@ const blogLangs = new Set(
     : [],
 );
 
+// 검색 색인 대상 언어 (src/i18n/index.ts 의 indexedLocales 와 같게). 나머지 언어 페이지는 사이트맵에서 뺍니다.
+const INDEXED = new Set(['ko', 'en']);
+const langOf = (page) => page.match(/^https?:\/\/[^/]+\/([a-z]{2}(?:-[a-z]+)?)\//)?.[1];
+
 // 사이트 주소. 나중에 개인 도메인을 연결하면 여기를 바꾸세요. canonical·hreflang·sitemap 주소가 모두 이 값을 씁니다.
 export default defineConfig({
   site: 'https://kitwise.uk',
   trailingSlash: 'always',
-  integrations: [sitemap({ filter: (page) => { const m = page.match(/\/([a-z-]+)\/blog\/$/); return !m || blogLangs.has(m[1]); } })],
+  integrations: [sitemap({ filter: (page) => { const l = langOf(page); if (l && !INDEXED.has(l)) return false; const m = page.match(/\/([a-z-]+)\/blog\/$/); return !m || blogLangs.has(m[1]); } })],
   // hls.js(라디오 HLS 재생, 약 570KB)는 버튼을 누를 때만 따로 받는 파일이라 크기 경고 기준을 올림
   vite: { build: { chunkSizeWarningLimit: 700 } },
 });
