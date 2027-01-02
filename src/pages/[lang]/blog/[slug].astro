@@ -7,6 +7,11 @@ import AdSlot from '../../../components/AdSlot.astro';
 import type { Locale } from '../../../i18n';
 import { allPosts, langOf, postPath, translationPaths, formatDate, readingMinutes, blogUi, type Post } from '../../../lib/blog';
 import { SITE } from '../../../site';
+import ToolCard from '../../../components/ToolCard.astro';
+import { t } from '../../../i18n';
+import { tools, hasTool, toolPath } from '../../../tools';
+import { toolIcon, categoryTone } from '../../../lib/look';
+import { relatedTopics } from '../../../lib/related-posts';
 
 export async function getStaticPaths() {
   const posts = await allPosts();
@@ -24,6 +29,11 @@ const url = new URL(postPath(post), site).href;
 const share = await getImage({ src: post.data.cover, width: 1200, format: 'jpg' });
 const shareH = Math.round((1200 * post.data.cover.height) / post.data.cover.width);
 const more = posts.filter((p) => langOf(p) === lang && p.id !== post.id).slice(0, 4);
+// 이 글의 주제와 연결된 도구 (src/lib/related-posts.ts 를 거꾸로 읽음). 그 언어에 있는 도구만, 최대 3개.
+const topic = post.id.split('/')[0];
+const postTools = tools
+  .filter((tool) => (relatedTopics[tool.id] ?? []).includes(topic) && hasTool(lang as Locale, tool.id))
+  .slice(0, 3);
 
 const jsonLd = [
   {
@@ -99,6 +109,19 @@ const jsonLd = [
       <Content />
     </div>
   </article>
+
+  {
+    postTools.length > 0 && (
+      <section class="post-more">
+        <h2>{ui.tools}</h2>
+        <ul class="tool-grid">
+          {postTools.map((tool) => (
+            <ToolCard href={toolPath(lang as Locale, tool.id)} icon={toolIcon[tool.id]} tone={categoryTone[tool.category]} name={t(lang as Locale).tools[tool.id]!.name} short={t(lang as Locale).tools[tool.id]!.short} />
+          ))}
+        </ul>
+      </section>
+    )
+  }
 
   <AdSlot lang={lang} position="beforeRelated" />
 

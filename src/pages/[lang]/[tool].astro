@@ -165,7 +165,9 @@ const jsonLd = [
 const currentCategory = page.kind === 'tool' ? tools.find((tool) => tool.id === page.id)!.category : '';
 const related = toolsFor(lang)
   .filter((tool) => page.kind !== 'tool' || tool.id !== page.id)
-  .sort((a, b) => Number(b.category === currentCategory) - Number(a.category === currentCategory));
+  .sort((a, b) => Number(b.category === currentCategory) - Number(a.category === currentCategory))
+  // 모든 도구를 매 페이지에 다 나열하면 페이지마다 같은 목록이 본문보다 커짐 → 같은 분야 먼저, 최대 8개 (전체 목록은 홈에 있음)
+  .slice(0, 8);
 const Widget = page.kind === 'tool' ? widgets[page.id] : null;
 
 // 이 도구와 관련된 블로그 글 (그 언어로 쓴 글만, 최대 3편)

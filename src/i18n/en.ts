@@ -787,7 +787,7 @@ const en = {
       name: 'Transit Card Guide by Country',
       short: 'How to buy a transit card in 18 countries – where to get it, what it costs and when a contactless bank card is enough.',
       metaDescription:
-        'How to buy a transit card abroad in 2026: Suica, T-money, EasyCard, Octopus, EZ-Link, Rabbit, Oyster, Navigo, OMNY, Opal and more – where to buy, card price, and whether you can just tap your bank card.',
+        'How to buy a transit card abroad: Suica, T-money, EasyCard, Octopus, EZ-Link, Rabbit, Oyster, Navigo, OMNY, Opal and more – where to buy, card price, and whether you can just tap your bank card.',
       ui: {
         search: 'Search a country, city or card',
         searchPh: 'e.g. Japan, Suica, London…',
@@ -809,16 +809,16 @@ const en = {
         'Open the official site to confirm the latest price before you travel.',
       ],
       faq: [
-        { q: 'Do I still need a transit card in 2026?', a: 'Not everywhere. In London, Singapore, New York, Sydney, Toronto and the Netherlands you can tap a contactless bank card or phone. In Korea, Japan, Taiwan and Hong Kong a local card is still the easiest option.' },
+        { q: 'Do I still need a transit card?', a: 'Not everywhere. In London, Singapore, New York, Sydney, Toronto and the Netherlands you can tap a contactless bank card or phone. In Korea, Japan, Taiwan and Hong Kong a local card is still the easiest option.' },
         { q: 'Can I get my deposit back?', a: 'Some cards have a refundable deposit (for example Hong Kong’s standard Octopus); others charge a non-refundable card fee. Spend or refund the balance before you leave.' },
         { q: 'Will foreign bank cards charge extra fees?', a: 'Your bank may add a foreign transaction fee to each tap. A card without foreign fees or a local transit card can work out cheaper.' },
       ],
     },
     trekking: {
       name: 'Best Treks by Country',
-      short: 'Pick a country to see its top trekking routes for 2026 – distance, days, difficulty and the best months to go.',
+      short: 'Pick a country to see its top trekking routes – distance, days, difficulty and the best months to go.',
       metaDescription:
-        'Best treks and hikes by country for 2026: Everest Base Camp, Tour du Mont Blanc, Inca Trail, Kumano Kodo, Milford Track, Torres del Paine and more, with distance, duration, difficulty, best months and permit needs.',
+        'Best treks and hikes by country: Everest Base Camp, Tour du Mont Blanc, Inca Trail, Kumano Kodo, Milford Track, Torres del Paine and more, with distance, duration, difficulty, best months and permit needs.',
       ui: {
         country: 'Country',
         topIn: 'Top {n} treks in {country}',
